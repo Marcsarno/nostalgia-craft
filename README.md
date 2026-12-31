@@ -1,5 +1,7 @@
 # Nostalgia Craft
 
+[Play Nostalgia Craft](https://nostalgia-craft.vercel.app/)
+
 This playable release includes the three flag runs, audio, both rooms and the link preview. The noindex header requests exclusion from search results. It does not restrict access.
 
 ## Local test
