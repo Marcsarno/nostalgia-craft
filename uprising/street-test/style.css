@@ -74,3 +74,9 @@ header{display:flex;align-items:center;gap:10px;padding:4px 10px;min-height:48px
 @media (orientation:landscape),(min-width:900px){#sheet{align-items:center;padding:8px}#sheetIn{border-radius:16px;max-height:100%}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.fl{animation-duration:2s}@keyframes up{to{opacity:0}}}
 #eye button[aria-pressed=true]{background:#46c8ff;color:#101114}
+#mini{position:absolute!important;left:auto!important;right:8px;top:8px!important;width:132px;height:77px;border-radius:6px;border:2px solid rgba(37,40,45,.9);cursor:pointer}
+@media (min-width:900px) and (min-height:600px){#mini{width:216px;height:125px}}
+.lb.tower{width:110px;margin-left:-55px}.it{position:absolute;transform:translate(-50%,-100%);font-size:12px;font-weight:700;line-height:14px;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap}.place{position:absolute;transform:translate(-50%,-50%);font-size:18px;font-weight:700;text-shadow:0 0 5px #000,0 0 5px #000;white-space:nowrap}
+@media (max-width:899px),(max-height:599px){#mini:not([hidden])~#banner{left:8px;transform:none;max-width:calc(100% - 160px);white-space:normal;border-radius:14px;padding:5px 12px;font-size:15px;line-height:18px}}
+@media (orientation:landscape) and (max-height:599px){#mini{width:104px;height:61px}}
+@media (min-width:900px) and (max-width:1239px) and (min-height:600px){.card{padding:8px}.card b{font-size:14px;line-height:16px;min-height:34px;padding-right:0}.card .co{top:auto;bottom:6px;right:6px;margin:0}.card .short{display:block;text-align:left;font-weight:700;font-size:14px}.card .full{display:none}}

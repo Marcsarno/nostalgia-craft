@@ -1,0 +1,34 @@
+// The town: 48 by 32 hexes, six places of 16 by 16, each with its own way of fighting (Marc, Jan 1: "six times larger", with a reason to go left, right and up).
+//   school         | park and pond   | container yard
+//   gas station    | corner (start)  | back yards
+// Three signal towers, left, right and top, are what you have to wreck. The other places hold supplies and ways round.
+(function (root) {
+'use strict';
+const at = (ox, oy, list) => list.map(p => [p[0], p[1] + ox, p[2] + oy].concat(p.slice(3)));
+const water = (ox, oy, rows) => [].concat(...rows.map(([y, ...spans]) => spans.map(([a, b]) => ['water', a + ox, y + oy, b - a + 1, 1])));
+const school = at(0, 0, [['school', 2, 1, 9, 3, '#b8664f'], ['dumpster', 13, 1, 2, 1], ['tree', 14, 4, 1, 1], ['hedge', 0, 5, 2, 1], ['hedge', 12, 5, 1, 2], ['climb', 3, 7, 2, 1], ['rock', 7, 6, 1, 1], ['bus', 7, 9, 4, 1, '#e8b02e'], ['tree', 0, 9, 1, 1], ['fence', 2, 11, 2, 1], ['fence', 5, 11, 2, 1], ['hedge', 12, 11, 2, 1], ['rock', 14, 8, 1, 1], ['lamp', 10, 6, 1, 1], ['bench', 3, 5, 2, 1], ['tree', 4, 9, 1, 1], ['car', 9, 5, 2, 1, '#54779f'], ['rock', 0, 11, 1, 1]]);
+const park = water(16, 0, [[4, [5, 6], [9, 10]], [5, [3, 6], [9, 12]], [6, [3, 6], [9, 12]], [7, [3, 6], [9, 12]], [8, [5, 6], [9, 10]]]).concat(at(16, 0, [['tree', 1, 1, 1, 1], ['tree', 13, 0, 1, 1], ['tree', 1, 6, 1, 1], ['tree', 14, 4, 1, 1], ['tree', 2, 10, 1, 1], ['rock', 3, 3, 1, 1], ['rock', 12, 3, 1, 1], ['hedge', 5, 2, 2, 1], ['hedge', 10, 1, 2, 1], ['bench', 4, 9, 2, 1], ['bench', 10, 10, 2, 1], ['hedge', 7, 10, 1, 1], ['lamp', 6, 9, 1, 1], ['lamp', 10, 3, 1, 1], ['shop', 12, 8, 3, 3, '#8f9f86'], ['hedge', 6, 11, 1, 1], ['rock', 8, 11, 1, 1]]));
+const yard = at(32, 0, [['container', 2, 1, 3, 1, '#b5433a'], ['container', 7, 1, 3, 1, '#3f7d88'], ['container', 11, 3, 3, 1, '#c79a4e'], ['container', 1, 4, 3, 1, '#54779f'], ['container', 6, 4, 3, 1, '#c79a4e'], ['container', 12, 7, 3, 1, '#b5433a'], ['container', 3, 7, 3, 1, '#3f7d88'], ['container', 8, 8, 3, 1, '#54779f'], ['container', 1, 10, 3, 1, '#c79a4e'], ['container', 11, 11, 3, 1, '#3f7d88'],
+  ['crate', 5, 2, 1, 1], ['crate', 10, 5, 1, 1], ['crate', 11, 5, 1, 1], ['crate', 0, 7, 1, 1], ['crate', 6, 10, 2, 1], ['crate', 12, 9, 1, 1], ['crate', 4, 5, 1, 1], ['crate', 15, 5, 1, 1], ['lamp', 15, 2, 1, 1], ['lamp', 5, 6, 1, 1], ['crate', 3, 9, 1, 1], ['crate', 9, 10, 1, 1], ['crate', 13, 9, 1, 1], ['container', 12, 1, 3, 1, '#54779f'], ['crate', 7, 2, 1, 1], ['crate', 15, 11, 1, 1], ['crate', 9, 6, 2, 1]]);
+const cross = [['car', 4, 14, 3, 1, '#77a0b0'], ['car', 12, 13, 1, 3, '#b5433a'], ['barrier', 17, 15, 2, 1], ['car', 19, 13, 3, 1, '#d9d4c8'], ['van', 27, 14, 3, 1, '#4f8a6b'], ['barrier', 24, 13, 1, 1], ['car', 33, 15, 3, 1, '#c79a4e'], ['car', 40, 13, 1, 3, '#54779f'], ['dumpster', 45, 14, 2, 1], ['lamp', 8, 12, 1, 1], ['lamp', 31, 16, 1, 1], ['lamp', 22, 16, 1, 1], ['lamp', 38, 12, 1, 1]];
+const gas = at(0, 16, [['shop', 1, 3, 5, 3, '#4f8ea8'], ['pump', 8, 6, 1, 1], ['pump', 11, 6, 1, 1], ['pump', 8, 9, 1, 1], ['pump', 11, 9, 1, 1], ['car', 9, 7, 2, 1, '#b5433a'], ['car', 2, 9, 3, 1, '#d9d4c8'], ['car', 12, 2, 1, 3, '#3f7d88'], ['dumpster', 0, 7, 2, 1], ['hedge', 14, 7, 1, 2], ['hedge', 1, 12, 2, 1], ['barrier', 6, 12, 2, 1], ['hedge', 2, 1, 2, 1], ['fence', 8, 2, 2, 1], ['tree', 6, 1, 1, 1], ['crate', 7, 11, 1, 1], ['hedge', 13, 11, 2, 1], ['lamp', 6, 8, 1, 1]]);
+const corner = at(16, 16, [['shop', 3, 5, 3, 3, '#c9967f'], ['house', 11, 7, 3, 3, '#e0c295'], ['house', 0, 9, 3, 3, '#9db08c'], ['van', 7, 7, 3, 1, '#c79a4e'], ['car', 7, 3, 1, 3, '#54779f'], ['hedge', 11, 3, 2, 1], ['hedge', 13, 5, 2, 1], ['dumpster', 0, 4, 2, 1], ['car', 0, 6, 1, 3, '#d9d4c8'], ['car', 9, 9, 1, 3, '#b5433a'], ['hedge', 6, 10, 1, 2], ['fence', 4, 9, 2, 1], ['hedge', 14, 11, 2, 1], ['hedge', 12, 11, 1, 1], ['car', 7, 13, 3, 1, '#3f7d88'], ['hedge', 3, 13, 3, 1], ['fence', 11, 13, 2, 1], ['barrier', 10, 14, 1, 1], ['barrier', 6, 15, 1, 1], ['lamp', 10, 5, 1, 1], ['lamp', 6, 12, 1, 1]]);
+const yards = at(32, 16, [['house', 1, 2, 3, 3, '#8fa9bd'], ['house', 9, 1, 3, 3, '#c9967f'], ['house', 12, 8, 3, 3, '#e0c295'], ['house', 3, 9, 3, 3, '#9db08c'], ['water', 7, 7, 3, 1], ['water', 7, 8, 3, 1], ['hedge', 6, 2, 1, 2], ['hedge', 1, 7, 2, 1], ['fence', 4, 6, 2, 1], ['fence', 12, 5, 2, 1], ['hedge', 8, 11, 2, 1], ['tree', 14, 2, 1, 1], ['hedge', 10, 9, 1, 1], ['tree', 0, 11, 1, 1], ['tree', 5, 1, 1, 1], ['tree', 15, 12, 1, 1], ['bench', 6, 9, 2, 1], ['tree', 10, 5, 1, 1], ['fence', 11, 12, 2, 1]]);
+const south = [['car', 3, 30, 3, 1, '#4f8a6b'], ['car', 10, 29, 1, 3, '#77a0b0'], ['barrier', 14, 30, 1, 1], ['car', 33, 30, 3, 1, '#b5433a'], ['van', 39, 30, 3, 1, '#54779f'], ['dumpster', 44, 29, 2, 1], ['lamp', 8, 28, 1, 1], ['lamp', 38, 28, 1, 1]];
+const road = (x, y) => y >= 29 || y >= 13 && y <= 15 || y > 15 && x >= 23 && x <= 25;
+// What the ground is made of
+function ground(x, y) {
+  if (road(x, y)) return 'road'; if (y === 28 || y === 12 || y === 16) return 'walk';
+  if (y < 12) { if (x < 16) return y > 4 && x > 1 && x < 12 ? 'lot' : y > 8 ? 'lot' : 'grass'; if (x < 32) return x === 23 || x === 24 ? 'path' : (y === 9 || y === 3) && x > 18 && x < 30 ? 'path' : 'grass'; return 'dirt'; }
+  if (x < 16) return 'lot'; if (x < 32) return x === 22 || x === 26 ? 'walk' : x < 22 && y < 25 ? 'lot' : 'grass'; return (x === 38 || y === 22) && x < 39 ? 'path' : 'grass';
+}
+const TOWN = { id: 'town', name: 'The town', goal: 'towers', w: 48, h: 32, idea: 'Three signal towers: gas station, park, back yards.', map: [], bots: [], later: [], arrive: [], ground,
+  heroes: { aaron: [19, 30], marc: [21, 30], dave: [24, 30], chris: [28, 30] },
+  props: [].concat(school, park, yard, cross, gas, corner, yards, south),
+  towers: [{ name: 'Gas station tower', x: 5, y: 23 }, { name: 'Park tower', x: 24, y: 1 }, { name: 'Back yard tower', x: 42, y: 22 }],
+  // Robots stand guard in groups and do nothing until a hero comes into view or hits one of them.
+  groups: { gas: [['marksman', 9, 20], ['marksman', 4, 26], ['gunner', 12, 23]], park: [['gunner', 22, 3], ['marksman', 19, 2], ['marksman', 28, 2], ['brawler', 25, 2]], yards: [['brawler', 40, 21], ['gunner', 43, 26], ['marksman', 45, 20]], street: [['gunner', 24, 17], ['marksman', 28, 18]], school: [['gunner', 6, 5], ['marksman', 11, 8]], yard: [['brawler', 38, 6], ['marksman', 42, 9]] },
+  items: [{ kind: 'aid', x: 1, y: 26 }, { kind: 'aid', x: 1, y: 7 }, { kind: 'aid', x: 37, y: 20 }, { kind: 'aid', x: 31, y: 24 }, { kind: 'cell', x: 13, y: 7 }, { kind: 'cell', x: 38, y: 9 }, { kind: 'cell', x: 46, y: 4 }],
+  places: [['School', 7, 6], ['Park', 24, 6], ['Container yard', 40, 6], ['Gas station', 8, 22], ['Corner', 24, 24], ['Back yards', 40, 23]] };
+if (typeof module !== 'undefined' && module.exports) module.exports = TOWN; else root.TOWN = TOWN;
+})(typeof self !== 'undefined' ? self : this);

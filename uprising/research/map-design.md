@@ -18,3 +18,16 @@ An original layout. Road up the middle with crashed cars, a van breaking the sig
 - About half of all shots within 9 squares have a clear line. On the old street it was nearly all of them (98%, hexes).
 - No gun robot can shoot a hero from where it starts.
 - Weak spot: the heroes' starting row is open for its full 16 squares.
+
+## "The corner" (small map, redrawn with the lessons above)
+Squares and hexes, drawn separately. Pictures: `maps/map-squares.jpg`, `maps/map-hexes.jpg`. Cover reads clearly on hexes. Marc: hexes, and a walk costs a point. He found the small map boring and cramped: four heroes stay in the middle, no reason to go left or right.
+
+## "The town" (48 by 32 hexes, six times the small map)
+File: `street-test/town.js`. Picture: `maps/town.jpg`. Check: `node town-check.js`.
+- School (long walls, bus), park (two ponds you can shoot over but not cross, a path between), container yard (maze of tall walls), gas station (open, cars and pumps), corner (start), back yards (houses close together).
+- The goal is three signal towers, 60 health each: left, top, right. Each calls a robot every third round while fewer than 9 are awake.
+- 13 robots stand guard in groups. A group wakes when a hero comes within 9 in plain view, or one of them is hit.
+- Four first aid boxes (+12 health), three batteries (+2 points next round), mostly off the straight routes.
+- With no robot within 10, a walk is 10 hexes, not 5. Robots too.
+
+Claude played three rounds by hand (`street-test/play.js`), all four heroes together: gas station tower down in three rounds, 4 health lost. Too easy so far. The woken guards spent their first round reloading, so nobody shot back until round 3. No bot fights, as Marc asked.

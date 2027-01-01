@@ -38,3 +38,6 @@ With 5 robots then 2 more, the bots won all 40 fights on squares either way.
 ## Open
 - Walk: 1 point or free. Squares or hexes.
 - Energy-giving cards still give 2, which is a whole turn's worth here.
+
+## Decided by Marc (Jan 1)
+Hexes, and a walk costs 1 point. No more bot fights until he says so. The big map's extra rules are in `map-design.md`.

@@ -1,7 +1,7 @@
 // Rules for the test fight. No drawing in here, so the page and the bots play the exact same game.
 (function (root) {
 'use strict';
-const N = 16; // Marc, Jan 1: four times the squares of the first 8 by 8 boards
+let N = 16, M = 16; // width and height of the board. setBoard changes them for the big map. // Marc, Jan 1: four times the squares of the first 8 by 8 boards
 // ---- Numbers to tune. Change them here; the page and the bots both follow. ----
 const RULES = {
   energy: 3, boxEnergy: 4, lostEnergy: 3,   // lostEnergy: energy after the power box is gone (3, or 2 for the harsh version)
@@ -59,6 +59,7 @@ const STS2 = {
 };
 // The two-point fight (Marc, Jan 1). Two with guns, one that fights up close and fires a rocket every other turn. Numbers and order are that game's; the guns and the rocket are ours.
 Object.assign(STS2, {
+  tower: { body: 'tower', name: 'Signal tower', hp: [60, 60], acts: { hum: { name: 'Calling soon', txt: 'calls a new robot every third round until it is wrecked.' }, call: { name: 'Calls a robot', txt: 'a new robot arrives beside it next round and comes looking for you.', call: 1 } }, next: (S, r, a) => a.length % 3 === 2 ? 'call' : 'hum' }, // ours, not from Slay the Spire 2
   marksman: { body: 'marksman', name: 'Marksman', of: 'Crossbow Raider', hp: [18, 21], gun: 1, acts: { fire: { name: 'Big shot', of: 'Fire!', dmg: 14 }, reload: { name: 'Reload', of: 'Reload', block: 3, txt: 'blocks 3 and gets ready to shoot.' } }, next: cycle('reload', 'fire') }, // which comes first isn't in the data: reload first is our pick, so nobody is shot before they have moved
   gunner: { body: 'gunner', name: 'Gunner', of: 'Seapunk', hp: [44, 46], gun: 1, acts: { kick: { name: 'Shot', of: 'Sea Kick', dmg: 11 }, spin: { name: 'Burst', of: 'Spinning Kick', dmg: 2, times: 4 }, burp: { name: 'Dig in', of: 'Bubble Burp', block: 7, str: 1, txt: 'blocks 7 and hits 1 harder from now on.' } }, next: cycle('kick', 'spin', 'burp') },
   brawler: { body: 'brawler', name: 'Brawler', of: 'Byrdonis', hp: [81, 84], grows: 1, acts: { swoop: { name: 'Rocket', of: 'Swoop', dmg: 17, rocket: 1 }, peck: { name: 'Three punches', of: 'Peck', dmg: 3, times: 3 } }, next: cycle('swoop', 'peck') }
@@ -307,6 +308,8 @@ const ARENAS = [
         ['car', 0, 6, 1, 3, '#d9d4c8'], ['car', 9, 9, 1, 3, '#b5433a'], ['hedge', 6, 10, 1, 2], ['fence', 4, 9, 2, 1], ['hedge', 14, 11, 2, 1], ['hedge', 12, 11, 1, 1],
         ['car', 7, 13, 3, 1, '#3f7d88'], ['hedge', 3, 13, 3, 1], ['fence', 11, 13, 2, 1], ['hedge', 9, 0, 1, 1], ['barrier', 10, 14, 1, 1], ['barrier', 6, 15, 1, 1], ['lamp', 10, 5, 1, 1], ['lamp', 6, 12, 1, 1]] } }
 ];
+ARENAS.push(typeof module !== 'undefined' && module.exports ? require('./town.js') : root.TOWN);
+const setBoard = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; N = A.w || 16; M = A.h || 16; };
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 // ---- Board shape: squares, or hexes with straight rows where every second row sits half a space to the right ----
 // Spaces are x, y either way. A direction is { dx, dy } on squares; on hexes it also has q, r (the usual sloping hex coordinates) and dx, dy only says which way to face.
@@ -323,13 +326,14 @@ function hexAt(px, py) { // which hex a point falls in; px, py measured in hexes
 }
 const mid = p => [p.x + (p.y & 1) / 2, p.y * .866];
 // The spaces a prop covers. On hexes a car parked up and down the board stands at a slant, along a row of hexes.
-function covers([k, x, y, w, d]) { const out = []; if (HEX && w === 3 && d === 3 && (k === 'house' || k === 'shop')) { for (let j = 0; j < 3; j++) for (let i = 0; i < (j === 1 ? 4 : 3); i++) out.push({ x: x + i - (j === 1 && !(y & 1) ? 1 : 0), y: y + j }); return out; } // on hexes a house is 3, 4, 3: even on both sides
+const BUILT = ['house', 'shop', 'school'];
+function covers([k, x, y, w, d]) { const out = []; if (HEX && d === 3 && BUILT.includes(k)) { for (let j = 0; j < d; j++) for (let i = 0; i < w + j % 2; i++) out.push({ x: x + i - (j % 2 && !(y & 1) ? 1 : 0), y: y + j }); return out; } // on hexes a house is 3, 4, 3: even on both sides
   if (HEX && k === 'car' && w === 1) { for (let i = 0; i < d; i++) out.push(ahead({ x, y }, WAYS.hex[5], i)); return out; } for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) out.push({ x: x + i, y: y + j }); return out; }
 const ORDER = ['dave', 'aaron', 'chris', 'marc'];
 
 function rnd(S) { let t = S.seed = (S.seed + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 function shuffle(S, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(S) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const inb = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
+const inb = (x, y) => x >= 0 && y >= 0 && x < N && y < M;
 const cheb = (a, b) => HEX ? hexDist(a, b) : Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const step = (a, b) => HEX ? hexDist(a, b) : Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const solid = (S, x, y) => !inb(x, y) || S.blocks[y * N + x];
@@ -340,12 +344,12 @@ const robots = S => S.units.filter(u => u.kind === 'robot' && !u.gone);
 const goalOf = S => S.units.find(u => (u.kind === 'box' || u.kind === 'person') && !u.gone);
 const free = (S, x, y) => !solid(S, x, y) && !at(S, x, y);
 
-const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; return HEX ? A.hex ? Object.assign({}, A, A.hex) : Object.assign({}, A, { props: A.props.map(p => p[0] === 'hedge' && p[1] === 15 ? ['hedge', 15, 0, 1, 2] : p) }) : A; };
+const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; return HEX && !A.w ? A.hex ? Object.assign({}, A, A.hex) : Object.assign({}, A, { props: A.props.map(p => p[0] === 'hedge' && p[1] === 15 ? ['hedge', 15, 0, 1, 2] : p) }) : A; };
 function newFight(arenaId, seed, opts) {
-  opts = opts || {};
+  opts = opts || {}; setBoard(arenaId);
   const A = arenaOf(arenaId), R = Object.assign({}, RULES, (opts.foes || 'elite') !== 'spire' ? { maxRounds: 25 } : {}, opts.rules); // elites have far more health, so the clock is longer
-  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, orbs: [], zero: 0, net: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * N).fill(0), units: [], traps: [], arrivals: [], turns: !!opts.turns, order: opts.order || 'type', hpX: opts.hpX || 1, hitX: opts.hitX || 1, focus: 0, swarm: 0, fumes: 0, spark: 0, guard: 0, kinds: {}, first: {}, focusT: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
-  if (opts.duo) { S.duo = opts.duo; S.goal = 'none'; Object.assign(R, { energy: 2, moveCost: opts.duo === 'free' ? 0 : 1, freeMove: WALK }, opts.rules); S.tall = new Array(N * N).fill(0); S.low = new Array(N * N).fill(0); for (const p of A.props) { const m = TALL.includes(p[0]) ? S.tall : p[0] === 'lamp' ? null : S.low; if (m) for (const { x, y } of covers(p)) if (inb(x, y)) m[y * N + x] = 1; } }
+  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, orbs: [], zero: 0, net: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * M).fill(0), units: [], traps: [], arrivals: [], turns: !!opts.turns, order: opts.order || 'type', hpX: opts.hpX || 1, hitX: opts.hitX || 1, focus: 0, swarm: 0, fumes: 0, spark: 0, guard: 0, kinds: {}, first: {}, focusT: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
+  if (opts.duo) { S.duo = opts.duo; S.goal = 'none'; Object.assign(R, { energy: 2, moveCost: opts.duo === 'free' ? 0 : 1, freeMove: WALK }, opts.rules); S.tall = new Array(N * M).fill(0); S.low = new Array(N * M).fill(0); for (const p of A.props) { const m = TALL.includes(p[0]) ? S.tall : OPEN.includes(p[0]) ? null : S.low; if (m) for (const { x, y } of covers(p)) if (inb(x, y)) m[y * N + x] = 1; } }
   for (const t in ROBOTS) if (!(t in DUO)) S.first[t] = Math.floor(rnd(S) * 2); // which of the two kinds comes first; the next one of that body is the other kind
   const rb = { G: 'grabber', H: 'hauler', T: 'trimmer', L: 'leaper' }, hr = { d: 'dave', a: 'aaron', c: 'chris', m: 'marc' };
   for (const p of A.props) for (const { x, y } of covers(p)) if (inb(x, y)) S.blocks[y * N + x] = 1;
@@ -356,8 +360,11 @@ function newFight(arenaId, seed, opts) {
     else if (ch === '1' || ch === '2') S.arriveAt[+ch - 1] = { x, y };
     else if (hr[ch]) { const h = HEROES[hr[ch]]; S.units.push({ id: hr[ch], kind: 'hero', type: hr[ch], name: h.name, x, y, hp: (opts.hp || {})[hr[ch]] || h.hp, max: h.hp, block: 0, vuln: 0, weak: 0, tangle: 0, str: 0, dex: 0, mode: null, hurt: false, hit: false }); }
   }));
+  if (A.w) { const put = (id, x, y) => { const h = HEROES[id]; S.units.push({ id, kind: 'hero', type: id, name: h.name, x, y, hp: (opts.hp || {})[id] || h.hp, max: h.hp, block: 0, vuln: 0, weak: 0, tangle: 0, str: 0, dex: 0, mode: null, hurt: false, hit: false }); };
+    for (const id in A.heroes) put(id, ...A.heroes[id]); S.towers = A.towers.length; S.calls = 0; S.items = A.items.map((i, n) => Object.assign({ id: 'i' + n }, i)); R.maxRounds = 60; S.goal = 'none';
+    for (const t of A.towers) spawn(S, 'tower', t.x, t.y).name = t.name; for (const g in A.groups) for (const [t, x, y] of A.groups[g]) Object.assign(spawn(S, t, x, y), { group: g, asleep: true }); }
   A.map.forEach((row, y) => [...row].forEach((ch, x) => { if (rb[ch]) spawn(S, S.duo ? SWAP[rb[ch]] : rb[ch], x, y); }));
-  if (S.duo && A.bots) { for (const [t, x, y] of A.bots.slice(0, opts.crowd || 5)) spawn(S, t, x, y); A.later.slice(0, opts.late === undefined ? 2 : opts.late).forEach((t, i) => S.arrivals.push({ type: t, x: S.arriveAt[i % 2].x, y: S.arriveAt[i % 2].y, round: i + 3 })); }
+  if (S.duo && A.bots && !A.w) { for (const [t, x, y] of A.bots.slice(0, opts.crowd || 5)) spawn(S, t, x, y); A.later.slice(0, opts.late === undefined ? 2 : opts.late).forEach((t, i) => S.arrivals.push({ type: t, x: S.arriveAt[i % 2].x, y: S.arriveAt[i % 2].y, round: i + 3 })); }
   S.units.sort((a, b) => (a.kind === 'hero' ? ORDER.indexOf(a.id) : 9) - (b.kind === 'hero' ? ORDER.indexOf(b.id) : 9));
   A.arrive.concat(opts.extra || []).forEach((t, i) => S.arrivals.push({ type: S.duo && SWAP[t] || t, x: S.arriveAt[i % 2].x, y: S.arriveAt[i % 2].y, round: i + 3 }));
   S.decks = {}; const dealt = opts.decks || (S.set === 'mix' ? dealDecks(S) : DECKS[S.set]); S.list = dealt;
@@ -393,9 +400,11 @@ function reach(S, u, n) { // squares it can walk to; friends can be walked past
       if (o && o.id !== u.id && !(u.kind === 'hero' && o.kind === 'hero')) continue; seen.set(nk, d + 1); q.push(nk); if (!o) out.push({ x: nx, y: ny, d: d + 1 }); } }
   return out;
 }
+const fields = new Map(); // walls never move, so the answer for one space can be kept
 function field(S, t) { // steps from every square to t, around whatever stands in the way
-  const d = new Array(N * N).fill(99), q = [t.y * N + t.x]; d[q[0]] = 0;
-  for (let i = 0; i < q.length; i++) { const k = q[i], x = k % N, y = (k - x) / N; for (const p of around({ x, y })) { const nk = p.y * N + p.x; if (solid(S, p.x, p.y) || d[nk] < 99) continue; d[nk] = d[k] + 1; q.push(nk); } } return d;
+  const id = S.arena + HEX + (t.y * N + t.x); if (S.duo && fields.has(id)) return fields.get(id); if (fields.size > 400) fields.clear();
+  const d = new Array(N * M).fill(999), q = [t.y * N + t.x]; d[q[0]] = 0;
+  for (let i = 0; i < q.length; i++) { const k = q[i], x = k % N, y = (k - x) / N; for (const p of around({ x, y })) { const nk = p.y * N + p.x; if (solid(S, p.x, p.y) || d[nk] < 999) continue; d[nk] = d[k] + 1; q.push(nk); } } if (S.duo) fields.set(id, d); return d;
 }
 function robotPlan(S, log) { if (S.duo) return duoPlan(S, log);
   const taken = {}, fields = {}; const fieldOf = t => fields[t.id] = fields[t.id] || field(S, t);
@@ -406,14 +415,14 @@ function robotPlan(S, log) { if (S.duo) return duoPlan(S, log);
     for (const p of spots) {
       if (p.d && S.arrivals.some(a => a.round <= S.round + 1 && a.x === p.x && a.y === p.y)) continue;
       r.x = p.x; r.y = p.y;
-      const its = []; if (r.type === 'leaper') { for (let y = Math.max(0, p.y - T.reach); y <= Math.min(N - 1, p.y + T.reach); y++) for (let x = 0; x < N; x++) { const m = step(p, { x, y }); if (m > 1 && m <= T.reach && !solid(S, x, y)) its.push(wayTo(p, { x, y })); } } else its.push(...ways());
+      const its = []; if (r.type === 'leaper') { for (let y = Math.max(0, p.y - T.reach); y <= Math.min(M - 1, p.y + T.reach); y++) for (let x = 0; x < N; x++) { const m = step(p, { x, y }); if (m > 1 && m <= T.reach && !solid(S, x, y)) its.push(wayTo(p, { x, y })); } } else its.push(...ways());
       for (const it of its) {
         let s = 0, any = false; const ms = marks(S, r, r, it); if (!ms.length && !idle) continue;
         for (const m of ms) { const o = at(S, m.x, m.y); if (!o || o.id === r.id) continue;
           if (o.kind === 'hero') { if (o.down) continue; any = true; s += 5; if (r.type === 'grabber' && !hs.some(h => h.id !== o.id && cheb(h, o) <= 1)) s += 2; }
           else if (o.kind === 'robot') s -= 4; else { any = true; s += T.likes === 'goal' ? 8 : 3; } }
         if (!any) { let d = 99; const goalish = T.likes === 'goal' && g; for (const h of goalish ? [g] : hs) { const w = fieldOf(h)[p.y * N + p.x]; for (const m of [p].concat(ms)) d = Math.min(d, w + step(m, h) * .25); } s -= 2 + d; }
-        if (p.x === 0 || p.y === 0 || p.x === N - 1 || p.y === N - 1) s -= .5; if (taken[p.y * N + p.x]) s -= 3; s -= p.d * .05;
+        if (p.x === 0 || p.y === 0 || p.x === N - 1 || p.y === M - 1) s -= .5; if (taken[p.y * N + p.x]) s -= 3; s -= p.d * .05;
         if (s > top + .8) { top = s; best = [[p, it, s]]; } else if (s > top - .8) { best.push([p, it, s]); if (s > top) top = s; }
       }
     }
@@ -448,7 +457,7 @@ function damage(S, u, amt, log, plain) { // plain: virus and drones skip what ma
   if (!u || u.gone || u.down || amt <= 0) return;
   if (u.kind === 'box' || u.kind === 'person') { if (u.struck === S.by) return; u.struck = S.by; u.hp--; log.push({ t: 'hit', id: u.id, n: 1, hp: u.hp }); if (u.hp <= 0) { u.gone = true; S.goalState = 'lost'; log.push({ t: 'lost', id: u.id });
       if (u.kind === 'person' && S.R.neighborEnds) S.over = 'lost'; /* Marc, Jan 1: losing the neighbor loses the match */ } return; }
-  if (u.kind === 'robot') { if (!plain && (u.tagged || u.cracked)) amt = Math.floor(amt * 1.5); const rb = plain === 'loss' ? 0 : Math.min(u.block || 0, amt); u.block = (u.block || 0) - rb; amt -= rb; if (rb) log.push({ t: 'block', id: u.id, n: 0, block: u.block }); u.hp -= amt; log.push({ t: 'hit', id: u.id, n: amt, hp: Math.max(0, u.hp) }); if (u.asleep && amt > 0) { u.asleep = false; u.act = 'stun'; u.past = []; log.push({ t: 'note', id: u.id, s: 'Woken up' }); } if (u.hp <= 0) { u.gone = true; for (const o of robots(S)) { const k = kindOf(o); if (k && k.ravenous) { if (o.act !== 'stun') o.past = o.past.slice(1); o.act = 'stun'; o.str += k.ravenous; log.push({ t: 'note', id: o.id, s: 'Eats the scrap: hits ' + k.ravenous + ' harder' }); } } for (const h of heroes(S)) if (h.held === u.id) h.held = null; log.push({ t: 'wreck', id: u.id }); if (u.set === 'spire' && SPIRE[u.type].spores) { for (const h of heroes(S)) if (!h.down) h.vuln += SPIRE[u.type].spores; log.push({ t: 'note', id: u.id, s: 'Sparks: you all take 50% more' }); } } return; }
+  if (u.kind === 'robot') { if (!plain && (u.tagged || u.cracked)) amt = Math.floor(amt * 1.5); const rb = plain === 'loss' ? 0 : Math.min(u.block || 0, amt); u.block = (u.block || 0) - rb; amt -= rb; if (rb) log.push({ t: 'block', id: u.id, n: 0, block: u.block }); u.hp -= amt; log.push({ t: 'hit', id: u.id, n: amt, hp: Math.max(0, u.hp) }); if (u.asleep && S.duo) wake(S, u, log); else if (u.asleep && amt > 0) { u.asleep = false; u.act = 'stun'; u.past = []; log.push({ t: 'note', id: u.id, s: 'Woken up' }); } if (u.hp <= 0) { u.gone = true; for (const o of robots(S)) { const k = kindOf(o); if (k && k.ravenous) { if (o.act !== 'stun') o.past = o.past.slice(1); o.act = 'stun'; o.str += k.ravenous; log.push({ t: 'note', id: o.id, s: 'Eats the scrap: hits ' + k.ravenous + ' harder' }); } } for (const h of heroes(S)) if (h.held === u.id) h.held = null; log.push({ t: 'wreck', id: u.id }); if (u.set === 'spire' && SPIRE[u.type].spores) { for (const h of heroes(S)) if (!h.down) h.vuln += SPIRE[u.type].spores; log.push({ t: 'note', id: u.id, s: 'Sparks: you all take 50% more' }); } } return; }
   if (plain === 'attack' && u.cover) { const g = get(S, u.cover); if (g && !g.down) { log.push({ t: 'note', id: g.id, s: 'Takes the hit' }); u = g; } } // someone stepped in front
   if (plain === 'attack') { if (u.tank) amt = Math.floor(amt * 1.5); else if (heroes(S).some(h => h.tank && !h.down)) amt = Math.floor(amt / 2); }
   if (u.vuln && plain === 'attack') amt = Math.floor(amt * 1.5); if (u.mode === 'over') amt *= 2; const b = Math.min(u.block, amt); u.block -= b; amt -= b;
@@ -497,7 +506,7 @@ function droneUp(S, log, kind) { if (S.orbs.length >= 3) goOff(S, S.orbs.shift()
 function goOff(S, kind, log) { if (kind === 'F') { const a = heroes(S).find(h => h.id === 'aaron'); if (a && !a.down) { const n = Math.max(0, 5 + S.focus + S.focusT); a.block += n; log.push({ t: 'block', id: a.id, n, block: a.block }); } } else if (!S.peek) droneHit(S, 8, log, 'Drone'); }
 function doStep(S, it, log) {
   const h = get(S, it.hero); if (!h || h.down) return false;
-  if (it.walk) { if (h.held || !free(S, it.x, it.y)) return false; const was = { x: h.x, y: h.y }; h.x = it.x; h.y = it.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y }); if (S.duo) leaving(S, h, was, log); return true; }
+  if (it.walk) { if (h.held || !free(S, it.x, it.y)) return false; const was = { x: h.x, y: h.y }; h.x = it.x; h.y = it.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y }); if (S.duo) { leaving(S, h, was, log); if (!h.down) fetch(S, h, log); } return true; }
   const c0 = cardOf(S, it); if (S.duo && c0.to === 'robot' && c0.range === 1) { const t = runUp(S, h, it.id && get(S, it.id), it.at, log); if (h.down) return false; if (t) it = Object.assign({}, it, { id: t.id }); }
   const c = cardOf(S, it), id = it.card === 'shove' ? 'shove' : it.card === 'pickup' ? 'pickup' : Object.keys(CARDS).find(k => CARDS[k] === c); let t = it.id && get(S, it.id);
   log.push({ t: 'card', id: h.id, card: id, to: it.id });
@@ -634,21 +643,24 @@ function robotAct(S, r, log) { S.by = S.round + r.id; S.acter = r; log.push({ t:
   }
 }
 // ---- The two-point fight. Both sides: two points, a close-up attack includes the run, leaving an enemy's side gives it a free hit, low things halve a shot, tall things hide you. ----
-const WALK = 5, RUN = 6, GUN = 7, FREE = 6, ROCKET = 10, TALL = ['house', 'shop', 'van'];
-const DUO = { marksman: 1, gunner: 1, brawler: 1 }, SWAP = { leaper: 'marksman', trimmer: 'gunner', grabber: 'gunner', hauler: 'brawler' };
-Object.assign(ROBOTS, { marksman: { name: 'Marksman', look: 'leaper', hp: 20, dmg: 14, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero, every other round.' }, gunner: { name: 'Gunner', look: 'grabber', hp: 45, dmg: 11, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero: a big shot, then a burst.' }, brawler: { name: 'Brawler', look: 'hauler', hp: 82, dmg: 9, move: WALK, reach: RUN, likes: 'hero', does: 'Runs up and punches. Every other round it fires a rocket at the red ground.' } });
+const WALK = 5, RUN = 6, GUN = 7, FREE = 6, ROCKET = 10, TALL = ['house', 'shop', 'van', 'school', 'bus', 'container'], OPEN = ['lamp', 'water'], NEAR = 10, SEE = 9;
+const DUO = { tower: 1, marksman: 1, gunner: 1, brawler: 1 }, SWAP = { leaper: 'marksman', trimmer: 'gunner', grabber: 'gunner', hauler: 'brawler' };
+Object.assign(ROBOTS, { tower: { name: 'Signal tower', hp: 60, dmg: 0, move: 0, reach: 0, likes: 'hero', does: 'Calls a new robot every third round. Wreck all three towers to win.' }, marksman: { name: 'Marksman', look: 'leaper', hp: 20, dmg: 14, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero, every other round.' }, gunner: { name: 'Gunner', look: 'grabber', hp: 45, dmg: 11, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero: a big shot, then a burst.' }, brawler: { name: 'Brawler', look: 'hauler', hp: 82, dmg: 9, move: WALK, reach: RUN, likes: 'hero', does: 'Runs up and punches. Every other round it fires a rocket at the red ground.' } });
 const zoneAt = (S, z) => [{ x: z.x, y: z.y }].concat(around(z).filter(p => inb(p.x, p.y) && !S.tall[p.y * N + p.x]));
 function half(S, a, b) { // is b crouched behind something low, on the side the shot comes from?
   if (step(a, b) <= 1) return false; const P = p => HEX ? mid(p) : [p.x, p.y], [bx, by] = P(b), [ax, ay] = P(a), L = Math.hypot(ax - bx, ay - by);
   return around(b).some(n => { if (!inb(n.x, n.y) || !(S.low[n.y * N + n.x] || S.tall[n.y * N + n.x])) return false; const [nx, ny] = P(n); return ((nx - bx) * (ax - bx) + (ny - by) * (ay - by)) / (L * Math.hypot(nx - bx, ny - by)) > (HEX ? .8 : .64); }); }
-const foesOf = (S, u) => u.kind === 'hero' ? robots(S) : ready(S);
+const foesOf = (S, u) => u.kind === 'hero' ? robots(S).filter(r => !r.asleep && r.type !== 'tower') : ready(S);
+function wake(S, r, log) { for (const o of robots(S)) if (o === r || r.group && o.group === r.group && o.asleep) { o.asleep = false; o.act = null; log.push({ t: 'wake', id: o.id }); } }
+const alone = (S, p) => S.towers ? !robots(S).some(r => r.type !== 'tower' && cheb(r, p) <= NEAR) : false; // nobody near: a walk goes twice as far
+function fetch(S, h, log) { if (!S.items) return; const i = S.items.find(q => q.x === h.x && q.y === h.y); if (!i) return; S.items = S.items.filter(q => q !== i); if (i.kind === 'aid') h.hp = Math.min(h.max, h.hp + 12); else h.nextEnergy = (h.nextEnergy || 0) + 2; log.push({ t: 'item', id: h.id, item: i.id, kind: i.kind, hp: h.hp }); }
 const free1 = (S, u, from, to) => foesOf(S, u).filter(f => step(f, from) === 1 && step(f, to) !== 1 && !f.swiped); // who gets a free hit if u goes from here to there
 function leaving(S, u, from, log) { for (const f of free1(S, u, from, u)) { if (u.down || u.gone) return; f.swiped = 1; log.push({ t: 'swipe', id: f.id, to: u.id }); damage(S, u, FREE, log, u.kind === 'hero' ? 'attack' : undefined); } }
 const sides = (S, u, t, n) => (step(u, t) === 1 ? [{ x: u.x, y: u.y, d: 0 }] : []).concat(reach(S, u, n || RUN).filter(p => step(p, t) === 1));
 function runUp(S, h, t, want, log) { // run to the chosen side of the robot; if that is taken, the nearest open side; if the robot is gone, the nearest one in reach
   let ps = t ? sides(S, h, t) : []; if (!ps.length) { let best = null; for (const r of robots(S)) for (const p of sides(S, h, r)) if (!best || p.d < best.d) { best = p; t = r; ps = [p]; } if (!best) return null; want = null; }
   const p = want && ps.find(q => q.x === want.x && q.y === want.y) || ps.sort((a, b) => a.d - b.d)[0];
-  if (p.d) { const was = { x: h.x, y: h.y }; h.x = p.x; h.y = p.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y, run: 1 }); leaving(S, h, was, log); } return t;
+  if (p.d) { const was = { x: h.x, y: h.y }; h.x = p.x; h.y = p.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y, run: 1 }); leaving(S, h, was, log); if (!h.down) fetch(S, h, log); } return t;
 }
 const guns = r => !!kindOf(r).gun, blows = (S, r) => hitOf(r) * ((actOf(r) || {}).times || 1);
 // Where a robot would stand to attack each hero it can get to, best first. Same walk and run as the heroes.
@@ -661,14 +673,17 @@ function chances(S, r) {
   return out.sort((a, b) => b.s - a.s);
 }
 function toward(S, r, n, log) { // no one to hit: close in on the nearest hero
-  const hs = ready(S); let best = null, top = 1e9; if (!hs.length) return; const fs = hs.map(h => field(S, h)), far = p => Math.min(...fs.map(f => f[p.y * N + p.x]));
+  const hs = ready(S); if (S.towers && !hs.some(h => cheb(h, r) <= NEAR)) n *= 2; let best = null, top = 1e9; if (!hs.length) return; const fs = hs.map(h => field(S, h)), far = p => Math.min(...fs.map(f => f[p.y * N + p.x]));
   for (const p of [{ x: r.x, y: r.y, d: 0 }].concat(reach(S, r, n))) { const v = far(p) + p.d * .01; if (v < top) { top = v; best = p; } } if (best && best.d && top > 0) moveTo(S, r, best, log); }
 function moveTo(S, r, p, log) { const was = { x: r.x, y: r.y }; if (p.x === was.x && p.y === was.y) return; r.x = p.x; r.y = p.y; log.push({ t: 'move', id: r.id, x: r.x, y: r.y }); leaving(S, r, was, log); sprung(S, r, log); }
 function duoPlan(S, log) { // what each robot will do, and who it is after. Nobody moves yet
-  const aimed = {}; for (const r of robots(S)) { r.intent = r.zone = r.aim = null; r.tagged = false; r.act = kindOf(r).next(S, r, r.past); r.past = [r.act].concat(r.past); const A = actOf(r); if (!A.dmg && !A.tangle) continue;
+  const aimed = {}; for (const r of robots(S)) if (r.asleep && ready(S).some(h => cheb(r, h) <= SEE && sight(S, r, h))) wake(S, r, log);
+  for (const r of robots(S)) { if (r.asleep) { r.act = r.zone = r.aim = null; continue; } r.intent = r.zone = r.aim = null; r.tagged = false; r.act = kindOf(r).next(S, r, r.past); r.past = [r.act].concat(r.past); const A = actOf(r); if (!A.dmg && !A.tangle) continue;
     let best = null, top = -1e9; const see = {}; if (A.rocket) { for (const h of ready(S)) if (cheb(r, h) <= ROCKET) see[h.id] = 10 + 3 * ready(S).filter(f => f !== h && step(f, h) === 1).length; } else for (const c of chances(S, r)) if (see[c.h.id] === undefined) see[c.h.id] = c.s;
     for (const id in see) { const v = see[id] + rnd(S) * 6 - (aimed[id] || 0) * 3; if (v > top) { top = v; best = id; } } if (!best) continue; aimed[best] = (aimed[best] || 0) + 1; r.aim = best; if (A.rocket) { const h = get(S, best); r.zone = { x: h.x, y: h.y }; } } }
 function duoAct(S, r, A, log) {
+  if (!r.act) return; // only just woken up
+  if (r.type === 'tower') { if (A.call && robots(S).filter(o => o.type !== 'tower' && !o.asleep).length < 9) { const spot = reach(S, r, 2).sort((a, b) => b.d - a.d || a.y - b.y)[0], type = ['marksman', 'gunner', 'marksman', 'brawler'][S.calls++ % 4]; if (spot) { S.arrivals.push({ type, x: spot.x, y: spot.y, round: S.round + 1 }); log.push({ t: 'note', id: r.id, s: 'Called a robot' }); } } return; }
   const blow = (o, shot) => { const n = shot && half(S, r, o) ? Math.floor(hitOf(r) / 2) : hitOf(r); for (let i = 0; i < (A.times || 1); i++) if (!r.gone) damage(S, o, n, log, 'attack'); if (o.kind === 'hero' && !o.down) { if (A.tangle) o.tangle = 2; if (A.weak) o.weak += A.weak; if (A.vuln) o.vuln += A.vuln; } };
   if (A.rocket) { if (r.zone) { const ms = zoneAt(S, r.zone); log.push({ t: 'act', id: r.id, marks: ms, rocket: 1 }); for (const o of ms.map(m => at(S, m.x, m.y)).filter(Boolean)) if (o !== r) blow(o); r.zone = null; } if (!r.gone) toward(S, r, WALK, log); return; }
   if (!A.dmg && !A.tangle) { if (A.name === 'Eating scrap') return; if (guns(r)) { let best = null, top = 1e9; for (const p of [{ x: r.x, y: r.y, d: 0 }].concat(reach(S, r, WALK))) { let v = p.d * .05 + free1(S, r, r, p).length * 6; for (const h of ready(S)) { const d = cheb(p, h); v += d <= 1 ? 3 : d <= 9 && sight(S, h, p) ? (half(S, h, p) ? .7 : 2) : 0; v += Math.max(0, Math.min(...ready(S).map(q => cheb(p, q))) - GUN - WALK) * 2; } if (v < top) { top = v; best = p; } } moveTo(S, r, best, log); } else toward(S, r, WALK, log); return; }
@@ -714,15 +729,15 @@ function play(S0, plan, until) {
   }
   for (let i = 0; i < S.spark; i++) { const a = get(S, 'aaron'), r = a && robots(S).sort((p, q) => cheb(p, a) - cheb(q, a))[0]; if (r) { log.push({ t: 'note', id: r.id, s: 'Spark drone' }); damage(S, r, 3, log); } }
   for (const o of S.orbs) if (o === 'L') droneHit(S, 3, log, 'Spark drone'); else for (const f of heroes(S)) if (!f.down && (f.id === 'aaron' || S.net)) { const n = Math.max(0, 2 + S.focus + S.focusT); f.block += n; log.push({ t: 'block', id: f.id, n, block: f.block }); }
-  const done = () => { if (S.over) return S.over; if (!robots(S).length && !S.arrivals.length) S.over = 'win'; else if (heroes(S).every(h => h.down)) S.over = 'lose'; return S.over; };
+  const done = () => { if (S.over) return S.over; if (S.towers ? !robots(S).some(r => r.type === 'tower') : !robots(S).length && !S.arrivals.length) S.over = 'win'; else if (heroes(S).every(h => h.down)) S.over = 'lose'; return S.over; };
   if (!done()) {
     S.acting = true; log.push({ t: 'phase', s: 'robots' }); for (const r of robots(S)) r.block = 0; for (const h of heroes(S)) { h.had = [h.vuln, h.weak, h.frail]; h.slip = !!h.held; h.held = null; } // a grab lasts one round, and can't be renewed straight away
-    for (const r of robots(S)) if (!r.gone && !S.over) { robotAct(S, r, log); const A = actOf(r); if (!r.gone && A && A.after) { r.str += A.str; log.push({ t: 'note', id: r.id, s: 'Hits ' + A.str + ' harder' }); } } for (const r of robots(S)) { if (r.cracked) r.cracked--; if (r.weak) r.weak--; r.strT = 0; const k = kindOf(r); if (k && k.grows && r.past.length) { r.str += k.grows; log.push({ t: 'note', id: r.id, s: '1 stronger' }); } } for (const h of heroes(S)) { if (h.had[0]) h.vuln--; if (h.had[1]) h.weak--; if (h.had[2]) h.frail--; if (h.tangle) h.tangle--; }
+    for (const r of robots(S)) if (!r.gone && !S.over && !r.asleep) { robotAct(S, r, log); const A = actOf(r); if (!r.gone && A && A.after) { r.str += A.str; log.push({ t: 'note', id: r.id, s: 'Hits ' + A.str + ' harder' }); } } for (const r of robots(S)) { if (r.cracked) r.cracked--; if (r.weak) r.weak--; r.strT = 0; const k = kindOf(r); if (k && k.grows && r.past.length) { r.str += k.grows; log.push({ t: 'note', id: r.id, s: '1 stronger' }); } } for (const h of heroes(S)) { if (h.had[0]) h.vuln--; if (h.had[1]) h.weak--; if (h.had[2]) h.frail--; if (h.tangle) h.tangle--; }
     const p = !S.over && personStep(S); if (p) { const g = goalOf(S); g.x = p.x; g.y = p.y; log.push({ t: 'move', id: g.id, x: p.x, y: p.y }); if (p.x === S.door.x && p.y === S.door.y) { g.gone = true; S.goalState = 'safe'; log.push({ t: 'safe', id: g.id }); } }
     if (!S.over) for (const a of S.arrivals.slice()) if (a.round <= S.round) { // standing on the square holds a robot back for one round, no longer
       const o = at(S, a.x, a.y); let spot = o ? null : a;
       if (o && !a.late) { S.arrivals[S.arrivals.indexOf(a)] = Object.assign({}, a, { late: true, round: S.round + 1 }); log.push({ t: 'note', id: o.id, s: 'Held a robot back' }); damage(S, o, S.R.arrivalHit, log); continue; }
-      if (!spot) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (free(S, x, y) && (!spot || step({ x, y }, a) < step(spot, a))) spot = { x, y };
+      if (!spot) for (let y = 0; y < M; y++) for (let x = 0; x < N; x++) if (free(S, x, y) && (!spot || step({ x, y }, a) < step(spot, a))) spot = { x, y };
       S.arrivals.splice(S.arrivals.indexOf(a), 1); const u = spawn(S, a.type, spot.x, spot.y); log.push({ t: 'arrive', id: u.id, unit: Object.assign({}, u) }); }
     if (!done() && S.round >= S.R.maxRounds) S.over = 'time';
   }
@@ -735,11 +750,11 @@ function energyLeft(S, plan, hero) { // leaving Calm gives 2, and the order is t
   let e = S.decks[hero].energy, mode = (S.units.find(u => u.id === hero) || {}).mode; const mine = plan.filter(it => it.hero === hero && !it.walk).map(it => cardOf(S, it)).sort((a, b) => PHASES.indexOf(a.when) - PHASES.indexOf(b.when));
   for (const c of mine) { e -= c.cost; if (c === CARDS.runhot) e += 2; if (c === CARDS.steady || c === CARDS.holdsteady) mode = 'calm'; if (c === CARDS.overclock || c === CARDS.breakloose) { if (mode === 'calm') e += 2; mode = 'over'; } } return e;
 }
-function stepsLeft(S, plan, hero) { if (S.R.moveCost) return energyLeft(S, plan, hero) >= S.R.moveCost ? S.R.freeMove : 0; return S.R.freeMove - (S.units.find(u => u.id === hero).walked || 0) - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
+function stepsLeft(S, plan, hero, from) { if (S.R.moveCost) return energyLeft(S, plan, hero) >= S.R.moveCost ? S.R.freeMove * (from && alone(S, from) ? 2 : 1) : 0; return S.R.freeMove - (S.units.find(u => u.id === hero).walked || 0) - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
 // What the board looks like when a step of this kind comes round: nothing planned for a later step has happened yet, so nobody has run off or been wrecked by then.
 const upTo = (S, plan, st) => S.duo && S.order === 'type' ? plan.filter(it => STEPS.indexOf(stepOf(S, it)) <= STEPS.indexOf(st)) : plan;
 const wanted = (S, plan, hero, p) => S.duo && plan.some(it => it.late && it.hero !== hero && it.x === p.x && it.y === p.y); // a friend means to end up there
-function walks(S, plan, hero) { const late = S.duo && plan.some(it => it.hero === hero && !it.walk && stepOf(S, it) === 'hit'), P = play(S, upTo(S, plan, late ? 'leave' : 'move'), 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).filter(p => !wanted(S, plan, hero, p)).map(p => Object.assign({ hero, walk: true, x: p.x, y: p.y, d: p.d }, late ? { late: 1 } : {})).filter(still(S, plan, hero, late)); }
+function walks(S, plan, hero) { const late = S.duo && plan.some(it => it.hero === hero && !it.walk && stepOf(S, it) === 'hit'), P = play(S, upTo(S, plan, late ? 'leave' : 'move'), 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero, h); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).filter(p => !wanted(S, plan, hero, p)).map(p => Object.assign({ hero, walk: true, x: p.x, y: p.y, d: p.d }, late ? { late: 1 } : {})).filter(still(S, plan, hero, late)); }
 // A walk comes before cards already aimed at someone, so leave out spaces those cards couldn't reach from.
 function still(S, plan, hero, late) { if (!S.duo || late || !plan.some(it => it.hero === hero && it.card && it.id)) return () => true; const n = play(S, plan, 'hit').spoiled.length; return w => play(S, plan.concat(w), 'hit').spoiled.length <= n; }
 function options(S, plan, hero, card) { // every legal way to play this card now
@@ -760,7 +775,7 @@ function options(S, plan, hero, card) { // every legal way to play this card now
     case 'down': return mk(heroes(P).filter(f => f.down && step(f, h) === 1).map(f => ({ id: f.id })));
     case 'swap': return mk(F.filter(f => f.id !== hero && cheb(f, h) <= c.range).map(f => ({ id: f.id })));
     case 'sendfriend': return mk([].concat(...F.filter(f => f.id !== hero && !f.held && cheb(f, h) <= c.range).map(f => reach(P, f, 2).map(p => ({ id: f.id, x: p.x, y: p.y })))));
-    case 'tile': { const out = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (cheb({ x, y }, h) <= c.range && free(P, x, y) && sight(P, h, { x, y }) && !P.traps.some(t => t.x === x && t.y === y)) out.push({ x, y }); return mk(out); }
+    case 'tile': { const out = []; for (let y = 0; y < M; y++) for (let x = 0; x < N; x++) if (cheb({ x, y }, h) <= c.range && free(P, x, y) && sight(P, h, { x, y }) && !P.traps.some(t => t.x === x && t.y === y)) out.push({ x, y }); return mk(out); }
     case 'hack': { const out = []; for (const r of R) if (cheb(r, h) <= c.range && HEX) { let w = r.intent; for (let i = 0; i < 5; i++) { w = hexWay(-w.r, w.q + w.r); const p = ahead(r, w, 1); if (inb(p.x, p.y)) out.push(Object.assign({ id: r.id }, p, w)); } } else if (cheb(r, h) <= c.range) { let { dx, dy } = r.intent; for (let i = 0; i < 3; i++) { [dx, dy] = [-dy, dx]; const x = r.x + dx, y = r.y + dy; if (inb(x, y)) out.push({ id: r.id, x, y, dx: dx || 0, dy: dy || 0 }); } } return mk(out); }
   }
   return [];
@@ -775,6 +790,6 @@ function far(S, plan, hero, card) {
   const us = c.to === 'mate' ? heroes(P).filter(f => !f.down && f.id !== hero) : robots(P).filter(r => c.to !== 'sick' || r.virus), out = [];
   for (const u of us) if (!can(here, u)) { const w = sorted.find(w => can(w, u) && good(w)); if (w) out.push({ hero, card, id: u.id, via: w }); } return out;
 }
-const api = { half, sides, free1, sight, zoneAt, WALK, RUN, GUN, FREE, setGrid, far, costOf, kindOf, POOL, BASIC, dealDecks, STS2, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, PICKS, COLORLESS, RARE, SPIRE, actOf, hitOf, N, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, turn, stepOf, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
+const api = { half, sides, free1, sight, zoneAt, alone, WALK, RUN, GUN, FREE, setGrid, setBoard, get M() { return M; }, far, costOf, kindOf, POOL, BASIC, dealDecks, STS2, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, PICKS, COLORLESS, RARE, SPIRE, actOf, hitOf, get N() { return N; }, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, turn, stepOf, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
 })(typeof self !== 'undefined' ? self : this);
