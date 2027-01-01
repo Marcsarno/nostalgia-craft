@@ -73,3 +73,4 @@ header{display:flex;align-items:center;gap:10px;padding:4px 10px;min-height:48px
 }
 @media (orientation:landscape),(min-width:900px){#sheet{align-items:center;padding:8px}#sheetIn{border-radius:16px;max-height:100%}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.fl{animation-duration:2s}@keyframes up{to{opacity:0}}}
+#eye button[aria-pressed=true]{background:#46c8ff;color:#101114}

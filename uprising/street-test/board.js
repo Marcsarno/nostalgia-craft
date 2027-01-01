@@ -40,6 +40,11 @@ const PROPS = {
     b.box(1.95, 1.5, 1.08, color, x - .42, .98, z).box(1.97, .12, 1.1, mix(color, .7), x - .42, .55, z).box(1.99, .06, 1.12, '#f6efe2', x - .42, 1.72, z); b.add(wedge(.86, .98, 1.02, .6, .96), mix(color, 1.1), x + .98, .74, z).box(.05, .34, .84, '#39404f', x + 1.27, .98, z, 0, 0, .28).box(.34, .3, 1.04, '#39404f', x + .96, 1, z).box(.1, .14, 1.08, '#5b5863', x + 1.42, .34, z);
     b.box(.9, .5, 1.1, '#f6efe2', x - .5, 1.15, z).box(.5, .18, 1.12, '#a23b34', x - .5, 1.15, z); for (const q of [-1.02, .95]) for (const t of [-1, 1]) { const g = new THREE.CylinderGeometry(.27, .27, .16, 10); g.rotateX(Math.PI / 2); b.add(g, '#26252d', x + q, .27, z + t * .5); }
   },
+  shop(b, x, z, w, d, color) { // flat roof, striped awning, sign
+    const W = w - .24, D = d - .3, f = z + D / 2; b.box(W, 2.1, D, color, x, 1.05, z).box(W + .12, .2, D + .12, '#6d4f5b', x, 2.15, z).box(W - .25, .06, D - .25, '#8d7c80', x, 2.24, z).box(.7, .34, .6, '#b9b2b6', x - W * .2, 2.42, z - .3).box(.3, .5, .3, '#8a8288', x + W * .28, 2.48, z - .5);
+    b.box(W * .7, .8, .06, '#ffd98a', x - W * .1, .85, f + .01).box(W * .7 + .1, .08, .08, '#f6efe2', x - W * .1, .42, f + .02).box(.05, .8, .08, '#f6efe2', x - W * .1, .85, f + .02).box(.55, 1.2, .07, '#2a7f79', x + W * .36, .62, f + .01);
+    const n = 8; for (let i = 0; i < n; i++) b.box((W - .1) / n, .06, .5, i % 2 ? '#f6efe2' : '#c8453a', x - W / 2 + .05 + (i + .5) * (W - .1) / n, 1.42, f + .2, 0, .45); b.box(W * .62, .42, .08, '#2a7f79', x, 1.86, f + .03).box(W * .5, .1, .1, '#f6efe2', x, 1.86, f + .04);
+  },
   house(b, x, z, w, d, color) {
     const W = w - .24, D = d - .3, front = z + D / 2; b.box(W, 1.9, D, color, x, .95, z).box(W + .08, .22, D + .08, '#8b6f68', x, .11, z);
     const roof = new THREE.CylinderGeometry(0, 1, 1, 4, 1); roof.rotateY(Math.PI / 4); roof.scale((W + .5) / Math.SQRT2, 1.15, (D + .5) / Math.SQRT2); b.add(roof, '#6d4f5b', x, 2.47, z); b.box(.4, .8, .4, '#a5584a', x + W * .28, 2.6, z - .5);
@@ -50,17 +55,20 @@ const PROPS = {
   tree(b, x, z) { b.add(new THREE.CylinderGeometry(.1, .15, 1.1, 6), '#7a5340', x, .55, z); [[0, 1.55, 0, .68, '#d99a3a'], [.34, 1.3, .18, .46, '#c98430'], [-.3, 1.35, .1, .46, '#e6ad4a'], [.05, 2.05, -.05, .42, '#e6ad4a']].forEach(([a, h, c, r, k], i) => b.add(new THREE.IcosahedronGeometry(r, 0), k, x + a, h, z + c, i)); },
   fence(b, x, z, w) { b.box(w - .06, .07, .05, '#f3ede4', x, .24, z).box(w - .06, .07, .05, '#f3ede4', x, .46, z); for (let i = 0; i < w * 4; i++) { const px = x - w / 2 + .125 + i * .25; b.box(.13, .58, .05, '#fffaf0', px, .29, z + .04); } },
   lamp(b, x, z) { b.add(new THREE.CylinderGeometry(.16, .22, .2, 8), '#4a4755', x, .1, z).add(new THREE.CylinderGeometry(.045, .06, 2.5, 6), '#4a4755', x, 1.3, z).box(.6, .06, .07, '#4a4755', x + .25, 2.54, z).box(.36, .08, .18, '#3c3a46', x + .5, 2.52, z).box(.28, .04, .13, '#ffe9a8', x + .5, 2.465, z); },
+  barrier(b, x, z) { for (let i = 0; i < 6; i++) b.box(.14, .2, .07, i % 2 ? '#f6efe2' : '#e8722c', x - .35 + i * .14, .44, z); for (const s of [-1, 1]) b.box(.07, .5, .3, '#4a4755', x + s * .34, .25, z); },
   hydrant(b, x, z) { b.add(new THREE.CylinderGeometry(.15, .18, .5, 8), '#c8352b', x, .25, z).add(new THREE.SphereGeometry(.16, 8, 5), '#e0483a', x, .52, z).box(.5, .13, .13, '#e0483a', x, .34, z); },
   dumpster(b, x, z, w) { b.add(wedge(w - .3, .8, .7, w - .12, .84), '#3f7a5c', x, .46, z).box(w - .08, .07, .9, '#2f5d48', x, .89, z, 0, -.06); }
 };
 
-function blockGround() { // a road up the middle (columns 6-9), sidewalks at 5 and 10, back yards on both sides
-  const b = new Bake(), F = 30, hex = E.hex, L = HALF, out = .74, far = [[-30, -3, '#8fae56'], [-3, -2, '#d8cbbb'], [-2, 2, '#8a808a'], [2, 3, '#d8cbbb'], [3, 30, '#8fae56']];
-  for (const [a, e, c] of far) { b.tile(a, -F, e, F, -.02, mix(c, out)); }
-  const path = (x, y) => (x === 3 && (y === 4 || y === 11)) || (x === 12 && (y === 7 || y === 14)) || (y === 4 && x === 4) || (y === 11 && x === 4) || (y === 7 && x === 11) || (y === 14 && x === 11);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [px, pz] = P(x, y), k = (x + y) % 2, c = path(x, y) ? ['#dccfbe', '#d5c8b7'] : x < 5 || x > 10 ? ['#93b35a', '#8bab53'] : x === 5 || x === 10 ? ['#e0d3c3', '#d8cbbb'] : ['#8d838d', '#877d87']; if (hex) b.add(hexFlat(.5774), '#6f6672', px, 0, pz).add(hexFlat(.557), c[k], px, .004, pz); else b.tile(px - .5, pz - .5, px + .5, pz + .5, 0, c[k]); }
-  if (!hex) for (let i = 0; i <= N; i++) { const a = i - HALF; b.tile(a - .014, -L, a + .014, L, .004, '#6f6672'); b.tile(-L, a - .014, L, a + .014, .004, '#6f6672'); }
-  for (let z = -HZ() + .4; z < HZ() - .6; z += 2) b.tile(-.05 + (hex ? .25 : 0), z, .05 + (hex ? .25 : 0), z + 1.1, .008, '#f0c04a'); return b.mesh();
+function blockGround(S) { // the corner: a road up the middle (7-9) meets a cross street at the bottom (13-15), parking lot on the left, back yards on the right
+  const b = new Bake(), F = 30, hex = E.hex, L = HALF, out = .74, R = ROW(), Z = y => (y - HALF) * R;
+  const C = { road: ['#8d838d', '#877d87'], walk: ['#e0d3c3', '#d8cbbb'], lot: ['#a89da3', '#a2979d'], grass: ['#93b35a', '#8bab53'], path: ['#dccfbe', '#d5c8b7'] };
+  const kind = (x, y) => y >= 13 ? 'road' : y === 12 ? (x >= 7 && x <= 9 ? 'road' : 'walk') : x >= 7 && x <= 9 ? 'road' : x === 6 || x === 10 ? 'walk' : x > 10 ? (y === 10 && x > 10 && x < 13 || y === 3 && x > 12 ? 'path' : 'grass') : y >= 9 || y < 3 ? 'grass' : 'lot';
+  const g = mix('#8fae56', out), a = mix('#8a808a', out), w = mix('#d8cbbb', out), l = mix('#a2979d', out); b.tile(-F, -F, F, F, -.03, g); b.tile(-F, Z(13), F, Z(16) + .1, -.02, a); b.tile(-F, Z(12), F, Z(13), -.02, w); b.tile(-F, Z(16) + .1, F, Z(17), -.02, w); b.tile(-F, Z(3), -L, Z(9), -.02, l); b.tile(-2, -F, 3, -L * R, -.02, w); b.tile(-1, -F, 2, -L * R, -.015, a);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [px, pz] = P(x, y), k = (x + y) % 2, wall = S.tall && S.tall[y * N + x], c = hex && wall ? '#a8988e' : C[kind(x, y)][k]; if (hex) b.add(hexFlat(.5774), '#6f6672', px, 0, pz).add(hexFlat(wall ? .5774 : .557), c, px, .004, pz); else b.tile(px - .5, pz - .5, px + .5, pz + .5, 0, c); }
+  if (!hex) for (let i = 0; i <= N; i++) { const q = i - HALF; b.tile(q - .014, -L, q + .014, L, .004, '#6f6672'); b.tile(-L, q - .014, L, q + .014, .004, '#6f6672'); }
+  const mx = .5 + (hex ? .25 : 0); for (let z = Z(0) + .3; z < Z(11.4); z += 2) b.tile(mx - .05, z, mx + .05, z + 1.1, .008, '#f0c04a'); for (let x = -L + .4; x < L; x += 2) b.tile(x, Z(14.5) - .05, x + 1.1, Z(14.5) + .05, .008, '#f0c04a');
+  if (!hex) for (const y of [4, 5, 6, 7, 8, 9]) b.tile(-L + .1, Z(y) - .03, -L + .9, Z(y) + .03, .008, '#f4eee6'); return b.mesh();
 }
 function ground() { // y squares 0-3 yards, 4 and 9 sidewalks, 5-8 street, 10-15 parking lot. It carries on past the edge, darker and with no grid.
   const b = new Bake(), L = HALF, F = 30, Z = y => (y - HALF) * ROW(), hex = E.hex, band = (y0, y1, c, x0, x1, h) => b.tile(x0, Z(y0), x1, Z(y1), h || 0, c), out = .74;
@@ -82,7 +90,7 @@ window.makeBoard = function (holder, onTap, onView) {
   const mat = c => new THREE.MeshLambertMaterial({ color: lin(c) });
   const box = (w, h, d, c, x, y, z, rx, rz) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'string' ? mat(c) : c); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, 0, rz || 0); return m; };
   const group = (...a) => { const g = new THREE.Group(); a.forEach(m => g.add(m)); return g; };
-  let fixed = new THREE.Group(), pieces = {}, shades = new THREE.Group(), paint = new THREE.Group(), blocks = []; scene.add(fixed, paint, shades);
+  let fixed = new THREE.Group(), pieces = {}, bars = null, tallOnes = null, shades = new THREE.Group(), paint = new THREE.Group(), blocks = []; scene.add(fixed, paint, shades);
   const square = new THREE.PlaneGeometry(.94, .94); square.rotateX(-Math.PI / 2); const six = hexFlat(.54);
   const shade = new THREE.CircleGeometry(.38, 18); shade.rotateX(-Math.PI / 2); const shadeMat = new THREE.MeshBasicMaterial({ color: 0x2a1f3a, transparent: true, opacity: .34, depthWrite: false });
   const loaded = {};
@@ -123,10 +131,11 @@ window.makeBoard = function (holder, onTap, onView) {
     renderer, scene, cam, speed: 1, view: 'all',
     get px() { return H / (2 * now.d * TAN); }, // how many pixels one square is wide
     setArena(S, props) {
-      scene.remove(fixed); fixed = new THREE.Group(); scene.add(fixed); for (const k in pieces) scene.remove(pieces[k]); pieces = {}; blocks = S.blocks; const block = S.arena === 'block'; fixed.add(block ? blockGround() : ground());
-      const b = new Bake(); for (const p of props) { const [k, , , w, d, c] = p, all = E.covers(p).map(q => P(q.x, q.y)), m = i => all.reduce((n, a) => n + a[i], 0) / all.length;
-        if (k === 'hedge') for (const [x, z] of all) PROPS.hedge(b, x, z, 1, 1); else PROPS[k](b, m(0), m(1), w, k === 'house' ? d * ROW() + (E.hex ? .2 : 0) : d, c); } const m = b.mesh(); m.castShadow = true; fixed.add(m);
-      const o = new Bake(); if (block) { PROPS.house(o, -11.5, -5.5, 4, 3, '#a98f84'); PROPS.house(o, 11.8, -2.5, 4, 3, '#7f95a3'); PROPS.house(o, -11.5, 3, 4, 3, '#8b9a86'); PROPS.tree(o, -9.4, -1.6); PROPS.tree(o, 9.6, 1.4); PROPS.tree(o, 10.5, -6.5); PROPS.car(o, 0, -HZ() - 3, 1, 3, '#77717c'); } else PROPS.house(o, -11.5, -6.5, 5, 3, '#a98f84'); PROPS.house(o, 11.5, -6.5, 5, 3, '#7f95a3'); PROPS.tree(o, -9.3, -4.8); PROPS.tree(o, 15, -5); PROPS.car(o, -11, -2.5, 3, 1, '#77717c'); PROPS.car(o, 12, .5, 3, 1, '#77717c'); fixed.add(o.mesh());
+      scene.remove(fixed); fixed = new THREE.Group(); scene.add(fixed); for (const k in pieces) scene.remove(pieces[k]); pieces = {}; blocks = S.blocks; const block = S.arena === 'block'; fixed.add(block ? blockGround(S) : ground());
+      const low = new Bake(), high = new Bake(); for (const p of props) { const [k, , , w, d, c] = p, all = E.covers(p).map(q => P(q.x, q.y)), m = i => all.reduce((n, a) => n + a[i], 0) / all.length;
+        if (k === 'hedge') for (const [x, z] of all) PROPS.hedge(low, x, z, 1, 1); else { const big = k === 'house' || k === 'shop', b = block && (big || k === 'van') ? high : low, from = b.p.length; PROPS[k](b, m(0), m(1), E.hex && big && w === 3 ? 3.62 : w, big ? d * ROW() + (E.hex ? .2 : 0) : d, c); if (block && big) for (let i = from + 1; i < b.p.length; i += 3) b.p[i] *= .74; } } // squat on the corner map, so fewer people are hidden behind them
+      tallOnes = null; for (const q of [low, high]) if (q.p.length) { const m = q.mesh(); m.castShadow = true; fixed.add(m); if (q === high) tallOnes = m; }
+      const o = new Bake(); if (block) { PROPS.house(o, 11.8, -2.5, 4, 3, '#7f95a3'); PROPS.house(o, -11.5, 3.2, 4, 3, '#8b9a86'); PROPS.tree(o, -9.6, -6.6); PROPS.tree(o, 9.8, 1.6); PROPS.tree(o, 11, 3); PROPS.car(o, -10.6, -3.5, 3, 1, '#77717c'); PROPS.car(o, 11.5, HZ() - 1, 3, 1, '#77717c'); PROPS.car(o, .5, -HZ() - 3, 1, 3, '#77717c'); } else { PROPS.house(o, -11.5, -6.5, 5, 3, '#a98f84'); PROPS.house(o, 11.5, -6.5, 5, 3, '#7f95a3'); PROPS.tree(o, -9.3, -4.8); PROPS.tree(o, 15, -5); PROPS.car(o, -11, -2.5, 3, 1, '#77717c'); PROPS.car(o, 12, .5, 3, 1, '#77717c'); } fixed.add(o.mesh());
     },
     sync(list, snap) { // list: what stands where. snap: no walking.
       const seen = {}; for (const u of list) { if (u.gone) continue; seen[u.id] = 1; let g = pieces[u.id]; const fresh = !g; if (!g) g = pieces[u.id] = build(u); const was = g.userData.sq, [x, z] = P(u.x, u.y);
@@ -145,6 +154,11 @@ window.makeBoard = function (holder, onTap, onView) {
           const body = loaded[g.id] ? loaded[g.id].clone() : person('#ffffff', 1); body.traverse(o => { if (o.isMesh) { o.material = skin; o.castShadow = false; o.userData.own = 1; o.renderOrder = 3; } }); body.position.set(to[0], 0, to[1]); body.rotation.y = Math.PI - .4; if (g.aims.length) { const a = P(...g.aims[0]); if (a[0] !== to[0] || a[1] !== to[1]) body.rotation.y = Math.atan2(a[0] - to[0], a[1] - to[1]); } shades.add(body); }
         for (const q of g.aims) { const a = P(...q), d = Math.hypot(a[0] - to[0], a[1] - to[1]); if (d < .1) continue; const ux = (a[0] - to[0]) / d, uz = (a[1] - to[1]) / d; strip(to[0] + ux * .4, to[1] + uz * .4, a[0] - ux * .5, a[1] - uz * .5, .09, m, .05); const c = new THREE.Mesh(new THREE.CircleGeometry(.2, 3), m); c.userData.own = 1; c.rotation.set(-Math.PI / 2, 0, Math.atan2(-uz, ux)); c.position.set(a[0] - ux * .48, .05, a[1] - uz * .48); c.renderOrder = 2; shades.add(c); } }
       api.dirty = true;
+    },
+    cover(list, through) { // through: see through the buildings
+      if (tallOnes) { const m = tallOnes.material; if (m.transparent !== !!through) { m.transparent = !!through; m.opacity = through ? .3 : 1; m.depthWrite = !through; m.needsUpdate = true; } }
+      // a bar on each edge you can hide behind. low: light blue, half damage. tall: dark blue, no shot at all
+      if (bars) { scene.remove(bars); bars.geometry.dispose(); bars = null; } if (list.length) { const b = new Bake(); for (const c of list) { const [x, z] = P(c.x, c.y), [u, v] = P(c.nx, c.ny), dx = u - x, dz = v - z; b.box(c.tall ? .56 : .5, c.tall ? .16 : .1, c.tall ? .13 : .1, c.tall ? '#173a8c' : '#46c8ff', x + dx * .41, c.tall ? .08 : .05, z + dz * .41, Math.atan2(dx, dz)); } bars = b.mesh(); bars.material = new THREE.MeshBasicMaterial({ vertexColors: true }); scene.add(bars); } api.dirty = true;
     },
     jump(id) { if (pieces[id]) pieces[id].userData.hop = 1; },
     paint(list) { // colored squares: {x, y, c, o, s}

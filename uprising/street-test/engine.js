@@ -287,16 +287,25 @@ const ARENAS = [
       ['lamp', 6, 9, 1, 1], ['hedge', 10, 9, 2, 1], ['lamp', 15, 9, 1, 1],
       ['car', 2, 11, 1, 3, '#3f7d88'], ['car', 4, 11, 1, 3, '#d9d4c8'], ['car', 12, 11, 1, 3, '#b5433a'], ['car', 14, 11, 1, 3, '#54779f'],
       ['lamp', 10, 13, 1, 1], ['dumpster', 0, 15, 2, 1]] },
-  // Made for the two-point fight (Marc, Jan 1), from what XCOM, Zero Company and Gears Tactics maps do: see research/map-design.md. Our own layout.
+  // Made for the two-point fight (Marc, Jan 1), from what XCOM, Zero Company and Gears Tactics maps do: see research/map-design.md. Our own layout, drawn once for squares and once for hexes (hex:).
   // bots: where robots start, in the order they are added (opts.crowd says how many). later: who comes in afterwards.
-  { id: 'block', name: 'The block', goal: 'none', idea: 'Four houses in a zigzag, a road of crashed cars, back yards on both sides.',
-    map: ['.......1........', '................', '................', '................', '................', '................', '................', '..............2.',
-          '................', '................', '................', '................', '................', '................', '.....d...m......', '......a.c.......'],
-    bots: [['gunner', 6, 4], ['marksman', 10, 3], ['brawler', 8, 5], ['gunner', 10, 6], ['marksman', 3, 5], ['gunner', 8, 1], ['marksman', 13, 2], ['brawler', 5, 1], ['gunner', 0, 3], ['marksman', 10, 0]],
+  { id: 'block', name: 'The corner', goal: 'none', idea: 'A corner shop and a house split the block into three ways up: parking lot, road, back yards.',
+    map: ['......1.........', '................', '................', '................', '................', '...............2', '................', '................',
+          '................', '................', '................', '................', '................', '................', '...a.m..d...c...', '................'],
+    bots: [['gunner', 8, 3], ['marksman', 4, 3], ['brawler', 9, 5], ['gunner', 12, 5], ['marksman', 11, 1], ['gunner', 1, 2], ['marksman', 7, 0], ['brawler', 2, 4], ['gunner', 14, 4], ['marksman', 3, 0]],
     later: ['marksman', 'gunner', 'brawler', 'marksman', 'gunner'], arrive: [],
-    props: [['house', 2, 1, 3, 3, '#8fa9bd'], ['house', 11, 4, 3, 3, '#e0c295'], ['house', 2, 8, 3, 3, '#c9967f'], ['house', 11, 11, 3, 3, '#9db08c'],
-      ['hedge', 6, 2, 2, 1], ['car', 9, 2, 1, 3, '#54779f'], ['car', 5, 6, 3, 1, '#b5433a'], ['hedge', 0, 6, 2, 1], ['van', 8, 8, 3, 1, '#c79a4e'], ['dumpster', 14, 9, 2, 1],
-      ['car', 6, 9, 1, 3, '#d9d4c8'], ['hedge', 9, 11, 1, 2], ['hedge', 1, 12, 2, 1], ['car', 4, 13, 3, 1, '#3f7d88'], ['fence', 8, 13, 2, 1], ['fence', 14, 3, 1, 1], ['hedge', 12, 0, 2, 1], ['hydrant', 11, 15, 1, 1], ['hedge', 15, 7, 1, 1], ['lamp', 5, 3, 1, 1], ['lamp', 10, 10, 1, 1]] }
+    props: [['shop', 3, 5, 3, 3, '#c9967f'], ['house', 11, 7, 3, 3, '#e0c295'], ['house', 13, 0, 3, 3, '#8fa9bd'], ['house', 0, 10, 3, 3, '#9db08c'], ['van', 7, 7, 3, 1, '#c79a4e'],
+      ['car', 7, 2, 1, 3, '#54779f'], ['hedge', 1, 1, 2, 1], ['car', 4, 1, 2, 1, '#3f7d88'], ['hedge', 11, 2, 1, 2], ['hedge', 13, 5, 2, 1], ['dumpster', 0, 4, 2, 1],
+      ['car', 1, 6, 1, 3, '#d9d4c8'], ['car', 9, 9, 1, 3, '#b5433a'], ['hedge', 6, 10, 1, 2], ['fence', 4, 9, 2, 1], ['hedge', 14, 11, 2, 1], ['hedge', 11, 12, 1, 1],
+      ['car', 7, 13, 3, 1, '#3f7d88'], ['hedge', 3, 13, 3, 1], ['fence', 12, 13, 2, 1], ['hedge', 9, 0, 1, 1], ['barrier', 10, 14, 1, 1], ['barrier', 6, 15, 1, 1], ['lamp', 10, 5, 1, 1], ['lamp', 6, 12, 1, 1]],
+    hex: {
+      map: ['......1.........', '................', '................', '................', '................', '...............2', '................', '................',
+            '................', '................', '................', '................', '................', '................', '...a.m..d...c...', '................'],
+      bots: [['gunner', 9, 3], ['marksman', 4, 3], ['brawler', 9, 5], ['gunner', 12, 5], ['marksman', 11, 1], ['gunner', 1, 2], ['marksman', 7, 0], ['brawler', 2, 4], ['gunner', 14, 4], ['marksman', 3, 0]],
+      props: [['shop', 3, 5, 3, 3, '#c9967f'], ['house', 11, 7, 3, 3, '#e0c295'], ['house', 13, 0, 3, 3, '#8fa9bd'], ['house', 0, 9, 3, 3, '#9db08c'], ['van', 7, 7, 3, 1, '#c79a4e'],
+        ['car', 7, 2, 1, 3, '#54779f'], ['hedge', 1, 1, 2, 1], ['car', 4, 1, 2, 1, '#3f7d88'], ['hedge', 11, 3, 2, 1], ['hedge', 13, 5, 2, 1], ['dumpster', 0, 4, 2, 1],
+        ['car', 0, 6, 1, 3, '#d9d4c8'], ['car', 9, 9, 1, 3, '#b5433a'], ['hedge', 6, 10, 1, 2], ['fence', 4, 9, 2, 1], ['hedge', 14, 11, 2, 1], ['hedge', 12, 11, 1, 1],
+        ['car', 7, 13, 3, 1, '#3f7d88'], ['hedge', 3, 13, 3, 1], ['fence', 11, 13, 2, 1], ['hedge', 9, 0, 1, 1], ['barrier', 10, 14, 1, 1], ['barrier', 6, 15, 1, 1], ['lamp', 10, 5, 1, 1], ['lamp', 6, 12, 1, 1]] } }
 ];
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 // ---- Board shape: squares, or hexes with straight rows where every second row sits half a space to the right ----
@@ -314,7 +323,8 @@ function hexAt(px, py) { // which hex a point falls in; px, py measured in hexes
 }
 const mid = p => [p.x + (p.y & 1) / 2, p.y * .866];
 // The spaces a prop covers. On hexes a car parked up and down the board stands at a slant, along a row of hexes.
-function covers([k, x, y, w, d]) { const out = []; if (HEX && k === 'car' && w === 1) { for (let i = 0; i < d; i++) out.push(ahead({ x, y }, WAYS.hex[5], i)); return out; } for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) out.push({ x: x + i, y: y + j }); return out; }
+function covers([k, x, y, w, d]) { const out = []; if (HEX && w === 3 && d === 3 && (k === 'house' || k === 'shop')) { for (let j = 0; j < 3; j++) for (let i = 0; i < (j === 1 ? 4 : 3); i++) out.push({ x: x + i - (j === 1 && !(y & 1) ? 1 : 0), y: y + j }); return out; } // on hexes a house is 3, 4, 3: even on both sides
+  if (HEX && k === 'car' && w === 1) { for (let i = 0; i < d; i++) out.push(ahead({ x, y }, WAYS.hex[5], i)); return out; } for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) out.push({ x: x + i, y: y + j }); return out; }
 const ORDER = ['dave', 'aaron', 'chris', 'marc'];
 
 function rnd(S) { let t = S.seed = (S.seed + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
@@ -330,7 +340,7 @@ const robots = S => S.units.filter(u => u.kind === 'robot' && !u.gone);
 const goalOf = S => S.units.find(u => (u.kind === 'box' || u.kind === 'person') && !u.gone);
 const free = (S, x, y) => !solid(S, x, y) && !at(S, x, y);
 
-const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; return HEX ? Object.assign({}, A, { props: A.props.map(p => p[0] === 'hedge' && p[1] === 15 ? ['hedge', 15, 0, 1, 2] : p) }) : A; };
+const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; return HEX ? A.hex ? Object.assign({}, A, A.hex) : Object.assign({}, A, { props: A.props.map(p => p[0] === 'hedge' && p[1] === 15 ? ['hedge', 15, 0, 1, 2] : p) }) : A; };
 function newFight(arenaId, seed, opts) {
   opts = opts || {};
   const A = arenaOf(arenaId), R = Object.assign({}, RULES, (opts.foes || 'elite') !== 'spire' ? { maxRounds: 25 } : {}, opts.rules); // elites have far more health, so the clock is longer
@@ -624,7 +634,7 @@ function robotAct(S, r, log) { S.by = S.round + r.id; S.acter = r; log.push({ t:
   }
 }
 // ---- The two-point fight. Both sides: two points, a close-up attack includes the run, leaving an enemy's side gives it a free hit, low things halve a shot, tall things hide you. ----
-const WALK = 5, RUN = 6, GUN = 7, FREE = 6, ROCKET = 10, TALL = ['house', 'van'];
+const WALK = 5, RUN = 6, GUN = 7, FREE = 6, ROCKET = 10, TALL = ['house', 'shop', 'van'];
 const DUO = { marksman: 1, gunner: 1, brawler: 1 }, SWAP = { leaper: 'marksman', trimmer: 'gunner', grabber: 'gunner', hauler: 'brawler' };
 Object.assign(ROBOTS, { marksman: { name: 'Marksman', look: 'leaper', hp: 20, dmg: 14, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero, every other round.' }, gunner: { name: 'Gunner', look: 'grabber', hp: 45, dmg: 11, move: WALK, reach: GUN, likes: 'hero', does: 'Shoots one hero: a big shot, then a burst.' }, brawler: { name: 'Brawler', look: 'hauler', hp: 82, dmg: 9, move: WALK, reach: RUN, likes: 'hero', does: 'Runs up and punches. Every other round it fires a rocket at the red ground.' } });
 const zoneAt = (S, z) => [{ x: z.x, y: z.y }].concat(around(z).filter(p => inb(p.x, p.y) && !S.tall[p.y * N + p.x]));
@@ -726,10 +736,15 @@ function energyLeft(S, plan, hero) { // leaving Calm gives 2, and the order is t
   for (const c of mine) { e -= c.cost; if (c === CARDS.runhot) e += 2; if (c === CARDS.steady || c === CARDS.holdsteady) mode = 'calm'; if (c === CARDS.overclock || c === CARDS.breakloose) { if (mode === 'calm') e += 2; mode = 'over'; } } return e;
 }
 function stepsLeft(S, plan, hero) { if (S.R.moveCost) return energyLeft(S, plan, hero) >= S.R.moveCost ? S.R.freeMove : 0; return S.R.freeMove - (S.units.find(u => u.id === hero).walked || 0) - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
-function walks(S, plan, hero) { const P = play(S, plan, 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).map(p => Object.assign({ hero, walk: true, x: p.x, y: p.y, d: p.d }, S.duo && plan.some(it => it.hero === hero && !it.walk && stepOf(S, it) === 'hit') ? { late: 1 } : {})); }
+// What the board looks like when a step of this kind comes round: nothing planned for a later step has happened yet, so nobody has run off or been wrecked by then.
+const upTo = (S, plan, st) => S.duo && S.order === 'type' ? plan.filter(it => STEPS.indexOf(stepOf(S, it)) <= STEPS.indexOf(st)) : plan;
+const wanted = (S, plan, hero, p) => S.duo && plan.some(it => it.late && it.hero !== hero && it.x === p.x && it.y === p.y); // a friend means to end up there
+function walks(S, plan, hero) { const late = S.duo && plan.some(it => it.hero === hero && !it.walk && stepOf(S, it) === 'hit'), P = play(S, upTo(S, plan, late ? 'leave' : 'move'), 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).filter(p => !wanted(S, plan, hero, p)).map(p => Object.assign({ hero, walk: true, x: p.x, y: p.y, d: p.d }, late ? { late: 1 } : {})).filter(still(S, plan, hero, late)); }
+// A walk comes before cards already aimed at someone, so leave out spaces those cards couldn't reach from.
+function still(S, plan, hero, late) { if (!S.duo || late || !plan.some(it => it.hero === hero && it.card && it.id)) return () => true; const n = play(S, plan, 'hit').spoiled.length; return w => play(S, plan.concat(w), 'hit').spoiled.length <= n; }
 function options(S, plan, hero, card) { // every legal way to play this card now
   const c = cardOf(S, { hero, card }); if (!c || costOf(S, hero, card) > energyLeft(S, plan, hero) || plan.some(it => it.hero === hero && (it.card === card || it.drop === card)) || (S.set !== 'first' && card === 'shove')) return [];
-  const P = play(S, plan, c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (S.duo && stepOf(S, { hero, card }) === 'hit' && plan.some(it => it.hero === hero && it.late)) return []; if (!h || h.done || h.down || (h.tangle && S.foes !== 'sts2' && attack(c))) return []; const base = { hero, card };
+  const P = play(S, upTo(S, plan, stepOf(S, { hero, card })), c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (S.duo && stepOf(S, { hero, card }) === 'hit' && plan.some(it => it.hero === hero && it.late)) return []; if (!h || h.done || h.down || (h.tangle && S.foes !== 'sts2' && attack(c))) return []; const base = { hero, card };
   const mk = a => a.map(o => Object.assign({}, base, o)), R = robots(P), F = heroes(P).filter(f => !f.down);
   switch (c.to) {
     case 'self': return [base];
@@ -738,7 +753,7 @@ function options(S, plan, hero, card) { // every legal way to play this card now
     case 'mate': return mk(F.filter(f => f.id !== hero && cheb(f, h) <= c.range).map(f => ({ id: f.id })));
     case 'drone': return P.orbs.length ? [base] : [];
     case 'drop': { const left = S.decks[hero].hand.filter(c => c.uid !== card && !plan.some(it => it.hero === hero && (it.card === c.uid || it.drop === c.uid))); return left.length ? left.map(c => Object.assign({ drop: c.uid }, base)) : [base]; }
-    case 'robot': if (S.duo && c.range === 1) return mk([].concat(...R.map(r => sides(P, h, r).map(p => ({ id: r.id, at: { x: p.x, y: p.y }, d: p.d })))));
+    case 'robot': if (S.duo && c.range === 1) return mk([].concat(...R.map(r => sides(P, h, r).filter(p => !wanted(S, plan, hero, p)).map(p => ({ id: r.id, at: { x: p.x, y: p.y }, d: p.d })))));
       return mk(R.filter(r => canHit(P, h, r, c.range)).map(r => ({ id: r.id })));
     case 'friend': return mk(F.filter(f => cheb(f, h) <= c.range).map(f => ({ id: f.id })));
     case 'anyone': return mk(R.concat(F, goalOf(P) && goalOf(P).kind === 'person' ? [goalOf(P)] : []).filter(u => u.id !== hero && step(u, h) === 1).map(u => ({ id: u.id })));
