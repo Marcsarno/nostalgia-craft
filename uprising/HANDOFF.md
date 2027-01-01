@@ -1,0 +1,40 @@
+# Uprising: Rogue Operators (working title)
+
+Written Jan 1, 2027 for the Claude Code chat that builds the game. The design doc holds the full plan; where they differ, go by Marc's newest word.
+
+- Design doc: https://claude.ai/artifact/Gu8MMDyEakpUTA5ZjADRg9 (start with "Where it stands now")
+- Playable test fight: https://claude.ai/artifact/QwvxkU9Da4xXvjcdZaMjsd
+
+## The game
+- Browser co-op for Marc, Dave, Aaron and Chris as themselves ten years from now. Chip upgrades, hacked helper robots, real streets, fixed angled camera from above. Phone and PC mixed, voice with mute, light enough for an older iPhone.
+- Turns: everyone plans at once, then watches it play out. Friends' plans are visible; the outcome is a surprise.
+- One polished hour, a campaign played once. Marc writes the story.
+- Classes, locked to each guy: Dave Bulwark, Aaron Override, Chris Tracker, Marc Anchor.
+- 3 energy a turn. A short free move. Attacks always hit. Robots mark the squares they will hit. A buddy can pick up a knocked-out hero.
+- Join with a four-letter code. Marc's own PC hosts through Tailscale, his own website is the way in. Test that link first on Monday, Jan 4. None of it is tested.
+
+## Cards and balance
+- Only Slay the Spire cards for now, renamed as believable tech. They are locked. Made-up cards, Dave's shove included, may come back later.
+- Balance through the robots, and tell Marc results before changing anything.
+- Goal: health saved over a run of about five boards is the difficulty. Regular play almost dies but still wins. Bad card picks can lose. Always picking the worst must lose.
+- Robots follow Slay the Spire's mini bosses: Hauler is Gremlin Nob, Trimmer is Byrdonis, Grabber is Lagavulin, Leaper is Sentry.
+- Power box: 4 energy near it, back to 3 once it's lost.
+- Neighbor: not in every fight, maybe only the final one. Losing the neighbor loses the match. Marc wants to see the layout first: how far, a door the robots must break, ways to block them.
+- Bots: in test-fight, `node bots.js lot|street|dock smart|regular|random|worst 20`; read bots.js for the five-in-a-row run.
+- Newest result (Jan 1, 12:51 PM), five in a row without the neighbor, from 154 team health: smart finished 20 of 20 runs with about 125 left, regular 78 of 80 with about 45, random 0 of 40, worst 0 of 20. That is the balance Marc asked for. Regular play still loses the power box nearly every time. The side street now has nothing to protect and starts without the Leaper.
+
+## Art
+- The burger place picture (pictures/09-burger-place.jpg) is the standard: hard flat cuts, warm light, soft purple shadows.
+- Heroes come from Tripo, about 10,000 triangles each, in heroes/. They face +X, arms out, one color picture each. Scale by height: Marc 74.7, Chris 73, Dave 72, Aaron 69 inches. Not rigged or animated.
+- Marc rated his 10 of 10 from far and 9 up close. heroes/marc.glb is the cleaned-up version (9,153 triangles): Tripo had given him six fingers on each hand, now five, and his eyelids, lips and ears are fixed. test-fight/heroes still holds the older one. Check the other three for extra fingers and the same small mistakes. Dave's leg braces are lumpy at the hips and mostly missing from behind.
+- He likes visible flat squares. No gray-box characters. No animation until the fights are fun.
+- New Tripo builds and paid pictures need his yes. He makes pictures with the generator in his After Wedding Quest chat.
+
+## Still open
+Phone upright or sideways. The neighbor fight's layout. Whether the Leaper stays. The oldest phone the four will play on. Whether a pick-up costs a point. Story, tone and the final name. The fight hasn't been tried on a real iPhone.
+
+## How Marc works
+He watches his usage, so keep runs short and explain in plain words. Show him results even when you don't like them.
+
+## What's in this page's files
+test-fight/ (source; game.html is its index.html), heroes/ (full-quality Tripo models), pictures/, portraits/ (the four friends' drawn faces), research/ (positioning and arena notes). Full-size originals of the pictures are in Marc's Claude Duet files.

@@ -1,0 +1,19 @@
+import json,struct,numpy as np,io,sys
+from PIL import Image
+T='/mnt/project-files/four-player-game/tripo/'
+def load(f):
+  b=open(f,'rb').read();n=struct.unpack('<I',b[12:16])[0];j=json.loads(b[20:20+n]);B=b[28+n:]
+  def acc(i):
+    a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];ty={5120:'i1',5121:'u1',5122:'<i2',5123:'<u2',5125:'<u4',5126:'<f4'}[a['componentType']];k={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]
+    o=v.get('byteOffset',0)+a.get('byteOffset',0);st=v.get('byteStride',0) or np.dtype(ty).itemsize*k;isz=np.dtype(ty).itemsize*k
+    r=np.frombuffer(b''.join(B[o+q*st:o+q*st+isz] for q in range(a['count'])),ty).reshape(-1,k)
+    if a.get('normalized'): r=np.maximum(r.astype('f4')/np.iinfo(r.dtype).max,-1)
+    return r
+  p=j['meshes'][0]['primitives'][0];at=p['attributes'];im=j['images'][0];v=j['bufferViews'][im['bufferView']]
+  nd=j['nodes'][0]
+  return acc(at['POSITION']).astype('f4'),acc(at['NORMAL']).astype('f4'),acc(at['TEXCOORD_0']).astype('f4'),acc(p['indices']).ravel(),B[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']],j
+if __name__=='__main__':
+  for n in ('marc','dave','chris','aaron'):
+    P,N,U,I,img,j=load(T+n+'-tripo-10k-uncompressed.glb');print(n,P.shape,N.shape,U.min(0),U.max(0),len(I)//3,Image.open(io.BytesIO(img)).size,len(img),j['textures'],j.get('samplers'),{k for k in j['nodes'][0]})
+    z=np.abs(P[:,2])
+    print('  '.join(f"{a:.2f}:{P[(z>=a)&(z<a+.04),1].min():.2f}..{P[(z>=a)&(z<a+.04),1].max():.2f}" for a in np.arange(0,.5,.04)))

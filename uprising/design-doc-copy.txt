@@ -1,0 +1,892 @@
+ 
+ Four-player fantasy game: design doc 
+ · 
+ Up to four friends play as themselves, ten years from now, using chip upgrades to fight hacked helper robots together. It’s turn-based and runs in a browser on phone or PC, with voice chat built in. 
+ Where it stands now 
+ This is the newest word, from January 1 at 12:50 PM. If anything further down disagrees, go by this part. 
+ Cards 
+ Only Slay the Spire cards for now: each one gets a tech name from your world, and its numbers are locked. 
+ Made-up cards wait: Dave’s shove is one of them. They may come back later. 
+ Balance goes through the robots: if a fight is too easy or too hard, change the robots and leave the cards alone. 
+ How hard it should be 
+ The health you save is the difficulty: it carries across a run of about five boards, like climbing the Spire. 
+ Regular play: you almost die, but you still win. 
+ Bad card picks: you can lose. 
+ Always picking the worst card: you must lose. 
+ The robots 
+ Each one follows a mini boss from Slay the Spire and not an opening fight, so getting greedy is punished. 
+ Hauler, like Gremlin Nob: 82 to 86 health. He roars first, then rams for 14 or cracks for 6, and cards that aren’t attacks make him angrier. 
+ Trimmer, like Byrdonis: 81 to 84 health. It swaps between one cut for 13 and three nicks for 3 each, and it gets stronger the longer you wait. 
+ Grabber, like Lagavulin: 109 to 111 health. It sleeps up to 3 rounds behind a shell of 8, then slams for 18 and drains you. 
+ Leaper, like a Sentry: 38 to 42 health. It swaps between jamming your deck with dead cards and a pounce for 9. 
+ What you protect 
+ Power box: near it you get 4 energy instead of 3. Lose it and you’re back to 3. 
+ The neighbor: not in every fight. “Maybe the final fight includes the neighbor.” Losing the neighbor loses the match. 
+ Other goals: these get added a little later, once winning is close without them. 
+ Still open for the neighbor fight, in your questions: 
+ How far away is the neighbor? 
+ Do the robots have to bust through a door first? 
+ How can you block them? 
+ The five-board test so far 
+ Bots played it. The team starts with 154 health, and this is what was left after each board. Losing the neighbor didn’t count here. 
+ How they played 
+ Board 1 
+ Board 2 
+ Board 3 
+ Board 4 
+ Board 5 
+ Smart 
+ 149 
+ 134 
+ 128 
+ 126 
+ 105 
+ Regular 
+ 120 
+ 89 
+ 70 
+ 53 
+ 39 
+ With one robot fewer on the side street, regular play ends at about 49. 
+ Also open: question 9, whether players hold the phone upright or sideways. 
+ What success looks like 
+ “If I can get 1 hour of gameplay out of this, to me that’s a success. If it’s polished.” 
+ Size: nothing “huge and deep”. It’s a vertical slice, which means one small piece of the game that’s fully finished, “polished enough to where it works and it’s fun”. 
+ No gray box : the first playable test uses the low-polygon phone versions of the heroes, robots and street, because they’re quick to make . 
+ Lots of testing with bots: they try different decisions to make sure none of them break the game. 
+ What to settle first 
+ Guides to design docs agree on starting small: 
+one page to begin
+ , and more detail only after the idea has been tested. This order is adapted from 
+Unity’s one-page guide
+ , and it keeps the questions on track. 
+ The idea in one sentence: drafted above, for you to change. 
+ What players do every round: turns , energy , the free move and attacks that always hit are settled. Question 11 is open . 
+ How you win and lose: partly settled. Friends pick each other up, and losing what you protect makes the mission harder. What ends a fight for good is still open . 
+ The world and who you are: mostly settled, see The world. 
+ How long and what shape: a campaign you design, played in episodes. The first one is about an hour . 
+ How it should feel: open, question 10. 
+ Controls and look: open, questions 8 and 9. 
+ What the first version must have: one polished hour, with the steps suggested in The first fight and Monday. 
+ What waits for later: started in the same section. 
+ What you’ve decided 
+ Gameplay first: the combat is what your group loved most in Gloomhaven. 
+ Turn-based for the proof of concept: it has to flow and not take forever. 
+ Plan, then watch: everyone chooses at the same time, submits, and then it plays out. This is how you’ll start. 
+ Energy, like Slay the Spire: cards cost different amounts, and you choose how to spend it or build up more. 
+ A short free move every turn: bigger moves come from cards. How many squares it covers is open for testing. 
+ Attacks always hit: an attack does the number on the card. The surprises come from the cards you’re dealt and from how the street changes. 
+ You see your friends’ plans while planning: where they’ll move, who they’ll attack and what they’ll do. How it all turns out stays a surprise. 
+ Friends pick you up: when a hero is knocked out, a friend can run over and get them back in the fight. 
+ A different thing to protect on each map: lose the power box and you lose its extra energy. Lose the neighbor and you lose the match, so the neighbor is saved for a later fight, maybe the last one . 
+ Nobody sits waiting: there is always something to do during someone else’s turn. 
+ Up to 4 players: some on phones, some on PC, designed for both. 
+ Light enough for older phones: not everyone has the newest one. 
+ Voice with a mute button: friends talk while they play. 
+ Three graphics settings: one for PC, one for a modern iPhone and one for an old iPhone. Even on an iPhone 10 or 11 it has to open, look good and play well. 
+ No gray box: the first playable test uses the low-polygon phone versions, “because it seems like it’s made very quickly.” 
+ A story you write: scripted by you, not by an AI dungeon master, with true choices. 
+ A campaign, not repeat runs: if the first one’s a success, you write a continuation or a different story with the same rules for the following week. 
+ Some randomness: plans can be talked over, but the result isn’t certain. 
+ Random cards over action points: they’re more fun, because “it makes you have some real choices”. 
+ Pick yourself, and your class comes with you : friends type a four-letter code , see the group and choose themselves. For the first run, each class is locked to its person . 
+ Classes inspired by Slay the Spire 1 and 2: how classes differ, how cards are balanced and how you level up. That’s also what makes it worth playing again. 
+ Four starting classes: Bulwark (Dave), Override (Aaron), Tracker (Chris) and Anchor (Marc). The names are locked in for now . 
+ Made for adults: an adventure for grown-ups. 
+ Planning first : a small test fight now exists for trying out the rules . 
+ You also said Shadowstone’s mix is “exactly what I’m going for” . Since then you’ve chosen a campaign over repeat runs, so what carries over is the team fighting, and the skill cards and gear that grow as you play. 
+ The world 
+ This is from what you said on the call on January 1, so change anything that was misheard. 
+ When: about ten years from now. It still looks familiar, but AI has changed a lot. 
+ Where: no named place. It’s your own design. 
+ Heroes: the real people playing, as themselves. 
+ Powers: AI chips and cybernetic upgrades in everyone give them their abilities. 
+ What went wrong: AIs from other countries, built without the same safeguards, caused real havoc. 
+ Enemies: people used those AIs to hack safe helper robots and turn them into armies. 
+ Tone: grounded and possible, but still fantasy. It’s not a story where the machines take over. 
+ Still to name: the helper robots, and the game. 
+ What a fight looks like: you want to see real streets, sidewalks, houses and broken-down cars, not a dungeon or “a bunch of rocks”. 
+ Camera: fixed, looking down at an angle, like XCOM or Star Wars Zero Company. 
+ The four heroes 
+ These are your first ideas from the call. You said “I don’t know if it’s great”, so all of it can change. Everyone wears fairly regular clothes. 
+ Marc: 6’3” and athletic. The leader, the family man and the all-rounder. Upgrade not decided. 
+ Chris: a bit shorter and muscular, military style. The hunter. Upgrade not decided. 
+ Aaron: 5’9” in the game . A headpiece with goggles that help him see or aim, and an energy gun. 
+ Dave: 6 foot and very big all over, with an exoskeleton on his legs that helps him walk. 
+ The robots 
+ Like Tesla’s Optimus, but more dangerous looking, in a few different versions. 
+ They come from real everyday jobs that people would hand to a robot: yard work, construction, cleaning and cooking. “Like this is all realistic.” 
+ Four ideas so far, pictures made with ChatGPT: 
+ Grabber, a house helper: you like the long arms and that you can see the wires. 
+ Hauler, a mover: “I like the big one.” 
+ Trimmer, for the yard: “pretty interesting”. 
+ Leaper, for roof repairs: you haven’t said yet. 
+ How they fight: each one now follows a mini boss from Slay the Spire, listed in Where it stands now . 
+ Story outline 
+ This one’s yours to write. A rough line for each is plenty, and the order can change. 
+ How it opens: 
+ What the four of you are trying to do: 
+ The first fight: 
+ What changes halfway: 
+ A choice the group makes: 
+ The last fight: 
+ How it ends, and what’s left for next week: 
+ This or that 
+ Elev en picks make this your own version, and the first three shape everything else. Nothing here is decided until an answer is filled in. 
+ 1. How should turns work ? 
+ A. Everyone plays at once: like Slay the Spire 2. Cards go off one after another as you play them, so you can talk and react. It can get hectic , and it needs a limit so nobody’s turn goes on forever . 
+ B. Plan, then watch: all four lock in a move, then it plays out. Plans can go wrong, which is funny, but you can’t react halfway. 
+ C. One at a time: it’s the clearest, but three people wait. 
+ Your answer: B, plan, then watch, as the way to start. Your reasons: “more interesting random things could happen that way”, and playing all at once could be frustrating when someone else hits something first and you end up rushing to go before them. 
+ For later: try the version where everyone plays at once and see which one your friends like better. 
+ T he order things happen in : never by who submitted first, or the rushing comes back. Suggestion: the same four steps every round, whi ch ar e set up, move, shove, then hit. If two cards fall in the same step, hero order decides, and that order moves along by on e ea ch round . 
+ 2. Short runs or one long story? 
+ A. Runs: a new set of rooms every game night, finished in one sitting. 
+ B. Story: chapters you write, played in order, where choices carry over. 
+ C. Both: your written story ties the runs together, and choices change the next run. 
+ Your answer: closest to B, a story told in episodes. You’d design a campaign that isn’t meant to be repeated. In your words, “if it’s a success and it’s enjoyable, then I would design a continuation of the story or a different story with the same rule set for the following week.” 
+ How this fits with classes: in the first campaign, everyone plays the class matched to them. Y ou also said that choosing a class makes the game worth playing again , so free choice is an idea for a later episode . 
+ Suggestion: keep the rules and the story separate from the start, so a new episode is new writing, streets and robots, and not a new game. 
+ 3. How many cards do you play in a turn ? 
+ A. A hand and energy: like Slay the Spire. You’re dealt about five cards and pla n as many as three energy can pay for. It’s the most choice, but with four players up to twelve cards could play out while you watch . 
+ B. Two cards from your hand : you’re dealt a hand and plan two of them, close to Gloomhaven. There’s still a real choice, and the watching stays short . 
+ C. One card plus a free step: it’s the quickest to plan and watch , and you’re never stuck out of reach. 
+ Your answer: A, the Slay the Spire rules. You get a certain amount of energy each turn, and cards cost different amounts. Building up more, or having to “pick and choose” how you spend it, “could be part of the fun as well”. 
+ Still open: how much energy you start with, and how many cards you’re dealt. Slay the Spire uses three energy and five cards, which is a good place to begin testing. 
+ Ways to build up energy, as ideas to test: 
+ Bulwark: gains some when he takes a hit. 
+ Override: steals it from robots. 
+ Tracker: earns it when a marked target goes down. 
+ Anchor: calm mode saves it for a later turn. 
+ Watch out for: four players each playing several cards makes the watching part longer, and later cards find that their target has moved more often. Time a full round in the first playable fight, and limit how much energy anyone can save up . 
+ 4. What does moving cos t? 
+ A. A short free move: you get one every turn, and bigger moves are on cards. You’re never stuck out of reach. 
+ B. Moving costs energy: every step is a choice between getting somewhere and doing something. 
+ Suggestion: A. 
+ Your answer: A, a short free move each turn. You said “free move is important.” Bigger moves come from cards, and how many squares you get is open for testing . 
+ To settle after that: what the street itself does for you. 
+ A. Cover, like XCOM: duck behind cars and walls on a square grid. Position matters most. 
+ B. Use the street, like Midnight Suns: objects around you become weapons, so there’s less hiding and more action. 
+ C. Hexes, like Gloomhaven: simple, clear steps, but real streets fit them less neatly. 
+ Where you’re heading: you loved the idea from Into the Breach, where enemies show which squares they’re about to hit. That gives the free move a job, because you step out of the way. 
+ Specific squares: the map runs on squares, “even though it might look good”. 
+ Breakable things: “maybe things are destructible.” 
+ Shoving: push a robot into another robot’s attack. “Dave definitely has a bigger shove.” 
+ Suggested rules for all three are in the section called Why it matters where you stand, ready to test . 
+ 5. Do attacks always hit ? 
+ A. Always: an attack does the number on the card, so a good plan pays off. 
+ B. They can miss: every shot shows its odds, like XCOM. It’s tense, but a 95% shot that misses feels unfair. 
+ Your answer: A, locked in. Attacks always hit and do the number on the card. 
+ Where the surprises come from instead: you never know which cards you’ll be dealt, and th e s t re et may have changed by the time your move happens . 
+ 6. How does the group settle a story choice? 
+ A. Votes on a wheel: everyone votes, then a wheel spins, and more votes means better odds. 
+ B. Most votes wins: it’s simple and fair, with no surprise. 
+ C. One hero decides: a different player gets the say each time. 
+ Your answer: not picked yet. 
+ 7. What happens when a hero goes down? 
+ A. Friends revive you: the fight turns into a rescue. 
+ B. You become a ghost: you still help or cause trouble, so nobody sits out. 
+ C. The team shares lives: lose them all and the team starts that fight over . 
+ Your answer: A, a friend can run over and pick you up. You called it “a good idea.” 
+ An idea, not agreed yet: picking someone up costs the helper something, like 1 energy, so it’s a real choice. 
+ Still open: what happens if all four of you are down. 
+ 8. Paper cutouts or 3D figures? 
+ A. Paper cutouts: flat draw ings of you and your friends , like the miniatures you drew. They’re light on older phones. 
+ B. 3D figures: they have more wow, but they’re heavier on phones and take longer to make. 
+ C. Cutouts on a 3D street : flat heroes with real light and depth around them. 
+ Your answer: leaning toward B, and the first playable fight will use the low-polygon 3D versions. The finished look isn’ t final . 
+ 9. Phone upright or sideways? 
+ A. Upright: one thumb, cards at the bottom, a smaller board. 
+ B. Sideways: a bigger board that matches the PC view, and two hands. 
+ Your answer: not picked yet. 
+ 10. Serious or funny? 
+ A. Serious world, funny friends: the danger is real, and the jokes come from you four. 
+ B. Mostly serious: tense, with a story that hits hard. 
+ C. Mostly funny: silly robots, silly upgrades and big laughs. 
+ Your answer: not picked yet. 
+ 11. How different should the classes be? 
+ A. Very different: each class has its own cards and its own trick, like Slay the Spire 2. 
+ B. Different, but you can borrow: you also find cards from a friend’s class, like Shadowstone. 
+ C. Mostly the same: everyone shares one set of cards, and a class is a small bonus. 
+ Your answer: not picked yet. 
+ The four starting classes each have their own trick, which already leans toward A. 
+ Why it matters where you stand 
+ Robots show their hits first, and a shoved robot takes its hit with it. So the fun is turning them on each other, not only stepping aside. 
+ This was written before the test fight. Its cards, robots and numbers have moved on, so go by Where it stands now at the top. Cards that shove are set aside for now . 
+ What Into the Breach learned 
+ Dodging alone was too easy: when enemies only chased the players, 
+all they had to do was walk away
+ . So the makers had enemies attack buildings, which can’t move. 
+ Shoving beats damage: one of its makers says the push is 
+usually more impactful
+ than the hit. 
+ Simple enemies work: they 
+don’t care what the others are doing
+ , and that’s why you can trick them. 
+ Everyone planning at once can work: Atlas Reactor played every turn out 
+in the same fixed order
+ , so nobody won by clicking first. 
+ One round 
+ Robots mark their hits: you see the squares, the damage and who goes first. 
+ Everyone plans: you see where your friends will move, who they’ll attack and what they’ll do. How it turns out stays a surprise. Y ou can undo until you lock in. 
+ Watch it play out: always in four steps, which are set up, move, shove, then hit. 
+ Robots act: in the order they showed. 
+ New robots arrive: on squares marked a round earlier. Stand on one to block it, and take 1 damage. 
+ The rules that do the work 
+ Street: 8 by 8 squares, three or four robots at once, and five rounds a fight. 
+ Free move: 2 squares. 
+ Shove: everyone pushes 1 square. Dave pushes 2, or 3 if he was hit last round. 
+ Bump: shove a robot into something solid, and both take 2 damage. 
+ Cover: a robot’s shot stops at the first thing in its way, so a car or Dave can take it. 
+ Breaking things: a fence takes 1 hit, and a car takes 2. 
+ If your target moved: you still hit it if you can reach it, or the nearest robot. If there’s nobody, you block 2, so no turn is wasted. 
+ Friends never hurt friends: but you can shove one out of danger. 
+ A different thing to protect on each map 
+ This is your idea. Every map gives you “a real reason to run and engage”, so you can’t just keep backing away from the robots. 
+ A mobile power box: something from your story, like a special Wi-Fi, that boosts Dave’s exoskeleton or everyone’s tech. While you’re in range you get 4 energy instead of 3. If the robots blow it up, you lose the extra one . 
+ A person: the robots go after someone, and you have to keep them safe. 
+ If you fail: th is mission goes on, but it gets harder. Nothing carries over to the next one . “Not only did you fail, but now like you’re in a tougher spot.” 
+ Settled since: losing the box takes you back to 3 energy, and losing the person loses the match. Which map gets which thing to protect is for later. 
+ Ideas to keep it hard but not hopeless, not agreed yet: weaker heroes lose more, which makes them weaker again. One game designer calls that a 
+slippery slope
+ , and says it’s better when there’s a limit and it wears off. 
+ Start with 3: losing the box drops you back to 3 energy, and dropping to 2 is saved for a hard map. 
+ Say the price first: everyone sees what they’ll lose before the fight starts. 
+ Ease off somewhere else: when the box goes, no new robots arrive the next round. 
+ Leave a way back: two heroes beside the box spend 1 energy each to restart it, once per fight. 
+ What counts as in range: within 2 squares when the round starts, shown as a glow on the street. 
+ The person: they walk toward a safe door, one square a round. If a robot grabs them it becomes a chase, and a shove makes it let go. Lose them and you lose the matc h. 
+ The bots can play it with 3 and with 2, and show if 2 makes the fight hopeless. 
+ Four robots to start with 
+ The se were the first ideas, and the test fight doesn’t use them. It uses the Hauler, Trimmer, Grabber and Leaper from Where it stands now . 
+ Robot 
+ Goes after 
+ What it does 
+ How you beat it 
+ Nailer, a builder 
+ The thing you’re protecting , or the nearest hero 
+ Shoots in a line for 2 
+ Block the shot, or turn it on another robot 
+ Loader, from a warehouse 
+ The nearest hero 
+ Charges in a line for 3 
+ Step aside and let it crash 
+ Minder, a care robot 
+ A hero standing alone 
+ Grabs you for 2, so you can’t walk 
+ A friend shoves one of you free 
+ Sweeper, a street cleaner 
+ The biggest group of heroes 
+ Hits all four sides for 2 
+ Shove it in among the robots 
+ Start with the Nailer and the Loader, then add one robot per fight. 
+ What each of you does to the street: Dave shoves farthest and blocks shots. Aaron points a robot’s hit another way. Chris traps squares and marks targets. Marc moves a friend or swaps places with one. 
+ One round, played through 
+ A Loader is about to hit Aaron, a Nailer is aiming at the house, and a Minder is holding Chris. 
+ Aaron steps away. 
+ Dave shoves the Nailer 2 squares, into the Loader’s path. 
+ Marc shoves the Minder off Chris, and Chris shoots the Nailer. 
+ The Loader charges, hits the Nailer and wrecks it before it can shoot. 
+ The house is safe and nobody’s hurt. It took all four of you. 
+ What to test first 
+ Is it fun with only the Nailer and the Loader? If not, nothing else will fix it. 
+ Can everyone tell what a robot will do within a few seconds, on the oldest phone? 
+ How long does planning take with no clock? Then try 60 seconds. 
+ When a friend’s shove changes your plan, do you laugh or groan? 
+ Is one person calling every move? 
+ Bots: do four that only step aside win? If so, the robots need more targets that can’t move. 
+ Bots: is there ever a start where you can’t save the thing you’re protecting? And after you lose it, can you still win ? 
+ How the similar games differ 
+ All six play online with at least four people, and the biggest difference is how they handle turns. 
+ Game 
+ How turns work 
+ Where luck comes in 
+ Shape 
+ What people say 
+Shadowstone
+ All heroes act, then all enemies 
+ Random rooms and card rewards 
+ Runs of 
+45 minutes to 2 hours
+ Not out yet, so demo feedback only 
+Sunderfolk
+ Heroes go in any order, one card each 
+ A small “fate” deck changes each hit 
+ One story campaign with a town 
+ 93% positive on Steam, 2,000 reviews 
+Gloomhaven (PC and console)
+ Everyone picks 
+two cards at the same time
+ A deck changes each hit 
+ Long campaign, or random missions 
+87 out of 100
+ from PC Gamer 
+Slay the Spire 2
+Everyone plays cards at once
+ until all press End Turn 
+ The cards you draw, and a wheel for group votes 
+ Runs 
+“Worth it just for the co-op”
+ , says PCGamesN 
+Inkbound
+ Everyone moves and attacks at once 
+ Upgrades differ every run 
+ Runs 
+ 87% positive on Steam, 2,784 reviews 
+Wildermyth
+ Turn-based, up to five players 
+Dice decide
+ how story events go 
+ Story campaigns where heroes age and change 
+ 95% positive on Steam, 11,751 reviews 
+ Gloomhaven’s multiplayer: yes, up to four players online, and its publisher says PC and consoles can play together. 
+ The street -battle game s you named 
+ You brought up these three on the call. What I read about the first two didn’t mention playing with friends, so that part would be yours . 
+Marvel’s Midnight Suns
+ : it runs on cards, hits always land, and objects around you do big damage. It’s the nearest to cards on a real street. 
+Star Wars Zero Company
+ : no cards. Each person gets three action points, cover helps, and every shot shows its odds. 
+ XCOM: squads, cover and city streets. I looked at pictures of it, not its rules. 
+ Card play with friends 
+ Yes, Slay the Spire-style cards work with everyone playing at once. Slay the Spire 2 does it with up to four friends, and 
+PCGamesN
+ says the game is “worth it just for the co-op”. 
+ You’re starting another way: everyone plans at once, then it plays out. This section shows what’s still worth borrowing. 
+ How its team turn works 
+ Everyone plays at once: there are no player turns. Cards go off 
+one after another
+ , in the order people play them. 
+ The turn ends together: the enemies act once all four press End Turn. You can take that back while a friend is still going. 
+ Yours alone: your deck, hand, energy, health and gold. 
+ Shared: the map, the enemies, and anything that weakens an enemy. If you make it weaker, everyone hits it harder. 
+ Helping each other: some cards only exist in co-op, like giving a friend strength or taking a hit for them. 
+ More players: enemies get far more health, and their attacks hit everyone. 
+ Going down: you sit out the rest of that fight, then come back with 1 health if the team wins. 
+ What players look at 
+ The first thing to read is the enemy. Its next move floats over its head before anyone plays a card. 
+ Over the enemy: a small sword with the damage number, or a shield if it will defend. In the picture below it will hit for 6 and also defend. 
+ Bottom of the screen: your own five cards, what each costs, and your energy. 
+ Top left: a small row for each player with a name, a health bar, the energy left and how many cards they hold. 
+ Over a friend’s head: a small see-through copy of the card they’re thinking about. 
+ One tap away: a friend’s whole deck. 
+ So each turn is one question: do I block that 6, or spend my energy finishing it first? With friends, it becomes: who blocks, and who sets up the big hit? 
+ Three friends in one fight. The lizard shows its next move, and the friend at the back is thinking about the card over their head. Slay the Spire 2 by Mega Crit, screenshot by PCGamesN. 
+ A card that only exists in co-op, aimed at a friend to make them stronger this turn. Slay the Spire 2 by Mega Crit, screenshot by PCGamesN. 
+ How much fits on a phone 
+ The PC screen can’t just shrink. I measured the picture: at iPhone size, friends’ names and the words on the cards would be about half the size that’s comfortable to read. 
+ Suggestion for a phone: 
+ Always showing: your cards, your energy, and each enemy’s next move in big numbers. 
+ Kept small: three friend badges with a face, a health bar and a “ready” mark. 
+ On a tap: the full words on a card, or a friend’s hand. 
+ On the street itself: a faint outline of where a friend plans to move or hit. 
+ What carries over to your game 
+ Everyone playing at once: you keep the best half. Everyone plans at once, so nobody waits for a turn, and nobody has to race a friend . 
+ Enemies showing their next move: it carries over and gets better, because on a street you can also see where the hit will land and step away. 
+ Cards that set up a friend: these carry over, and this is the heart of it. 
+ One move after another : this carries over, so you can follow what happened. On a street, a friend may move the robot you aimed at before your turn comes up, and that’s where the surprises come from . 
+ Sitting out when you’re down: better not to copy this. It breaks your rule that nobody sits waiting. 
+ Enemies with just more health: better not to copy this either. 
+One PC Gamer writer
+ found that underwhelming at first. 
+ Suggestion: a plan that goes wrong should still do something. If your robot has moved, you hit whatever is there now or the nearest robot, so a bad plan is funny and never a wasted turn . 
+ Problems to avoid and things to test 
+ People love Slay the Spire 2’s co-op, but they ran into the same few problems. Learning from them now saves you testing later. 
+ What went wrong there 
+ One player’s endless turn: a card combo can go on forever while everyone watches. Co-creator 
+Casey Yano
+ says they made those combos harder because “your friend just has to wait”. A player even made 
+a turn timer
+ that starts when everyone else is done. 
+ “Solo but together”: that’s how 
+one player
+ described it, and 
+another
+ was annoyed that a basic block card can’t protect a friend. In November the makers added more co-op cards for every class and let you use 
+nearly any potion on a friend
+ . 
+ Same enemies, more health: 
+Evan Lahti at PC Gamer
+ found that underwhelming at first. He wants enemies, powers and gear made only for teamwork. 
+ Two players had it hardest: many players said 
+two was tougher than three or four
+ , though some disagreed. The same November update made enemies block less in two-player games. 
+ Nothing to do once you’re down: 
+one player
+ said it “really breaks the flow of the game”. 
+ Wasted setups: 
+Nat Smith at PCGamesN
+ had a card that doubles friends’ damage, but a partner hit first and the bonus was lost. 
+ Talking and seeing: there’s no voice chat in the game, and players asked to 
+see each other’s hands
+ . 
+ Losing a player: if someone leaves for good, 
+nobody can take their place
+ . 
+ Games falling out of step: two players’ games stopped matching so often that fixes came in update after update, from March to November. 
+ What to do about it in your game 
+ These are suggestions, in the order that matters most. 
+ No endless turns: planning first mostly fixes this, because everyone can only plan what their energy pays for. Limit how much can be saved up, so it stays fixed . The wait moves to the slowest planner, so start a clock once three players are ready . 
+ Every class can protect a friend: put it in the starting cards, not in rare finds. 
+ A way to say “set this up for me” : tap a robot or a spot while planning, and your friends see it. Cards that set up a friend go off early in the round, so the bonus isn’t lost . 
+ Robots built for teams: like one that can only be hurt from behind, so somebody has to draw it away. 
+ One shared game in the middle: your PC holds the only real copy and every phone just shows it , so games can’t drift apart. 
+ A robot fills in: if a friend drops out, a simple helper plays their turn until they’re back. 
+ What the bots should try 
+ You asked for lots of bot testing, so different decisions don’t break the game. The details here are suggestions. 
+ Random players: four bots that pick any card they’re allowed to, for thousands of fights. 
+ Stubborn players: bots that only attack, only protect, never move, or all go for the same robot or spot. 
+ Every group of friends : all four of you, and every group of two or three, since each person brings their own clas s. 
+ Every story choice: each path through the hour, so no choice leads to a dead end. 
+ Bad connections: a bot that leaves, reloads the page, comes back late, or never submits a plan. 
+ It counts as broken if: 
+ the fight freezes or can never end 
+ a hero or robot ends up off the street, inside a car or on top of someone 
+ two screens show different things 
+ a player has no move they’re allowed to make 
+ one card or class mix wins almost every time, or almost never 
+ Bots find what’s broken, but they can’t tell you if it’s fun. That check stays with you and your friends. 
+ Test these with your friends 
+ Does anyone wait more than about 30 seconds with nothing to do? 
+ How long does one round take, from dealing the cards to the end of the watching part? 
+ Does everyone help a friend at least once in each fight? 
+ Did anyone ruin a friend’s plan by accident, and was it funny or annoying? 
+ Is watching the plans play out fun every round, or does it start to drag? 
+ Did a plan that went wrong still feel like your turn counted? 
+ Does anyone feel rushed to submit? 
+ Is it fair with two, three and four players? 
+ Does the person who goes down still have something to do? 
+ Can someone lock their phone, come back and keep playing? 
+ Can you follow the fight on the oldest phone without asking what happened? 
+ Not read yet: the makers’ own write-up on building the multiplayer, because its site doesn’t let me open it. Casey Yano also talks about adding co-op about an hour into 
+this podcast
+ , which I can’t listen to. 
+ Classes, cards and leveling 
+ You were right that Sunderfolk and Shadowstone are far less popular, but the class ideas in both are strong. Sunderfolk’s busiest moment on Steam was about 890 players, against more than 520,000 for Slay the Spire 2. But 93% of its Steam reviews are positive, so the people who tried it liked it . 
+ What makes a class feel different 
+ In all four games, the best classes have one trick that nobody else has, and most have their own meter for it. 
+ Slay the Spire 1: the Ironclad gets stronger and heals after fights. The Silent uses poison and lots of cheap cards. The Defect keeps orbs that work by themselves. The Watcher can double the damage given and taken . 
+ Slay the Spire 2: it keeps the first three and adds two. The Necrobinder has a giant bony hand that soaks up hits . The Regent saves up stars as a second kind of energy. 
+ Sunderfolk: the Berserker builds rage by getting hurt. The Bard swaps places with friends and drops music notes that help whoever picks them up. The Pyromancer sets the ground on fire, friends included. The Rogue hits hardest after ending a turn with no enemy beside them. 
+ Shadowstone: the Witch plants mushrooms that heal or explode. The Assassin marks a target, and finishing it makes them stronger. Heroes can also pick up cards from other classes. 
+ How cards stay balanced 
+ Small start: a starter deck of about ten simple cards, then a pick of one card out of three after each fight. 
+ Real costs: you get three energy a turn, so you can never play everything. 
+ Fewer is better: a small, strong deck beats a big one, so skipping a card is a real choice. 
+ Checked with players: the makers go by feel first, then look at 
+which cards people pick and win with
+ . A card nobody picks gets changed. 
+ How leveling works 
+ Slay the Spire 1 and 2: you grow during one run through new cards, upgraded cards and gear, then start over. Between runs you unlock new choices, not more strength. 
+ Sunderfolk: levels are kept for the whole story, with new cards and one big special move at level 6. 
+ Shadowstone: both. Runs start fresh, and finished runs earn points for lasting upgrades. 
+ Suggestion: closer to Sunderfolk now that it’s a campaign. Your deck and level carry over from one episode to the next, and you pick one new card out of three after each fight. A different story starts everyone fresh, and that could be the moment to let people swap classe s . 
+ The four starting classes 
+ You said yes to these four, and that they feel “pretty good”. The names are locked in for now . 
+ B ulwark , matched to Dave: a walking wall. T he exoskeleton soaks up hits, and the more damage it takes, the harder he swings back. Borrows from the Ironclad. 
+ Override , matched to Aaron: the goggles launch small drones, and he can hack a robot to fight for you for a turn. Borrows from the Defect’s orbs. 
+ Tracker, matched to Chris: the hunter sets traps, marks a target, and does damage that adds up every turn. Borrows from the Silent’s poison. 
+ Anchor , matched to Marc: the leader who holds the team together has two modes. Calm mode makes friends stronger. Battle mode hits hard but leaves him exposed. Borrows from the Watcher. 
+ Suggestion for the damage that adds up: robots don’t bleed, so call it a leak. A leaking robot loses a little power every turn, and a hit to the same spot makes it worse. Sparks and dripping coolant would show it clearly, even on a small screen. 
+ Your idea for the cards: start from Slay the Spire’s numbers, “because they already have a pretty strong balance”, and give each ability a new name that makes sense as tech in your world. 
+ Ideas from our call, which you said “all sound pretty good”. Since then you’ve settled the rule: only Slay the Spire cards for now, renamed as tech. 
+ Dave, from the Ironclad: Strength becomes hydraulic pressure in his leg rig. Cards that cost health become his exoskeleton overheating. 
+ Chris, from the Silent: poison becomes a virus dart that eats a robot’s systems a bit more each turn. It could replace the leak idea above. The small, cheap shiv cards become throwing knives. 
+ Aaron, from the Defect: the orbs become small drones, one that zaps and one that puts up a frost shield. Focus becomes the processing power in his goggles. 
+ You, from the Watcher: her stances become modes on your chip. Calm is a tactical mode that saves up energy. Wrath is overclock, where you deal double damage and take double too. 
+ The catch: those numbers were balanced for one person playing alone. With four of you, the robots get tuned to match, and the cards stay as they are . 
+ A rule for every card: our own name and our own wording, never the game’s. 
+ Decided for the first run: each class is locked to its person. Dave is the Bulwark, Aaron the Override, Chris the Tracker and Marc the Anchor. 
+ Why: it’s “a little bit easier to start”, and you can tailor each class to your friends’ “individual personalities”, which you think “could be pretty fun as well”. 
+ Signature cards , set aside for later : cards only that person could have, based on what they’re known for. You want to keep the game simple first, so these stay empty for now . 
+ Dave, the Bulwark: to fill in 
+ Aaron, the Override: to fill in 
+ Chris, the Tracker: to fill in 
+ Marc, the Anchor: to fill in 
+ Later, if it’s a success : you can open it up so anyone can pick any class . 
+ Extra class ideas 
+ These suggestions came before the four starting classes. Most of them are now part of one, so what’s left here is for later . 
+ Mover: swaps places with friends and leaves power cells where they stood. From Sunderfolk’s Bard. It’s the best one left for a fifth class, or a few of its cards could go to the Anchor . 
+ Overheater, now in the B ulwark : getting hit builds heat that powers bigger hits. The extra twist to keep is that too much heat burns you. 
+ Hacker and Drone partner, now in the Override : a hacked robot fights on your side, and a small drone can take hits for you. 
+ Street trapper, now in the Tracker: cars, hydrants and power lines set to go off later. 
+ What to borrow, what to avoid 
+ Players love setting up each other’s moves, and they get frustrated when they can’t tell why something happened. The notes after each lesson on your game are suggestions. 
+ Worth borrowing 
+ Moves that set up a friend’s move: this is Shadowstone’s whole pitch, like shoving a monster into an exploding mushroom. For you: every card should help someone else land a bigger hit. 
+ Everyone busy at once: Slay the Spire 2 and Inkbound both do it. For you: this is the strongest fix for waiting. 
+ A wheel for group votes: in Slay the Spire 2, 
+a spin decides the path
+ , and more votes mean better odds. For you: it’s close to your idea of talking it over and letting luck decide. 
+ A peek at your friends’ plans: Slay the Spire 2 shows a teammate’s card as 
+a ghost over their head
+ . For you: it helps planning even when someone is muted. 
+ New powers often: one Shadowstone demo player liked 
+gaining cards so often
+ more than Gloomhaven or Sunderfolk. For you: give a reward after every room. 
+ Choices that leave a mark: Wildermyth’s heroes carry scars, friendships and changes forward. For you: a strong fit for a story you write yourself. 
+ Worth avoiding 
+ Confusing results: Shadowstone demo players 
+asked for a log
+ because they couldn’t see why damage was low. For you: show each result big and slow enough to read on a phone. 
+ A messy screen: PC Gamer found Inkbound 
+harder to read
+ with more players. For you: play the moves out one after another. 
+ Rooms that feel the same: Shadowstone players want 
+more map shapes
+ . For you: a few very different rooms beat many similar ones. 
+ Nights that run long: a Demeo adventure takes 
+about three hours
+ , with no shorter option. For you: make stopping points. 
+ Losses that feel unfair: one Shadowstone boss ends 
+about 1 in 3 tries
+ , and its makers say they haven’t got fairness right yet. For you: show what a monster will do before it does it. 
+ No way to take back a mis-tap: it was a big complaint about 
+Gloomhaven on PC
+ . For you: fingers slip on phones, so add an undo until you lock in. 
+ A thin story: reviewers found Sunderfolk’s talk 
+lighthearted but empty
+ . For you: this is where your writing can beat it. 
+ One slow device holding everyone up: Gloomhaven on PC 
+paused 3 to 5 seconds
+ after moves while a Switch caught up. For you: test early with the oldest phone in your group. 
+ Where Shadowstone stands 
+ It isn’t out yet. It reaches Steam Early Access on 
+January 21, 2027, for $14.99
+ , on Windows PC with mouse and keyboard. A free demo was still up on December 3. 
+ The look 
+ These pictures are other games’ work, here for ideas only and not to copy. 
+ The first two are closest to your world. The rest are fantasy games, so use them for the figures, cards and menus . 
+ Ten years from now 
+Detroit: Become Human
+ , by Quantic Dream, is a near-future city where androids do everyday jobs. It has a picture gallery worth a look. Pictures of your own world still need to go here. 
+ Everyday places as battlefields 
+XCOM: Chimera Squad
+ , by Firaxis: a fight in a convenience store, where shelves are cover. It’s the closest picture I found to the streets and houses you described. 
+ Paper cutouts 
+Wildermyth
+ , by Worldwalker Games: flat drawn heroes standing on a lit board. It may be the closest to the miniatures you drew. 
+ 3D figures on a hex board 
+Sunderfolk
+ , by Secret Door: seen from above, with a “fate” card changing the hit. 
+ Dark fantasy with glowing color 
+Shadowstone
+ , by Secret Door: dark rooms where each hero has a glow color. One fan said the darker style 
+muddies the colors
+ , which matters more on a small screen. 
+ One big, simple card 
+ Shadowstone again: three short lines, and the numbers stand out. That’s about as much as a phone can show. 
+ Choosing a path 
+ Shadowstone again: icons tell you what’s waiting on each road before the group picks. 
+ Your pictures 
+ Paste your screenshots and drawings here, with a word on what you like about each one. 
+ An earlier favorite : the second ChatGPT picture, the soft one of the four of you. Since then you’ve made the burger place picture the standard for the game’s look . 
+ Phones, PCs and voice 
+ Your pick: your own PC runs the game while you play on your phone. Your friends open your website, type a four-letter code, and they’re in. Every phone only draws the game and sends in choices. 
+ If your PC or your Wi-Fi goes out, the game pauses for everyone. You’re fine with that for one hour with friends. 
+ Nothing here has been built or tested yet. A claim with a link comes from that source. A claim w it h out one is my own read . Test it means only a real iPhone can settle it. 
+ Your questions, answered 
+ Can your PC run the game while you play on your phone? Yes. The PC keeps score for everybody, and your phone joins like any other. 
+ Is it safe? Yes, if it’s done the way described below. You never open up your home network. 
+ Can you use your own website? Yes. It’s the front door, and the free Vercel plan is enough, so your paid one isn’t needed for this. 
+ Do you need Cloudflare? No. It’s a company that runs small programs online, and it’s only a spare plan now. 
+ What if your phone locks, or a call comes in? Only you drop out for a moment. Your PC keeps your turn, and you return to it when you open the page. 
+ Do you log in differently from your friends? No. It’s the same page. You tap New game and let people in, and they type the code. 
+ Do you need login names? No accounts and no passwords for anyone playing. Each person picks who they are: Marc, Chris, Aaron or Dave. 
+ Does there have to be a lobby? Yes, but only one small waiting screen that shows who’s in and who’s ready. 
+ Can phones and PCs play together? Yes, because it’s the same web page on both. 
+ Can a phone run the game? I’d avoid it. An iPhone drops the connection when its screen locks, so one locked phone could stop all four of you. 
+ From the link to the first turn 
+ You 
+ On the PC, turn off sleep and start the game. 
+ On your phone, open your website and tap New game . A four-letter code appears. 
+ Text your friends the link, or read them the code. 
+ Tap Let in as each friend shows up. 
+ Tap Start when all four are ready. 
+ When you’re done, close the game on the PC. That closes the link too. 
+ A friend 
+ Tap the link, which fills in the code. Or open the page and type the four letters. 
+ Pick who you are, then wait for Marc to let you in. 
+ Tap Join voice , or skip it. 
+ Tap Ready . The first turn starts when Marc does. 
+ This is how 
+Jackbox does it
+ , with one difference. There’s no shared TV, so every phone or PC shows the whole game. 
+ Is a four-letter code enough? 
+ Not by itself. Four letters make 456,976 codes, which a person won’t guess but a computer could. Three small rules close the gap: 
+ You let each person in: a stranger with the right code still only reaches the door. 
+ The room locks at four: after that, nobody new gets in. A friend who switches devices can take back their own seat once you let them in . 
+ Wrong guesses slow down, and codes expire: each game night gets a new code. 
+ Once a friend is in, their phone keeps a longer hidden key, so they can come back without asking you again. Your saved campaign stays on your PC , because an iPhone can 
+erase what a page saved
+ after seven days of Safari use without a visit. 
+ The game saves after every choice, in one small file. Copy that file somewhere else after each game night, so a broken PC can’t take your story with it. 
+ How your PC gets a safe link 
+ A small free program called 
+Tailscale
+ gives the game a web link. You’d make one free account and install it on the PC. Your friends install nothing. 
+ Your home stays closed: nothing changes on your router, and your home address on the internet stays hidden. 
+ Only the game can be reached: not your files or anything else on the PC. 
+ It can be off when you’re not playing: start it with the game and stop it after. It also has an always-on mode, so leave that one off. 
+ Strangers: anyone who finds the link can knock, and these links can show up in 
+public lists
+ . The code and your Let in button keep them out. 
+ The link stays the same: your website remembers it. When a friend types the code, the site asks your PC for that room. If your PC is off, it says “Marc’s game isn’t on yet”. 
+ Likely to work, but not tested: Tailscale’s own page doesn’t say whether live games work through the link. One 
+person’s bug report
+ shows a live connection getting through, and 
+another browser game
+ lets friends join this way with a link and a room code. So it’s the first test on Monday. 
+ One thing to build around: that same report says anything after a question mark in the live connection’s address gets lost. So the room code and each player’s hidden key go in the first message instead. 
+ Try it the day before, too: the link feature is still called a beta, and an update in August 2026 
+broke it for some people
+ . 
+ If the link doesn’t work 
+ A quick link from Cloudflare: it needs 
+no account
+ , and 
+live connections work
+ . But the link is new every time and it’s meant for testing, so your PC would show the page itself and you’d text the new link. 
+ An online game room: the same game moves off your PC to a free Cloudflare room. This works because the rules are kept apart from where they run. 
+ Your PC, an online room or a phone 
+ Your PC (your pick) 
+ Online room (spare) 
+ A phone 
+ A player’s phone locks 
+ That person drops out, then comes back 
+ The same 
+ Everyone stops if it’s the host’s 
+ Your Wi-Fi goes out 
+ Everyone waits 
+ Only you drop out 
+ Everyone waits if you’re the host 
+ Cost 
+ Free 
+ Free at your size 
+ Free 
+ To set up 
+ One program and one free account 
+ One free account 
+ Passing the host job around 
+ One developer who ran games on players’ devices called passing the host job along 
+“the trickiest part”
+ . Your PC never has to do that . 
+ When something goes wrong 
+ Locked phone or another app: the connection closes, 
+often right away
+ . The page reconnects when you return and redraws the fight from your PC . How well it comes back is a Test it . 
+ A phone call: the game returns the same way, but voice may not. People who make calling apps found that 
+leaving and rejoining
+ was the most reliable fix, so there’s a Rejoin voice button. 
+ Lost signal: an iPhone 10 may not notice that it’s offline. Every phone sends a tiny “still here” message, and a missed one shows “reconnecting”. 
+ A friend who’s gone for good: you choose to wait, skip their turn or let a robot helper play it. 
+ The PC restarts or goes to sleep: everyone waits. Every choice is already saved, so start the game again and carry on. Turn off sleep first, and put off any Windows update . 
+ The screen going dark: the page can 
+ask the phone to stay awake
+ during a fight. It works in Safari on both old iPhones, but a low battery can refuse it. 
+ Voice chat 
+ Voice stays separate from the game, so a voice problem never stops a fight. This is the part I’m least sure about on old iPhones. 
+ On and off: a Join voice button, a mute button, and Leave voice. You can also listen without turning on your microphone. 
+ How it connects: each phone sends its voice once, to a voice service called LiveKit, and not three times to three friends. That’s lighter on an old phone. 
+ Game sound gets quieter: turning on the microphone 
+lowers other sound on iPhones
+ . It was still reported in March 2026. Earbuds may help. Test it. 
+ Locked means silent: Safari 
+stops voice
+ as soon as the phone lock s or you leave the page . 
+ Open the link in Safari: links opened inside some apps 
+can’t use the microphone
+ . 
+ When: after the first playable fight works. Until then, sit in one room or try your usual group call. 
+ What a game night costs 
+ About $0 for the four of you, from prices checked on January 1, 2027. 
+ Part 
+ Price 
+ One hour with four friends 
+ Your website, on Vercel 
+ Free plan is enough 
+ Almost nothing 
+ The game, on your PC 
+ Free 
+ An hour of electricity 
+ The link, from Tailscale 
+Free personal plan
+ $0 
+ Voice later, on 
+LiveKit
+ 5,000 free minutes a month 
+ 240 minutes, so about 20 game nights 
+ The voice math is mine. Past the free minutes, LiveKit stop s and doesn’t charge . I couldn’t confirm whethe r Tailscale o r LiveKit asks for a card when you sign up. 
+ How sure I am, and what would change it 
+ Your PC runs the game: fairly sure. It suits one planned hour with friends. Four phones playing through the link for an hour would make me very sure. Playing with strangers, or at any hour, would change it. 
+ Codes, no accounts: very sure. It’s proven by Jackbox. Opening the game to strangers would change it. 
+ Tailscale for the link: fairly sure. It’s safe and the link never changes. The first Monday test settles whether live play works through it. If it doesn’t, use the spare link. 
+ Drawing kept apart from the rules: very sure. The bots can then play thousands of fights with no graphics, a phone can redraw everything after a drop, and the game could move online later . 
+ Three.js for the drawing: fairly sure. You already use it, and the trick is using few separate pieces. One street running smoothly on the iPhone 10 would settle it. 
+ LiveKit for voice: not sure yet. It saves running a voice server, but old iPhones are the risk. If the tests go badly, use your usual group call and keep voice out of the game. 
+ What we got wrong 
+ “Vercel can keep players connected live on every plan.” It’s on every plan, but the connection 
+closes when its time is up
+ . On the free plan that’s five minutes, and 
+one tester
+ saw it cut off with no warning. Friends can also land on different copies. A paid plan only stretches it to about 13 minutes. So your website stays there, and your PC runs the game . 
+ “The game needs an online server.” I recommended that first, but for one planned hour your PC does the same job . 
+ “Friends can connect directly with NetplayJS.” Its examples only show two players, and the game would live on your phones. I’ve dropped it. 
+ “10 to 25% of voice connections need a backup route.” That came from a company selling the backup. The best 
+real measurements
+ are from 2016 and 2017 : a bout 18 to 22% for direct calls, but only about 4% through a voice service. That’s one more reason to use one . 
+ “A Join voice button covers iPhones.” You do need the tap, but it isn’t enough. Calls can kill the voice, and the microphone turns the game down. 
+ “iPhone 10 or 11” as one target. They’re far apart. The iPhone 10 
+stopped at iOS 16
+ , while the iPhone 11 runs the newest version. Test both. 
+ “Use your usual group call for the first test.” It may also quiet the game’s sound. I found nothing that proves it either way, so it’s on the test list. 
+ What other makers learned 
+ Coming back is where games break : at 
+one live event
+ , two players were knocked out because their phones reloaded the page. Latecomers were stuck watching. 
+ Direct connections were a headache: one developer 
+gave up on them
+ and sent everything through a server instead. 
+ Give people time to return: the makers of a popular game-server kit suggest 
+about five minutes
+ for turn-based games. 
+ Running your own voice server eats time: the maker of one voice site 
+rebuilt it four times
+ , and one service kept charging for people who had already left. 
+ Phones can lose the picture: an iPhone can 
+drop a page’s 3D drawing
+ after you switch apps, so the game must be able to draw it all again. 
+ iPhone tests for Monday, smallest first 
+ The first six need only a plain page with a number on it, so do them before building the fight. 
+ Start the link on your PC and open it on a real iPhone using cell service. Does the number change live, and keep going for ten minutes? 
+ Lock the phone for one minute. Does it come back to the same number? 
+ Use another app for ten minutes, then return. 
+ Turn on airplane mode for 30 seconds, on the iPhone 10 first. 
+ Take a real phone call, then return. 
+ Join with a code from four devices, with one on cell service only. 
+ Play a game sound with the microphone off, then on, through the speaker and then earbuds. 
+ Start your usual group call. Can you still hear the game? 
+ Run one low-polygon street for an hour on the iPhone 10. Is it smooth, hot or draining the battery? 
+ Play and talk for a full hour from your PC, with all four of you, and have someone take a call halfway. 
+ Put the four Tripo heroes on the old iPhone, with four robots, the street, painted shading and soft patches for shadows, so about 51,0 00 polygons or more in all . Does it hold 30 frames a second for ten minutes? Then try one real shadow light, and then the outlines, and note what each one costs. 
+ If any of the first f ive fail, stop and fix that, because everything else depends on it . 
+ Three graphics settings 
+ The goal pictures, starting with the overall look : you picked this picture for its art, not for the story. “I really think this is the standard of what I’m looking for.” 
+ What you love is the flat cuts on everything: the delivery robots, the tables and umbrellas, the bushes, the trays and even the boots. “But it still looks awesome.” ChatGPT made the picture, and it’s being rebuilt in Blender . 
+ The heroes to match, Marc, Chris, Aaron and Dave from left to right: 
+ The heroes the game uses now, made in Tripo. You rated yours 10 out of 10 from far away and 9 up close: 
+ The robots, still ideas and not final: 
+ Your notes for matching these: 
+ Flat cuts: keep them, but don’t be too strict about it. 
+ Faces first: “if there is extra polygons, they go into the face.” You called the face the weakest part of the newest Blender version of you . 
+ Your pick for the old iPhone: a low-polygon look with flat cuts you can see, a bit like early PlayStation games but less boxy. “I’m pretty good with it because we can always clean it up more.” 
+ How light it is so far: your test character went from 34,986 polygons to 1,565. The whole street scene went from 198,722 to 22,334. Neither has been tried on an old iPhone yet. 
+ Your budget for each hero : about 10,000 polygons, which replaces the older budget of 5,000. Dave has 10,162, you have 9,909, Aaron has 9,197 and Chris has 6,5 43. 
+ What that means for the old iPhone: the four of you come to 35,811 polygons. In the earlier street scene, that makes about 51,000 in all, up from 22,334. It hasn’t been tried on an old iPhone yet, and the new robots may add more . 
+ An idea you raised: keep two versions, with the smoother one for PCs and newer phones. 
+ Why the picture looks so good: you put it down to the shading. It’s darker under Dave’s arms, and from Chris’s chest down to his belt and inside leg. “I think the shadows are helping tremendously.” 
+ Suggestion for the shading, not tested yet: 
+ Every setting: work out that soft darkness in Blender and paint it into the characters, buildings and cars. The name for it is ambient occlusion. Painted in, it costs a phone almost nothing. 
+ The catch: painted shading doesn’t change when a hero moves. Paint it with their arms slightly away from the body, and keep it soft, so it still looks right when they swing. 
+ Light: one warm light, with soft purple in the shadows. 
+ Shadows on the old iPhone: a soft dark patch under each hero and robot that moves with them. 
+Three.js’s guide
+ says Animal Crossing: Pocket Camp and Monument Valley do it this way. Shadows of buildings and cars are painted into the ground. 
+ Shadows on newer phones and PCs: real moving shadows from that one light. Each light that casts shadows means drawing those things again. 
+ The add-on, for PCs and newer phones only: 
+N8AO
+ works out the soft darkness live. Its maker suggests the lighter modes for phones, and it can run at half detail to go faster. Three.js also has 
+its own version
+ , which looks better than its older one but costs more. 
+ Dark outlines: Three.js has 
+an add-on for those
+ too. It looks like it draws everything a second time, so try it on the old iPhone before counting on it. 
+ You want it to look good, play well and be optimized, with a stylized look. The plan you called a good idea: 
+ Old iPhone first: build it to look good there, at iPhone 10 or 11 level. 
+ Then add on top: shadows, more lights and particles for modern iPhones and PC. 
+ Picked automatically: the game checks how fast the first few seconds run and chooses a setting. 
+ Suggestion, not decided: build the streets from simple Blender pieces with the lighting already painted in, and keep the camera fixed from above. 
+ Few separate pieces: this matters most on an old phone. In 
+Three.js’s own guide
+ , joining about 19,000 boxes into one took a scene from under 20 frames a second to about 60. 
+ Rules for the old iPhone setting: 
+ Smaller pictures on surfaces: they 
+matter more than polygons
+ on phones. 
+ Lower sharpness: draw at less than the screen’s full detail, and go lower if it slows down. 
+ Rest between moves: only redraw when something changes, which saves heat and battery while people plan. 
+ Aim for a steady 30 frames a second: iPhones on Low Power Mode 
+hold pages to 30
+ anyway. 
+ The first fight and Monday 
+ You set the goal: one polished hour . You also chose to skip the gray box and test with the low-polygon phone versions . The steps below are suggestions for getting there, starting with one fight your real group finds fun . 
+ The steps to one hour 
+ One playable fight: the low-polygon phone versions of the heroes, robots and street. My suggestion: hold animation back, and let everyone slide like board game pieces until the fights are fun . 
+ Bots play it over and over: until nothing breaks. 
+ Your friends play it: keep changing it until it’s interesting. Don’t move on before that. 
+ Grow it to an hour: three or four fights, with short story scenes and a choice or two between them. 
+ Then the finish : animation, sound and effects, and the nicer versions for PCs and newer phones. The old iPhone still comes first. 
+ The first playable fight 
+ Size: one small p lace, still to pick , four friends, a few hacked robot s, about 15 minutes. 
+ Included: planning, moves that help each other, and one clear surprise each round. 
+ After this fight works : story, gear, more rooms and built-in voice. 
+ How you’ll know it works: your friends ask to play it again right away. 
+ Later, past the first hour 
+ More episodes: the next part of the story, or a new one. 
+ More classes: the first hour uses the four starting ones , each locked to its person. Free choice and a fifth class could come later . 
+ Long leveling: an hour only needs a few new cards per player. Levels that carry over matter once there’s a second episode. 
+ The other turn style: everyone playing at once, to compare. 
+ Ready for Monday, January 4 
+ Settle how a turn works: questions 1 to 5 are done 
+ Add a few pictures of the look you want 
+ List the four friends and one upgrade for each 
+ Try the Shadowstone demo with a friend, if it’s still up 
+ Say who would test first, and on what phone or PC 
+ Pick the PC that will run the game, and find out how to turn off its sleep 
+ Your notes 
+ Game name ideas: 
+ Serious and futuristic. “Uprising: Rogue Operators” is one idea, not final. 
+ Heroes: 
+ Robot names and type s: 
+ Story ideas: 
+ The AI isn’t the bad one. Bad people use AIs without safeguards to hack the robots. 
+ Anything else: 
+ Sources 
+ Read on January 1, 2027. Some pages were saved copies from October to December 2026, so Steam scores may have moved a little. 
+ Shadowstone: 
+Steam page
+ , 
+release news
+ , 
+developer interview
+ , 
+demo feedback
+ Sunderfolk: 
+Steam page
+ , 
+Gamepressure review
+ , 
+Inverse impressions
+ Gloomhaven: 
+publisher’s page
+ , 
+PC Gamer review
+ , 
+Nintendo World Report review
+ Slay the Spire 1 and 2: 
+co-op rules
+ , 
+PCGamesN on co-op
+ , 
+how the makers balance cards
+ , 
+Wikipedia on the first game
+ Others: 
+Slay the Spire 2 co-op
+ , 
+Inkbound
+ , 
+Wildermyth
+ , 
+Demeo
+ Phones, PCs and voice: linked next to each claim in that section. A few pages were saved copies, and some bug reports are one person’s experience. 
+ 

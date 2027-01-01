@@ -1,0 +1,163 @@
+// The page: taps, cards, undo, and watching the round play out.
+{
+const E = window.Engine, $ = id => document.getElementById(id), C = window.HERO_COLORS;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, plan = [], hero = 'dave', card = null, first = null, look = null, busy = false, fast = false, lost = 3, board, before = null, V = [];
+const KEY = 'uprising-street-1';
+let grid = 'sq', shadows = true, near = null; // near: on a small screen the view follows the hero you're planning for
+const small = () => Math.min($('view').clientWidth, innerHeight) < 600;
+const aim = snap => { if (near === null) near = small(); board.look(near && !busy ? 'near' : 'all', hero, snap); };
+
+const snap = () => ({ S, plan, hero, lost, shadows, grid });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(snap())); } catch (e) {} };
+const P = () => E.play(S, plan, 'shove').S;
+const heroOf = id => S.units.find(u => u.id === id);
+const UP = u => u.down ? .4 : u.kind === 'box' ? .85 : u.kind === 'person' ? 1.2 : 1.42;
+const place = (e, s) => { e.style.left = s[0] + 'px'; e.style.top = s[1] + 'px'; };
+const nameOf = u => u.name;
+const shape = t => grid === 'hex' ? t.replace(/squares/g, 'hexes').replace(/square/g, 'hex') : t;
+const arena = () => E.arenaOf(S.arena);
+
+function start(id, seed, g) { if (g) grid = g; E.setGrid(grid); S = E.newFight(id, seed || (Math.random() * 1e9) | 0, { rules: { lostEnergy: lost } }); plan = []; card = first = look = null; busy = false; V = S.units; board.setArena(S, arena().props); board.sync(S.units, true); board.resize(); near = null; nextRound(); }
+async function nextRound() { const r = E.startRound(S); busy = true; V = S.units; board.look('all'); S = r.S; plan = []; card = first = look = null; if (heroOf(hero).down) hero = (E.heroes(S).find(h => !h.down) || {}).id || hero; draw(); await rest(); await wait(still ? 0 : 350); busy = false; save(); draw(); aim(); }
+
+// ---- Drawing ----
+function draw() {
+  const p = busy && V !== S.units ? null : P(), H = p && E.play(S, plan, 'hit').S; const list = p ? p.units : V;
+  $('arenaName').textContent = arena().name; $('roundText').textContent = 'Round ' + Math.max(1, S.round) + ' of ' + S.R.maxRounds;
+  const g = (p || { units: V }).units.find(u => u.id === 'goal' && !u.gone);
+  $('goalText').innerHTML = S.goal === 'none' ? '<b>Wreck every robot</b>Nothing to protect' : S.goal === 'box' ? (g ? '<b>Power box: ' + g.hp + ' of ' + g.max + '</b>4 energy near it' : '<b>Power box lost</b>' + S.R.lostEnergy + ' energy each') : (g ? '<b>Neighbor: ' + g.hp + ' of ' + g.max + '</b>Walking to the green door' : S.goalState === 'safe' ? '<b>Neighbor is safe</b>Now finish the robots' : '<b>Neighbor lost</b>That ends the match');
+  if (p) { board.sync(list); paint(p, H); tags(list, H, p); board.ring(hero); }
+  panel(p);
+}
+function paint(p, H) {
+  const out = [], g = E.goalOf(p); if (g && g.kind === 'box') for (let y = 0; y < E.N; y++) for (let x = 0; x < E.N; x++) if (E.cheb({ x, y }, g) <= S.R.boxRange) out.push({ x, y, c: '#2bd0c4', o: .2, s: 1.06 });
+  for (const a of S.arrivals) if (a.round <= S.round + 1) out.push({ x: a.x, y: a.y, c: '#b05be0', o: a.round <= S.round ? .75 : .4, s: .7 });
+  for (const t of p.traps) out.push({ x: t.x, y: t.y, c: '#a5c84a', o: .95, s: .5 });
+  for (const r of E.robots(p)) for (const m of E.marks(p, r)) out.push({ x: m.x, y: m.y, c: '#e02c1c', o: .62 });
+  const ps = E.personStep(p); if (ps) out.push({ x: ps.x, y: ps.y, c: '#fff7c0', o: .8, s: .4 });
+  for (const t of targets()) { const q = spotOf(t, p); if (q) out.push({ x: q.x, y: q.y, c: t.walk || (t.x != null && (first || !t.id)) ? '#2f7df0' : '#ffd24a', o: .85, s: t.walk ? .62 : .98 }); }
+  if (S) for (const u of S.units) if (u.kind === 'hero' && !u.down) { const q = E.at(p, u.x, u.y), n = p.units.find(v => v.id === u.id); if (!q && (n.x !== u.x || n.y !== u.y)) out.push({ x: u.x, y: u.y, c: C[u.id], o: .55, s: .35 }); }
+  board.paint(out);
+}
+function targets() { if (busy || S.over) return []; if (!card) return E.walks(S, plan, hero); const o = E.options(S, plan, hero, card); return first ? o.filter(t => t.id === first) : o; }
+function spotOf(t, p) { if (t.id && !(first && t.x != null)) { const u = p.units.find(u => u.id === t.id); return u && { x: u.x, y: u.y }; } return t.x == null ? null : { x: t.x, y: t.y }; }
+
+function tags(list, H, p) {
+  let h = ''; const nums = {};
+  if (p) { E.robots(p).forEach((r, i) => { r.turn = i + 1; for (const m of E.marks(p, r)) (nums[m.x + ',' + m.y] = nums[m.x + ',' + m.y] || []).push(E.hitOf(r) * (E.actOf(r) && E.actOf(r).times || 1)); });
+    for (const k in nums) { const [x, y] = k.split(',').map(Number), [a, b] = board.screen(x, y, -.27, -.24); h += '<div class="nm" data-at="' + x + ',' + y + ',-.27,-.24" style="left:' + a + 'px;top:' + b + 'px">' + nums[k].reduce((n, d) => n + d, 0) + '</div>'; }
+    for (const a of S.arrivals) if (a.round <= S.round + 1) { const [q, b] = board.screen(a.x, a.y); h += '<div class="nm new" data-at="' + a.x + ',' + a.y + '" style="left:' + q + 'px;top:' + b + 'px">' + (a.round <= S.round ? 'New robot' : 'Round ' + a.round) + '</div>'; } }
+  for (const u of list) { if (u.gone) continue; const s = board.spot(u.id, UP(u)); if (!s) continue; const q = H && H.units.find(v => v.id === u.id), d = q ? u.hp - q.hp : 0;
+    const goal = u.id === 'goal'; h += '<div class="lb ' + (goal ? 'goal' : u.kind) + '" data-id="' + esc(u.id) + '" style="left:' + s[0] + 'px;top:' + s[1] + 'px">' + (d > 0 && u.kind === 'robot' ? '<s>−' + d + '</s> ' : '') + (u.kind === 'robot' && p && E.actOf(u) && !E.actOf(u).dmg ? '<span class="wt">' + esc(E.actOf(u).name) + '</span>' : '') + (u.virus ? '<span class="vi">virus ' + u.virus + '</span>' : '') + (u.block ? '<span class="bk">block ' + u.block + '</span>' : '') +
+      '<i><u style="width:' + Math.max(0, u.hp / u.max * 100) + '%"></u><em>' + '<span class="who">' + (u.turn ? u.turn + ' ' : '') + esc(goal ? 'Box' : nameOf(u)) + ' </span>' + (u.down ? 'down' : u.hp) + '</em></i>' + '</div>'; }
+  $('labels').classList.toggle('tiny', board.px < 46); $('labels').querySelectorAll('.lb,.nm').forEach(e => e.remove()); $('labels').insertAdjacentHTML('beforeend', h);
+}
+function follow() { $('labels').classList.toggle('tiny', board.px < 46); $('labels').querySelectorAll('.nm').forEach(e => place(e, board.screen(...e.dataset.at.split(',').map(Number)))); $('labels').querySelectorAll('.lb').forEach(e => { const u = V.find(v => v.id === e.dataset.id) || {}; const s = board.spot(e.dataset.id, UP(u)); if (s) place(e, s); }); }
+
+function panel(p) {
+  const src = p ? p.units : V; $('heroes').innerHTML = E.ORDER.map(id => { const u = src.find(v => v.id === id), h = heroOf(id), d = S.decks[id], st = h.down ? 'Down' : h.held ? 'Grabbed' : u.mode === 'over' ? 'Overclock' : u.mode === 'calm' ? 'Calm' : h.tangle ? 'Arms pinned' : h.vuln ? 'Takes 50% more' : h.weak ? 'Hits weaker' : h.str < 0 ? 'Drained ' + -h.str : '';
+    return '<button type="button" id="h-' + id + '" data-h="' + id + '" class="' + (id === hero ? 'on' : '') + '" style="--c:' + C[id] + '" aria-pressed="' + (id === hero) + '"><b>' + u.name + '</b><span>' + (st || u.hp + ' health') + '</span><span>' + (h.down ? 'Needs a hand' : E.energyLeft(S, plan, id) + ' of ' + d.energy + ' energy') + '</span></button>'; }).join('');
+  const h = heroOf(hero), mine = plan.filter(i => i.hero === hero); const downNear = !h.down && p && E.options(S, plan, hero, 'pickup').length;
+  const cards = h.down ? [] : S.decks[hero].hand.map(c => [c.uid, E.CARDS[c.id]]).concat(downNear ? [['pickup', E.CARDS.pickup]] : S.set === 'first' ? [['shove', E.CARDS.shove]] : []);
+  $('hand').innerHTML = cards.map(([uid, c]) => { const gone = mine.some(i => i.drop === uid), done = gone || mine.some(i => i.card === uid), can = !done && !busy && E.options(S, plan, hero, uid).length; let text = c.text; if (uid === 'shove') text = 'Push whoever is beside you ' + E.shovePower(h) + (E.shovePower(h) > 1 ? ' squares' : ' square');
+    return '<button type="button" class="card' + (uid === 'shove' || uid === 'pickup' ? ' fix' : '') + (done ? ' done' : can ? '' : ' no') + (uid === card ? ' on' : '') + '" data-c="' + uid + '"><b>' + esc(c.name) + '</b>' + (gone ? '<em>Thrown away</em>' : done ? '<em>Planned</em>' : '<span class="short">' + brief(c) + '</span><span class="full">' + esc(text) + '</span>') + '<span class="co">' + (c.cost > 5 ? '–' : c.cost) + '</span></button>'; }).join('');
+  $('info').textContent = shape(info(p)); $('hand').dataset.n = cards.length; $('undo').disabled = busy || !plan.length; $('lock').disabled = busy && fast || !!S.over; $('lock').textContent = busy ? (V === S.units ? 'Robots are moving' : 'Speed up') : 'Lock in';
+}
+const brief = c => { const b = c === E.CARDS.runhot ? '+2 energy' : c === E.CARDS.sparkup ? 'Drone' : c === E.CARDS.doubletap ? '8 twice' : c === E.CARDS.pickup ? '12 health' : c === E.CARDS.dazed ? 'Dead card' : c.virus ? 'Virus ' + c.virus : c.dmg ? 'Hit ' + c.dmg : c.block ? 'Block ' + c.block : ''; return '<em>' + b + '</em>' + (c.range && c.to === 'robot' ? '<small>' + (c.range === 1 ? 'beside' : c.range + ' away') + '</small>' : ''); };
+const RB = E.ROBOTS, REACH = () => ({ grabber: 'hits the first thing within ' + RB.grabber.reach + ' squares and pulls it in', hauler: 'charges up to ' + RB.hauler.reach + ' squares and shoves what it hits', trimmer: 'cuts everything in a line of ' + RB.trimmer.reach, leaper: 'jumps, and hits where it lands and the ' + (E.hex ? 6 : 4) + ' squares beside it' });
+function about(r) { // what this robot is doing now, and why it is dangerous
+  const a = E.actOf(r); if (!a) return r.name + ', ' + E.hitOf(r) + ' damage. ' + E.ROBOTS[r.type].does; let t = r.name + ', ' + a.name.toLowerCase() + ': ';
+  if (a.dmg) t += REACH()[r.type] + ' for ' + E.hitOf(r) + (a.times ? ', ' + a.times + ' times' : '') + '.'; else t += { sleep: 'hurt it and it wakes up, stunned for a round. Leave it and it wakes by itself in round 4.', stun: 'it does nothing this round.', roar: 'from now on, every 2 cards you play that aren’t attacks make it 1 stronger.', drain: 'all four of you hit for 1 less and block 1 less, for the whole fight.', bolt: 'all four of you get 2 dead cards.' }[r.act] || 'getting stronger.';
+  if (a.vuln) t += ' Then you take 50% more for a while.'; if (r.enraged) t += ' Angry: every 2 cards that aren’t attacks make it 1 stronger.'; if (r.type === 'trimmer') t += ' It gets 1 stronger every round.'; if (r.artifact) t += ' It shrugs off the first thing that weakens it.'; if (r.cracked) t += ' Cracked: takes 50% more.'; return t;
+}
+function info(p) {
+  if (S.over) return 'The fight is over.'; if (busy) return V === S.units ? 'The robots move and mark their next hits in red.' : 'Watch it play out.';
+  const bad = E.play(S, plan, 'hit').spoiled; if (bad.length) { const it = plan[bad[0]]; return heroOf(it.hero).name + '’s ' + (it.walk ? 'walk' : E.cardOf(S, it).name) + ' can’t reach any more, so it hits the nearest robot or turns into 3 block. Undo to change it.'; }
+  if (card) { const c = E.cardOf(S, { hero, card }), n = targets().length; if (c.to === 'nobody') return 'Jammed: a dead card from the robots. It’s gone after this round.'; if (!n) return E.energyLeft(S, plan, hero) < c.cost ? 'Not enough energy for ' + c.name + '.' : 'Nobody in reach for ' + c.name + '. Walk closer first.'; if (c.to === 'drop') return 'Roll Away: now tap the card you want to throw away.'; if (first) return c.to === 'hack' ? 'Now tap the blue square it should aim at.' : 'Now tap the blue square to send them to.'; return c.name + ': ' + c.text + '. ' + (c.to === 'tile' ? 'tap a blue square.' : c.to === 'sendfriend' ? 'tap a friend, then a square.' : c.to === 'hack' ? 'tap a robot, then where it should aim.' : 'Tap a yellow square.'); }
+  if (look) { const r = p && p.units.find(u => u.id === look && !u.gone); if (r && r.kind === 'robot') return about(r); if (r && r.kind === 'box') return 'Stand within ' + S.R.boxRange + ' squares when a round starts and you get 4 energy. It breaks after ' + r.hp + ' more.'; if (r && r.kind === 'person') return 'Walks one square a round to the green door. Lose them and you lose the match.'; }
+  const h = heroOf(hero), n = E.stepsLeft(S, plan, hero); if (h.down) return h.name + ' is down. Put a friend beside them to pick them up for 1 energy.'; if (h.held) return h.name + ' is grabbed and can’t walk this round. Cards still work.';
+  return (n ? 'Tap a blue square to walk ' + h.name + ', up to ' + n + '. ' : h.name + ' has walked. ') + 'Tap a card to use it, or a robot to see what it does.';
+}
+
+// ---- Tapping ----
+function add(t) { plan.push(t); card = first = look = null; save(); draw(); }
+function tap(q) {
+  if (S.over) return; if (busy) { fast = true; return; } const p = P(), ts = targets(), hit = u => u && ts.find(t => t.id === u), sq = (x, y) => ts.find(t => { const s = spotOf(t, p); return s && s.x === x && s.y === y; });
+  let t = (!card || first || E.cardOf(S, { hero, card }).to === 'tile') ? sq(q.x, q.y) : hit(q.id) || sq(q.x, q.y);
+  if (t && card && !first && t.id && t.x != null) { first = t.id; draw(); return; }
+  if (t && !(t.walk && q.id && q.id !== hero && p.units.some(u => u.id === q.id && u.kind === 'hero' && u.x === q.x && u.y === q.y))) { add(t); return; }
+  const u = p.units.find(v => v.id === q.id && !v.gone) || E.at(p, q.x, q.y); if (u && u.kind === 'hero') { hero = u.id; card = first = null; look = null; if (near) aim(); } else if (card) { card = first = null; } else look = u ? u.id : null; draw();
+}
+$('heroes').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b || busy) return; pickHero(b.dataset.h); });
+function pickHero(id) { hero = id; card = first = look = null; draw(); if (near) aim(); }
+$('hand').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b || busy || S.over) return; const id = b.dataset.c; if (plan.some(i => i.hero === hero && (i.card === id || i.drop === id))) return;
+  if (card && card !== id && E.cardOf(S, { hero, card }).to === 'drop') { const t = E.options(S, plan, hero, card).find(o => o.drop === id); if (t) { add(t); return; } } look = first = null; if (card === id) { card = null; draw(); return; } const c = E.cardOf(S, { hero, card: id }); if (c.to === 'self' || c.to === 'drone' || (c.to === 'drop' && E.options(S, plan, hero, id).every(o => !o.drop))) { const o = E.options(S, plan, hero, id); if (o.length) { add(o[0]); return; } } card = id; draw(); });
+$('undo').addEventListener('click', () => { if (busy) return; const it = plan.pop(); if (it) hero = it.hero; card = first = null; save(); draw(); });
+$('lock').addEventListener('click', () => { if (busy) { fast = true; $('lock').disabled = true; return; } watch(); });
+
+// ---- Watching ----
+const wait = ms => new Promise(r => setTimeout(r, fast ? ms / 4 : ms));
+async function rest() { const t = Date.now(); while (!board.settled() && Date.now() - t < 2500) { board.speed = fast ? 3 : 1; await new Promise(r => setTimeout(r, 16)); } } // until everyone has finished walking
+function float(id, text, color) { const s = board.spot(id, 1.1); if (!s) return; const d = document.createElement('div'); d.className = 'fl'; d.style.left = s[0] + 'px'; d.style.top = s[1] + 'px'; d.style.color = color; d.textContent = text; $('labels').append(d); setTimeout(() => d.remove(), 1100); }
+function say(t) { $('banner').textContent = t; $('banner').hidden = !t; }
+const SAY = { move: 'You move', set: 'Get ready', shove: 'Shoves', hit: 'Hits', robots: 'Robots’ turn' };
+async function watch() {
+  const from = S, r = E.play(S, plan); before = S; busy = true; fast = false; card = first = look = null; V = S.units.map(u => Object.assign({}, u)); board.sync(V); board.paint([]); board.ring(null); board.look('all'); panel(null); tags(V); $('lock').disabled = false; await wait(400);
+  const v = id => V.find(u => u.id === id), up = () => { board.sync(V); tags(V); }; let phase = '';
+  for (const e of r.log) { const u = e.id && v(e.id);
+    if (e.t === 'phase') phase = e.s === 'shove' && S.set !== 'first' ? phase : e.s; else if (e.t !== 'move' || u) { if (phase && e.t !== 'over') { say(SAY[phase]); phase = ''; } }
+    switch (e.t) {
+      case 'move': if (u) { u.x = e.x; u.y = e.y; if (e.jump) board.jump(e.id); up(); await rest(); await wait(e.slide ? 20 : 120); } break;
+      case 'card': float(e.id, E.CARDS[e.card].name, C[e.id]); await wait(420); break;
+      case 'act': board.paint(e.marks.map(m => ({ x: m.x, y: m.y, c: '#e02c1c', o: .8 }))); float(e.id, u.name, '#ff9d8f'); await wait(480); break;
+      case 'hit': if (u) { u.hp = e.hp; if (e.block != null) u.block = e.block; up(); float(e.id, e.n ? '−' + e.n : 'Blocked', e.n ? (u.kind === 'robot' ? '#ffd24a' : '#ff6a55') : '#8fd0ff'); await wait(430); } break;
+      case 'block': u.block = e.block; up(); float(e.id, e.n ? '+' + e.n + ' block' : 'Blocked', '#8fd0ff'); await wait(260); break;
+      case 'bump': float(e.id, 'Crash', '#ffffff'); await wait(200); break;
+      case 'wreck': u.gone = true; float(e.id, 'Wrecked', '#ffd24a'); up(); await wait(350); break;
+      case 'lost': u.gone = true; up(); say(S.goal === 'box' ? 'The power box is gone: ' + S.R.lostEnergy + ' energy each' : 'You lost the neighbor'); await wait(1100); break;
+      case 'safe': u.gone = true; up(); say('The neighbor is safe'); await wait(1000); break;
+      case 'down': u.down = true; u.hp = 0; up(); float(e.id, 'Down', '#ff6a55'); await wait(600); break;
+      case 'up': u.down = false; u.hp = e.hp; up(); float(e.id, 'Back up', '#9df09d'); await wait(500); break;
+      case 'held': float(e.id, 'Grabbed', '#ff9df0'); await wait(350); break; case 'loose': float(e.id, 'Loose', '#9df09d'); await wait(250); break;
+      case 'snap': float(e.id || '', '', ''); break; case 'trap': break; case 'aim': float(e.id, 'Turned', '#35c4ae'); await wait(350); break;
+      case 'note': float(e.id, e.s, '#ffffff'); await wait(350); break; case 'spoiled': float(e.id, 'Out of reach', '#c5c9d0'); await wait(350); break;
+      case 'arrive': V.push(Object.assign({}, e.unit)); up(); say('A new robot'); await wait(600); break;
+    } }
+  say(''); await wait(350); board.speed = 1; S = r.S; board.paint([]); if (S.over) { busy = false; V = S.units; save(); draw(); ending(); } else nextRound();
+}
+
+// ---- Sheets ----
+function sheet(html) { $('sheetIn').innerHTML = html; $('sheet').hidden = false; $('sheetIn').scrollTop = 0; }
+const shapes = () => '<h2>Board</h2><div class="two"><button type="button" data-g="sq" class="' + (grid === 'sq' ? 'on' : '') + '">Squares</button><button type="button" data-g="hex" class="' + (grid === 'hex' ? 'on' : '') + '">Hexes</button></div><p>Switching starts a new fight.</p>';
+function menu() {
+  sheet('<h1>Uprising street test</h1><button type="button" class="main" data-x="close">Back to the fight</button><button type="button" data-x="again">Start over</button>' + shapes() + '<button type="button" data-x="how">How it works</button>' +
+    '<h2>If the power box goes, everyone drops to</h2><div class="two"><button type="button" data-l="3" class="' + (lost === 3 ? 'on' : '') + '">3 energy</button><button type="button" data-l="2" class="' + (lost === 2 ? 'on' : '') + '">2 energy</button></div><p>Counts from the next fight you start.</p>' +
+    '<h2>Shadows</h2><div class="two"><button type="button" data-s="1" class="' + (shadows ? 'on' : '') + '">On</button><button type="button" data-s="0" class="' + (shadows ? '' : 'on') + '">Off, for slow phones</button></div>');
+}
+function how() {
+  sheet(shape('<h1>You play all four</h1><p>Wreck every robot. Red squares are what they will hit, and the number is the damage there.</p><ul><li><b>Walk</b> up to ' + S.R.freeMove + ' squares for free, then spend energy on cards.</li><li><b>Use the street:</b> cars, hedges, fences and lampposts stop shots and charges. The Leaper jumps over them.</li><li><b>Protect</b> the power box. Near it you get 4 energy. Lose it and you drop to ' + lost + '.</li><li><b>Look around:</b> drag to move the view, pinch or scroll to zoom.</li><li><b>Undo</b> as much as you like until you lock in.</li></ul><p class="keys">Keys: 1 to 4 pick a hero, Q W E R T Y pick a card, Z undoes, V changes the view, Enter locks in.</p>') + '<div class="two"><button type="button" class="main" data-g="sq">Play on squares</button><button type="button" class="main" data-g="hex">Play on hexes</button></div>');
+}
+function ending() {
+  const up = E.heroes(S).filter(h => !h.down).length, goal = S.goal === 'none' ? '' : S.goal === 'box' ? (S.goalState === 'ok' ? 'The power box made it.' : 'You lost the power box.') : (S.goalState === 'lost' ? 'That ends the match.' : 'The neighbor is safe.');
+  sheet('<h1>' + (S.over === 'win' ? 'All robots wrecked' : S.over === 'lost' ? 'You lost the neighbor' : S.over === 'time' ? 'Out of rounds' : 'All four of you are down') + '</h1><p>Round ' + S.round + '. ' + up + ' of 4 standing. ' + goal + '</p><button type="button" class="main" data-x="again">Play again</button>');
+}
+$('sheet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.s) { shadows = d.s === '1'; board.shadows(shadows); save(); menu(); return; } if (d.l) { lost = +d.l; save(); menu(); return; } if (d.x === 'how') return how(); if (d.x === 'menu') return menu(); $('sheet').hidden = true; if (d.g) start('street', 0, d.g); else if (d.a) start(d.a); else if (d.x === 'again') start(S.arena); else if (S.over) ending(); });
+$('menuBtn').addEventListener('click', () => { if (!busy) menu(); else fast = true; });
+$('viewBtn').addEventListener('click', () => { near = board.view === 'all'; board.look(near ? 'near' : 'all', hero); });
+$('zoomIn').addEventListener('click', () => board.zoom(.8)); $('zoomOut').addEventListener('click', () => board.zoom(1.25));
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; if (!$('sheet').hidden) { if (e.key === 'Escape' && !S.over) $('sheet').hidden = true; return; } const k = e.key.toLowerCase(), c = 'qwerty'.indexOf(k);
+  if (k >= '1' && k <= '4' && !busy) pickHero(E.ORDER[k - 1]); else if (c >= 0) { const b = $('hand').children[c]; if (b) b.click(); } else if (k === 'z') $('undo').click(); else if (k === 'v') $('viewBtn').click(); else if (k === 'escape') { card = first = look = null; if (!busy) draw(); } else if (k === 'enter' && e.target.tagName !== 'BUTTON') $('lock').click(); });
+
+// ---- Go ----
+function boot(saved) {
+  board = window.makeBoard($('view'), tap, v => { $('viewBtn').textContent = v === 'all' ? 'Zoom in' : 'Whole street'; }); window.game = { start, tap, watch, get S() { return S; }, get plan() { return plan; }, board, draw, menu, how };
+  const size = () => { board.resize(); if (S) { if (!busy) { if (board.view !== 'free') { near = null; aim(true); } draw(); } else follow(); } }; new ResizeObserver(size).observe($('view')); board.resize();
+  if (!saved || !saved.S) { try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
+  if (saved && saved.S && saved.S.round && !saved.S.over && saved.S.units) { ({ S, plan, hero, lost } = saved); grid = saved.grid || 'sq'; E.setGrid(grid); board.resize(); V = S.units; if (saved.shadows === false) { shadows = false; board.shadows(false); } board.setArena(S, arena().props); board.sync(S.units, true); aim(true); draw(); } else { lost = saved && saved.lost === 2 ? 2 : 3; start('street'); how(); }
+  board.onModel = () => { board.sync(busy ? V : P().units, true); board.ring(busy ? null : hero); };
+  board.load(); let t0 = 0; const loop = t => { const dt = Math.min(.05, (t - t0) / 1000); t0 = t; if (board.frame(still ? 1 : dt)) follow(); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+}
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(snap); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
