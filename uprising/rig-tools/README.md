@@ -9,3 +9,9 @@ Run from this folder with Python 3.13, `bpy` 5.3.1, numpy, scipy and PIL. Result
 - `node measure.js "Mixamo|Run"`: arm points inside the body, and sole height, for each hero.
 
 Source figures and clips (`rig/ref`, `yola`, `lab`) and the viewer's `mixamo.glb` and `moves.glb` are not in this repository, because it is public and they are other people's files. They are in the private viewer page.
+
+## Robots and their weapons
+
+- `python3 -I arm.py <Marc's PC weapon folder> <out folder> relay` (or ranger, patrol, breaker, bulwark, barricade): takes the posed robot from Marc's fitted scene, simplifies it to 4,000 triangles with one color sheet, and writes where the weapon sits. Those places are the `GEAR` table in `street-test/board.js`; the weapons are his own files, unchanged, in `street-test/gear/pc` and `gear/mobile`.
+- Relay: Pulse Pistol. Ranger: Sniper Rifle. Patrol: Scattergun. Breaker: Hydraulic Crusher. Barricade: Chainsaw and Riot Shield. Bulwark: Chest Cannon. Sentinel has none.
+- Not used yet: Rotary Cannon, Plasma Cannon, Flamethrower, Drone Launcher and Scout, Arc Rifle, Railgun, Grenade Launcher, Support Rifle, Missile Pod, Laser Turret, Mortar Backpack, Drone Hive, Tesla Coils, Demolition Drill, Grappling Launcher, and the Bulwark truck.

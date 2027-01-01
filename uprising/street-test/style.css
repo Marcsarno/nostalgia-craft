@@ -89,3 +89,4 @@ header{display:flex;align-items:center;gap:10px;padding:4px 10px;min-height:48px
 #heroes b{display:flex;flex-wrap:wrap;gap:0 4px;justify-content:space-between}#heroes .en{font-size:11px;padding:0 4px}}
 
 @media (min-width:1240px) and (min-height:600px){.card.long .short{display:block;text-align:left;font-weight:700;font-size:15px;line-height:19px}.card.long .full{display:none}.card.long .short small{font-size:14px;line-height:17px;font-weight:400}}
+@media (min-width:1240px) and (max-width:1500px) and (min-height:600px){.card b{padding-right:0}.card .co{top:auto;bottom:8px;right:8px}}

@@ -33,7 +33,7 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 ## Maple Street (street-test, January 1)
 - Goal: five levels in about an hour, won with about 25% health left. This is level one: 64 by 44 hexes, fog, sleeping guards, three towers, wreck any two. Each hero has his own move. Knocked down once: a friend helps him up for 1 point; twice: 2 points, back at 25%; third time he is out.
 - Bots on the current numbers: regular won 20 of 22, usually 9 to 20 rounds, about half health left; sharp won 6 of 6, about 55% left. So it is still easier than the 25% goal. Knobs in engine.js: hitX (1.35 in town), fitHigh, fitLow.
-- Robots are Marc's seven. Guns are placeholders; he is making modular weapons. Robots are not animated.
+- Robots are Marc's seven. They carry his modular weapons (see rig-tools/README.md), the simpler set on phones. Robots are not animated.
 
 ## Still open
 Login and multiplayer, levels 2 to 5, whether health carries between levels, whether Marc's class may use Regent cards. Phone upright or sideways. The neighbor fight's layout. Whether the Leaper stays. The oldest phone the four will play on. Whether a pick-up costs a point. Story, tone and the final name. The fight hasn't been tried on a real iPhone.
