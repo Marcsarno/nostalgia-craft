@@ -1,5 +1,7 @@
 # Weapon decks, proposal (January 1, 2027)
 
+> **Replaced** by `../class-kits/cards.js` (January 1, 2027), after Marc asked for a simpler Chris, no target marking, and a mix of basic and interesting cards.
+
 Built on Marc's "First playtest decks (spec)" PDF. Nothing here is built, tested or agreed yet. Numbers marked * are new guesses. Recipe (12 cards), save rule, hand of 5, 2 points and health stay as in the spec. Unmarked numbers are the spec's.
 
 Main idea: each weapon is also the hero's build-up meter. Hammer glows with Rage, backpack holds the drones, scope paints the Mark, lights on the arm count spirit.

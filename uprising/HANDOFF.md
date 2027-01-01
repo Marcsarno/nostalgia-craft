@@ -35,6 +35,12 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 - Bots on the current numbers: regular won 20 of 22, usually 9 to 20 rounds, about half health left; sharp won 6 of 6, about 55% left. So it is still easier than the 25% goal. Knobs in engine.js: hitX (1.35 in town), fitHigh, fitLow.
 - Robots are Marc's seven. They carry his modular weapons (see rig-tools/README.md), the simpler set on phones. Robots are not animated.
 
+## Class kits (class-kits, January 1): proposed, not locked in, not in the game
+- cards.js holds all four kits, the cut cards and team-up ideas. Marc marks each Keep, Change or Cut on the private page and pastes his picks.
+- His rules: every kit fun on its own, no "marking a target", Chris easiest, others can be more complex, a mix of basics and interesting cards, deck not too big or small. Recipe: 12 cards, 6 basic, 4 special, 1 heal, 1 big, plus one own move every round and the save rule.
+- Heroes get their own weapons, made by Marc. Never put the robots' weapons on them.
+- He wants breakable environments; another AI makes levels from level-kit/.
+
 ## Still open
 Login and multiplayer, levels 2 to 5, whether health carries between levels, whether Marc's class may use Regent cards. Phone upright or sideways. The neighbor fight's layout. Whether the Leaper stays. The oldest phone the four will play on. Whether a pick-up costs a point. Story, tone and the final name. The fight hasn't been tried on a real iPhone.
 
