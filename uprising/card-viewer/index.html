@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cards and robots</title>
+<meta name="claude:search" content="A card list for a four-player street fighting game. Pick a hero to read every card, what it does, its cost and how far it reaches, then mark each one Starter or Not to build the starter pack. A last tab shows the robots, their health, their moves in order and the squares they hit. A deck builder and card viewer, with a big portrait on each hero's colour.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a2430;--soft:#645b6c;--bg:#f3efed;--dusk:#4a4253;--c:#f0a030;--line:#d8d0d2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Barlow Semi Condensed",-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px;border-radius:8px}
+button:focus-visible{outline:3px solid #2a2430;outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1{font-size:clamp(36px,7vw,52px);line-height:1.05;font-weight:700}h2{font-size:26px;line-height:1.1;font-weight:700}
+.in{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+nav{background:var(--dusk)}nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:8px}
+nav button{background:none;color:#fff;font-weight:600;border-radius:8px 8px 0 0;min-height:48px;padding:0 2px}nav button[aria-selected=true]{background:var(--t);color:var(--ink)}
+.top{background:var(--c)}
+.top .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;padding-block:clamp(18px,3vw,36px)}
+.top img{display:block;width:100%;border-radius:10px;box-shadow:10px 10px 0 rgba(74,66,83,.35)}
+.top .sub{font-size:19px;font-weight:600;margin:4px 0 16px}
+.find{font-size:21px;line-height:1.25;font-weight:600;max-width:34ch;margin-bottom:14px}
+.bars{display:grid;gap:6px;max-width:520px}.bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 24px;gap:10px;align-items:center;font-size:16px}.bars i{display:block;height:16px;background:var(--ink);border-radius:3px;min-width:3px}
+#tally{position:sticky;top:0;z-index:5;background:var(--dusk);color:#fff}
+#tally .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:8px}
+#sum{flex:1 1 230px;line-height:1.2}#sum b{font-size:20px}#sum span{display:block;font-size:15px;color:#e4dce6}
+#tally button{background:#675d72;padding:0 14px;font-weight:600}#tally button:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+#show{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}#show button{background:#e1d9db;padding:0 14px;font-weight:600}#show button[aria-pressed=true]{background:var(--dusk);color:#fff}
+#save{font-size:15px;color:var(--soft);padding-top:10px;min-height:32px}
+section.g{padding-top:22px}section.g p{color:var(--soft);font-size:16px;max-width:66ch;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.card header{display:flex;gap:10px;align-items:center}.card h3{flex:1;font-size:20px;line-height:1.1;font-weight:700}
+.cost{width:34px;height:34px;flex:none;border-radius:50%;background:var(--dusk);color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center}
+.card .txt{flex:1}
+.reach{font-size:15px;font-weight:600}.sq{display:flex;gap:3px;margin-bottom:4px}.sq i{flex:0 1 20px;height:11px;border-radius:2px;background:#e6dfe0}.sq i.on{background:var(--c)}.sq i.me{background:var(--ink);border-radius:50%;flex:0 0 11px}
+.of{font-size:14px;color:var(--soft)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pick button{background:#ebe5e6;font-weight:600}
+.card.yes{background:color-mix(in srgb,var(--c) 26%,#fff);border-color:var(--c)}.card.yes .p1{background:var(--c)}.card.yes .sq i:not(.on):not(.me){background:#fff}
+.card.no{background:#e4dddf}.card.no header,.card.no .txt,.card.no .reach{opacity:.72}.card.no .p0{background:var(--dusk);color:#fff}
+#robots .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0 28px;padding-block:28px;border-top:2px solid var(--line)}#robots .body:first-of-type{border:0}
+.look img{display:block;width:100%;border-radius:10px}.look svg{display:block;width:100%;max-width:330px;margin:14px 0 8px}.look p{font-size:16px}
+.kinds{display:grid;gap:12px;align-content:start}
+.bot{background:#fff;border-radius:10px;padding:16px}.bot header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.bot h3{font-size:24px;line-height:1.1}.bot header b{color:#b3301f;font-size:19px}
+.bot ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px;margin:12px 0 8px}.bot li{background:#f0e9e8;border-radius:8px;padding:10px;font-size:16px;line-height:1.25}.bot li b{display:block;font-size:17px}.bot li em{display:block;font-style:normal;line-height:1.1;font-size:26px;font-weight:700;color:#b3301f}.bot li small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.bot .ex{font-weight:600;margin-top:6px}
+footer{padding:36px 0 48px;color:var(--soft);font-size:16px}footer p{max-width:68ch}
+@media(min-width:641px){.top .in{row-gap:0}.top img{grid-row:1/3}.top .in>div:nth-child(2){align-self:end}.more{grid-column:2;align-self:start}}
+@media(max-width:640px){.top .in{grid-template-columns:minmax(0,118px) minmax(0,1fr);align-items:start;gap:14px}.top img{box-shadow:5px 5px 0 rgba(74,66,83,.35)}.top .sub{font-size:17px;margin-bottom:0}.more{grid-column:1/-1}.find{font-size:19px;max-width:none}#robots .body{grid-template-columns:minmax(0,1fr);row-gap:16px}nav button{font-size:16px}#tally button{padding:0 11px}}
+</style></head><body>
+<nav><div class="in" role="tablist" id="tabs"></div></nav>
+<main>
+<div id="hero">
+  <div class="top"><div class="in"><img id="face" alt=""><div><h1 id="name"></h1><p class="sub" id="sub"></p></div><div class="more"><p class="find" id="find"></p><div class="bars" id="bars"></div></div></div></div>
+  <div id="tally"><div class="in"><div id="sum" aria-live="polite"></div><div class="tools"><button id="undo">Undo</button><button id="today">Use today’s deck</button><button id="copy">Copy picks</button></div></div></div>
+  <div class="in"><div id="show" role="group" aria-label="Which cards to show"></div><p id="save" role="status"></p><div id="cards"></div></div>
+</div>
+<div id="robots" hidden><div class="in"><div style="padding-top:28px"><h1>The robots</h1><p class="sub" style="max-width:62ch;margin-top:8px">There are four bodies, and each comes as two robots. Every round a robot walks, then shows the squares it will hit. Step out of them and it misses.</p></div><div id="bots"></div></div></div>
+</main>
+<footer><div class="in"><p id="foot"></p></div></footer>
+<script src="cards.js"></script>
+<script>
+{
+const D = window.DATA, $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const COL = { dave: '#f0a030', aaron: '#35c4ae', chris: '#a5c84a', marc: '#5b9df0', robots: '#c9c4c6' }, IDS = Object.keys(D.heroes), DOC = Object.fromEntries(IDS.map((h, i) => [h, 'h' + (i + 1)])), KEY = 'uprising-card-picks';
+const GROUPS = [['basic', 'Basics', 'Three copies of each. Everyone starts with these two.'], ['hit', 'Cards that do damage', ''], ['block', 'Blocks', ''], ['help', 'Help and tricks', ''], ['old', 'Older cards, set aside', 'Our own inventions from the first street test. They move people around more than the newer cards do.']];
+const SHOW = [['all', 'All cards'], ['yes', 'Starter'], ['no', 'Not'], ['open', 'Not decided']];
+const SRC = c => c.src === 'old' ? 'Made up for this game' : 'Slay the Spire 2: ' + c.of + (c.src === 'coop' ? ' (co-op only)' : '');
+let tab = 'dave', show = 'all', undo = [], db = null, loaded = false, busy = {}, server = {}, mine = {}; // mine: changes not yet saved outside this browser
+try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const mark = (h, id) => mine[h] && id in mine[h] ? mine[h][id] : (server[h] && server[h][id]) || '';
+const all = h => Object.fromEntries(D.heroes[h].cards.map(c => [c.id, mark(h, c.id)]).filter(x => x[1]));
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
+function reach(c) {
+  const t = c.n === 99 ? 'Every robot, anywhere' : !c.who ? 'No aiming needed' : c.who === 'robots' ? 'Every robot within ' + c.n : c.n === 1 ? { robot: 'A robot beside you', friend: 'You or a friend beside you', anyone: 'Anyone beside you', spot: 'A spot beside you' }[c.who] : { robot: 'A robot', friend: 'A friend', anyone: 'Anyone', spot: 'A spot' }[c.who] + ' up to ' + c.n + ' away';
+  return `<div class="reach">${c.who ? `<div class="sq" aria-hidden="true"><i class="me"></i>${Array.from({ length: 9 }, (_, i) => `<i${i < c.n ? ' class="on"' : ''}></i>`).join('')}</div>` : ''}${t}</div>`;
+}
+function card(c) {
+  return `<article class="card" id="c-${c.id}"><header><span class="cost" title="Energy">${c.cost}</span><h3>${esc(c.name)}${c.copies > 1 ? ' ×' + c.copies : ''}</h3></header><p class="txt">${esc(c.text)}</p>${reach(c)}<p class="of">${esc(SRC(c))}${c.live ? '. In the street page now' : ''}</p><div class="pick"><button class="p1" data-id="${c.id}" data-v="yes">Starter</button><button class="p0" data-id="${c.id}" data-v="no">Not</button></div></article>`;
+}
+function paint() { // marks and totals only, so nothing jumps while you tap
+  if (tab === 'robots') return; const H = D.heroes[tab], t = { hit: 0, block: 0, help: 0 }; let yes = 0, no = 0, basic = 0;
+  for (const c of H.cards) { const v = mark(tab, c.id), el = $('c-' + c.id); el.classList.toggle('yes', v === 'yes'); el.classList.toggle('no', v === 'no');
+    el.querySelector('.p1').setAttribute('aria-pressed', v === 'yes'); el.querySelector('.p0').setAttribute('aria-pressed', v === 'no');
+    el.hidden = show !== 'all' && show !== (v || 'open'); if (v === 'yes') { yes += c.copies; t[c.kind] += c.copies; if (c.src === 'basic') basic += c.copies; } if (v === 'no') no++; }
+  for (const s of document.querySelectorAll('#cards section')) s.hidden = !s.querySelector('.card:not([hidden])');
+  $('sum').innerHTML = yes ? `<b>${H.name}’s starter pack: ${yes} cards</b><span>${t.hit} damage, ${t.block} block, ${t.help} help. ${basic} of them basics.</span>` : `<b>${H.name}’s starter pack is empty</b><span>Tap Starter or Not on each card.</span>`;
+  $('undo').disabled = !undo.length;
+}
+function draw() {
+  const bot = tab === 'robots'; document.documentElement.style.setProperty('--c', COL[tab]); $('hero').hidden = bot; $('robots').hidden = !bot;
+  for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.t === tab);
+  $('foot').textContent = bot ? 'Health, damage and the order of moves come from Slay the Spire 2 enemies. How each robot reaches you on the board is ours. These eight are not in the street page yet: it still has the four older robots.' : 'Only the cards marked “In the street page now” are in the page you can play today. The rest are ready but waiting on your picks.';
+  if (bot) return; const H = D.heroes[tab], hit = H.cards.filter(c => c.kind === 'hit' && c.who && c.src !== 'old'), far = [['Beside', 1, 1], ['2 to 4 away', 2, 4], ['5 to 6 away', 5, 6], ['7 or more', 7, 99]].map(([n, a, b]) => [n, hit.filter(c => c.n >= a && c.n <= b).length]);
+  $('face').src = 'img/' + tab + '.jpg'; $('face').alt = H.name; $('name').textContent = H.name; $('sub').textContent = `${H.cls}, ${H.hp} health, walks ${D.walk} squares a round`;
+  $('find').textContent = far[0][1] ? `${far[0][1]} of the ${hit.length} cards that hit a robot only work on one right beside ${H.name}.` : `Every one of the ${hit.length} cards that hit a robot works from a distance.`;
+  $('bars').innerHTML = far.map(([n, k]) => `<div><span>${n}</span><i style="width:${k / hit.length * 100}%"></i><b>${k}</b></div>`).join('');
+  $('cards').innerHTML = GROUPS.map(([g, n, p]) => { const cs = H.cards.filter(c => c.src === 'basic' || c.src === 'old' ? c.src === g : c.kind === g); return cs.length ? `<section class="g"><h2>${n}</h2>${p ? `<p>${p}</p>` : ''}<div class="grid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
+  paint();
+}
+function put(h, ch) { mine[h] = Object.assign({}, mine[h], ch); keep(); paint(); send(h); }
+function change(h, ch) { const was = {}; let any = false; for (const id in ch) { was[id] = mark(h, id); if (was[id] !== ch[id]) any = true; } if (!any) return; undo.push([h, was]); put(h, ch); }
+const say = s => { $('save').textContent = s; };
+async function send(h) { // one write at a time for each hero
+  if (!db || !loaded) { say(db === null && loaded ? 'Saved in this browser only. Use Copy picks to send them to Claude.' : 'Saving…'); return; }
+  if (busy[h] || !mine[h]) return; busy[h] = true; say('Saving…'); const sent = Object.assign({}, mine[h]), body = all(h);
+  try { await db.doc('picks/' + DOC[h]).set({ hero: h, marks: body }); server[h] = body; for (const id in sent) if (mine[h][id] === sent[id]) delete mine[h][id]; if (!Object.keys(mine[h]).length) delete mine[h]; keep(); busy[h] = false; if (mine[h]) send(h); else say('Picks saved. Claude can read them.'); }
+  catch (e) { busy[h] = false; say('Couldn’t save just now. Your picks are kept in this browser. Tap any card to try again.'); }
+}
+$('tabs').innerHTML = IDS.concat('robots').map(t => `<button role="tab" data-t="${t}" id="tab-${t}" style="--t:${COL[t]}">${t === 'robots' ? 'Robots' : D.heroes[t].name}</button>`).join('');
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { if (location.hash === '#' + b.dataset.t) return; location.hash = b.dataset.t; } };
+$('show').innerHTML = SHOW.map(([k, n]) => `<button id="show-${k}" data-k="${k}" aria-pressed="${k === show}">${n}</button>`).join('');
+$('show').onclick = e => { const b = e.target.closest('button'); if (!b) return; show = b.dataset.k; for (const x of $('show').children) x.setAttribute('aria-pressed', x === b); paint(); };
+$('cards').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) change(tab, { [b.dataset.id]: mark(tab, b.dataset.id) === b.dataset.v ? '' : b.dataset.v }); };
+$('undo').onclick = () => { const u = undo.pop(); if (!u) return; if (u[0] !== tab) { tab = u[0]; history.replaceState(null, '', '#' + tab); draw(); } put(u[0], u[1]); };
+$('today').onclick = () => change(tab, Object.fromEntries(D.heroes[tab].cards.map(c => [c.id, c.live ? 'yes' : 'no'])));
+$('copy').onclick = async () => { const nm = (h, v) => D.heroes[h].cards.filter(c => mark(h, c.id) === v).map(c => c.name).join(', ') || 'none'; try { await navigator.clipboard.writeText(IDS.map(h => `${D.heroes[h].name}\nStarter: ${nm(h, 'yes')}\nNot: ${nm(h, 'no')}`).join('\n\n')); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy blocked'; } setTimeout(() => { $('copy').textContent = 'Copy picks'; }, 1600); };
+// Robots: how each body reaches you, drawn on the board's squares
+const B = {
+  hauler: ['Charges up to 5 squares in a straight line. It hits the first thing in the way and shoves it back 2. If it hits a wall, it hurts itself.', [[2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]],
+  trimmer: ['Cuts everything in a straight line of 3 squares, other robots too. Walls stop it.', [[2, 1], [3, 1], [4, 1]]],
+  grabber: ['Hits the first thing within 3 squares in a straight line, then pulls it in close.', [[2, 1], [3, 1], [4, 1]]],
+  leaper: ['Jumps up to 4 squares, over anything. It hits the square it lands on and the ones beside it.', [[5, 1], [4, 1], [6, 1], [5, 0], [5, 2]]] };
+const board = k => { const s = 40, on = B[k][1]; let o = ''; for (let y = 0; y < 3; y++) for (let x = 0; x < 8; x++) o += `<rect x="${x * s + 1}" y="${y * s + 1}" width="38" height="38" rx="4" fill="${on.some(p => p[0] === x && p[1] === y) ? '#d8452f' : '#ddd5d7'}"/>`; return `<svg viewBox="0 0 320 120" role="img" aria-label="Squares it hits">${o}<circle cx="60" cy="60" r="14" fill="#2a2430"/>${k === 'leaper' ? '<path d="M66 44C110 -2 190 -2 216 44" fill="none" stroke="#2a2430" stroke-width="4" stroke-dasharray="7 6"/>' : ''}</svg>`; };
+const act = a => `<li><b>${esc(a.name)}</b>${a.dmg ? `<em>${a.dmg}${a.times ? ' × ' + a.times : ''}</em>damage` : ''}${a.txt ? `<span>${esc(a.txt[0].toUpperCase() + a.txt.slice(1))}</span>` : ''}${a.block && !a.txt ? `<span>, blocks ${a.block}</span>` : ''}${a.str && !a.txt ? `<span>, then hits ${a.str} harder from now on</span>` : ''}${a.pin ? '<span>, and your attacks cost 1 more next round</span>' : ''}<small>${esc(a.of)}</small></li>`;
+$('bots').innerHTML = Object.keys(D.bodies).map(k => { const b = D.bodies[k]; return `<div class="body"><div class="look"><img src="img/${k}.jpg" alt="${esc(b.kinds[0].name)}">${board(k)}<p>${B[k][0]} Walks up to ${b.walk} a round.</p></div><div class="kinds">${b.kinds.map(q => `<article class="bot"><header><h3>${esc(q.name)}</h3><b>${q.hp[0] === q.hp[1] ? q.hp[0] : q.hp[0] + ' to ' + q.hp[1]} health</b></header><p class="of">Slay the Spire 2: ${esc(q.of)}</p><ol>${q.acts.map(act).join('')}</ol><p>${esc(q.order)}</p>${q.grows ? '<p class="ex">Hits 1 harder every round, so don’t wait.</p>' : ''}${q.shrug ? '<p class="ex">Ignores the first bad effect you put on it.</p>' : ''}${q.eats ? `<p class="ex">When another robot is wrecked, it stops to eat the scrap, then hits ${q.eats} harder.</p>` : ''}</article>`).join('')}</div></div>`; }).join('');
+const go = () => { const h = location.hash.slice(1); tab = h in COL ? h : 'dave'; draw(); };
+addEventListener('hashchange', () => { go(); scrollTo(0, 0); }); go(); say('Looking for saved picks…');
+const wait = setTimeout(() => { if (!loaded) say('Saved picks are slow to load. You can start marking: nothing will be lost.'); }, 10000);
+(async () => {
+  db = window.claude && window.claude.use ? await window.claude.use('db').catch(() => null) : null;
+  if (!db) { clearTimeout(wait); loaded = true; say('Picks are kept in this browser only. Use Copy picks to send them to Claude.'); return; }
+  db.collection('picks').onSnapshot(s => {
+    for (const d of s.docs) { const v = d.data(), h = IDS.find(x => DOC[x] === d.id); if (h && v && v.marks && !busy[h]) server[h] = Object.assign({}, v.marks); }
+    paint(); if (s.metadata.fromCache || loaded) return; loaded = true; clearTimeout(wait); say('Picks save as you tap. Claude can read them.'); for (const h of IDS) if (mine[h]) send(h);
+  }, () => { clearTimeout(wait); db = null; loaded = true; say('Saving isn’t available right now. Picks are kept in this browser.'); });
+})();
+}
+</script></body></html>

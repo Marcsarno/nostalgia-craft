@@ -41,8 +41,26 @@ const ELITE = {
     next: (S, r, a) => r.asleep && a.length < 3 ? 'sleep' : (r.asleep = false, a[0] === 'slam' && a[1] === 'slam' ? 'drain' : 'slam') },
   leaper: { of: 'Sentry', hp: [38, 42], artifact: 1, acts: { bolt: { name: 'Jam signal', of: 'Bolt', all: 'daze' }, beam: { name: 'Pounce', of: 'Beam', dmg: 9 } }, next: (S, r, a) => a[0] === 'bolt' ? 'beam' : 'bolt' }
 };
-const FOES = { spire: SPIRE, elite: ELITE };
-const actOf = r => r.act ? FOES[r.set][r.type].acts[r.act] : null;
+// 'sts2' (Marc, Jan 1): enemies from Slay the Spire 2, act 1. Health, damage and the order of their moves are that game's (spire-codex.com, Jan 1 2027; list in research/).
+// Names, and how each robot reaches you on the board, are ours. Two kinds for each body, picked when the fight starts. Only enemies whose order of moves is fully known are here.
+// all: a move with no damage reaches every hero, as in that game's co-op. spikes: whoever attacks it takes that much. ravenous: when another robot is wrecked it stops to eat and gets stronger.
+const cycle = (...m) => (S, r, a) => m[(m.indexOf(a[0]) + 1) % m.length];
+const STS2 = {
+  hauler: { body: 'hauler', name: 'Hauler', of: 'Mawler', hp: [72, 72], acts: { claw: { name: 'Double ram', of: 'Claw', dmg: 4, times: 2 }, tear: { name: 'Big ram', of: 'Rip and Tear', dmg: 14 }, horn: { name: 'Horn', of: 'Roar', all: 'vuln', n: 3, txt: 'all four of you take 50% more damage for 3 rounds.' } },
+    next: (S, r, a) => !a.length ? 'claw' : (m => m[Math.floor(rnd(S) * m.length)])(['claw', 'tear', 'horn'].filter(m => m === 'horn' ? !a.includes('horn') : m !== a[0])) },
+  loader: { body: 'hauler', name: 'Loader', of: 'Nibbit', hp: [42, 46], acts: { butt: { name: 'Ram', of: 'Butt', dmg: 12 }, slice: { name: 'Guarded ram', of: 'Slice', dmg: 6, block: 5 }, hiss: { name: 'Rev up', of: 'Hiss', str: 2, txt: 'hits 2 harder from now on.' } }, next: cycle('hiss', 'butt', 'slice') },
+  trimmer: { body: 'trimmer', name: 'Trimmer', of: 'Byrdonis', hp: [81, 84], grows: 1, acts: { swoop: { name: 'Big cut', of: 'Swoop', dmg: 17 }, peck: { name: 'Three nicks', of: 'Peck', dmg: 3, times: 3 } }, next: cycle('swoop', 'peck') },
+  slicer: { body: 'trimmer', name: 'Slicer', of: 'Seapunk', hp: [44, 46], acts: { kick: { name: 'Cut', of: 'Sea Kick', dmg: 11 }, spin: { name: 'Four nicks', of: 'Spinning Kick', dmg: 2, times: 4 }, burp: { name: 'Sharpen', of: 'Bubble Burp', block: 7, str: 1, txt: 'blocks 7 and hits 1 harder from now on.' } }, next: cycle('kick', 'spin', 'burp') },
+  grabber: { body: 'grabber', name: 'Grabber', of: 'Vine Shambler', hp: [61, 61], acts: { swipe: { name: 'Two punches', of: 'Swipe', dmg: 6, times: 2 }, vines: { name: 'Pin arms', of: 'Grasping Vines', dmg: 8, tangle: 1 }, chomp: { name: 'Crush', of: 'Chomp', dmg: 16 } }, next: cycle('swipe', 'vines', 'chomp') },
+  crusher: { body: 'grabber', name: 'Crusher', of: 'Cubex Construct', hp: [65, 65], artifact: 1, acts: { charge: { name: 'Charge up', of: 'Charge Up', str: 2, txt: 'hits 2 harder from now on.' }, blast: { name: 'Crush', of: 'Repeater Blast', dmg: 7, str: 2, after: 1 }, blast2: { name: 'Crush again', of: 'Repeater Blast', dmg: 7, str: 2, after: 1 }, expel: { name: 'Two punches', of: 'Expel', dmg: 5, times: 2 } },
+    next: (S, r, a) => !a.length ? 'charge' : a[0] === 'blast' ? 'blast2' : a[0] === 'blast2' ? 'expel' : 'blast' },
+  leaper: { body: 'leaper', name: 'Leaper', of: 'Toadpole', hp: [21, 25], acts: { whirl: { name: 'Pounce', of: 'Whirl', dmg: 7 }, spiken: { name: 'Spikes out', of: 'Spiken', spikes: 2, txt: 'from now on, every hit on it hurts you for 2.' }, spit: { name: 'Three pounces', of: 'Spike Spit', dmg: 3, times: 3 } }, next: cycle('whirl', 'spiken', 'spit') },
+  scrapper: { body: 'leaper', name: 'Scrapper', of: 'Corpse Slug', hp: [25, 27], ravenous: 4, acts: { slap: { name: 'Double pounce', of: 'Whip Slap', dmg: 3, times: 2 }, glomp: { name: 'Pounce', of: 'Glomp', dmg: 8 }, goop: { name: 'Oil spray', of: 'Goop', all: 'frail', n: 2, txt: 'all four of you block 25% less for 2 rounds.' } }, next: cycle('slap', 'glomp', 'goop') }
+};
+for (const k in STS2) STS2[k].acts.stun = { name: 'Eating scrap', txt: 'it does nothing this round.' };
+const FOES = { spire: SPIRE, elite: ELITE, sts2: STS2 };
+const kindOf = r => r.foe ? STS2[r.foe] : FOES[r.set] && FOES[r.set][r.type];
+const actOf = r => r.act ? kindOf(r).acts[r.act] : null;
 const attack = c => c.dmg || c.hits, skill = c => !attack(c) && !c.power && c.when !== 'move'; // every card that isn't an Attack in that game is a Skill here (it has no Powers in these decks)
 // Two card sets. 'spire': only cards from Slay the Spire, in our own names, as its own starting decks plus two more of its cards.
 // 'first': the very first version, with made-up cards and the always-there Shove. Kept so those cards can come back.
@@ -63,15 +81,26 @@ const DECKS = {
   spire: { dave: { knuckle: 5, plating: 4, rigslam: 1, runhot: 1 }, aaron: { zap: 4, shield: 4, sparkup: 1, doubletap: 1 }, chris: { rifle: 5, digin: 5, rollaway: 1, jam: 1, virus: 1 }, marc: { jab: 4, guard: 4, breakloose: 1, holdsteady: 1 } },
   first: { dave: { knuckle: 3, plating: 2, widestance: 1, rigkick: 1, payback: 1, runhot: 1 }, aaron: { zap: 3, static: 2, spark: 1, guarddrone: 1, rewire: 1, overload: 1 }, chris: { rifle: 3, dropprone: 2, tag: 1, virus: 1, snare: 1, knives: 1 }, marc: { jab: 3, coverme: 2, steady: 1, overclock: 1, swap: 1, moveout: 1 } }
 };
-// What a hero can be offered after a board, in a run: their own non-basic cards, more single-player ones, and the colorless multiplayer cards.
-// Marc has no character in that game, so he only gets the colorless ones until Marc decides (the Regent's were suggested, not chosen).
-const COLORLESS = ['lift', 'rally', 'beacon', 'coordinate', 'mimic', 'gangup', 'tagteam', 'theball', 'knockdown', 'takehit', 'huddle', 'believe'];
-const PICKS = {
-  dave: ['rigslam', 'bodycheck', 'jawbreaker', 'hotplating', 'lendarmor', 'fireup', 'bigtarget', 'outrage', 'powerup', 'wreckingball', 'runhot', 'twinstrike', 'ironwave'],
-  aaron: ['dronestrike', 'laserpointer', 'coldsnap', 'surge', 'powercell', 'shieldnet', 'freebies', 'battery', 'upgrade', 'crash', 'salvo', 'glacier'],
-  chris: ['virus', 'lowkick', 'biggame', 'knivesall', 'toxictips', 'smoke', 'flanking', 'lurker', 'scatter', 'quickfeet', 'leaky'], marc: []
+// Every non-basic card a hero can have. A new fight deals 12 of them (see dealDecks). mp cards exist only in that game's co-op.
+const POOL = {
+  dave: { hit: ['rigslam', 'bodycheck', 'jawbreaker', 'outrage', 'twinstrike', 'ironwave', 'wreckingball', 'cheapshot', 'barge', 'groundpound', 'allin', 'takeapart', 'windup', 'hammerdown'],
+    other: ['lendarmor', 'fireup', 'bigtarget', 'takehit', 'hotplating', 'powerup', 'runhot', 'thickplating', 'fortress', 'overhere', 'crackopen'] },
+  aaron: { hit: ['dronestrike', 'laserpointer', 'coldsnap', 'crash', 'salvo', 'nailgun', 'chargedshot', 'focusedshot', 'blindit', 'bigbeam', 'shieldlance', 'dronestorm'],
+    other: ['surge', 'powercell', 'shieldnet', 'freebies', 'huddle', 'believe', 'doubletap', 'battery', 'upgrade', 'glacier', 'duckbehind', 'headstart', 'quickshield'] },
+  chris: { hit: ['jam', 'biggame', 'scatter', 'virusround', 'quickshot', 'legshot', 'firstshot', 'markedshot', 'shootscoot', 'spreadshot'],
+    other: ['knivesall', 'toxictips', 'smoke', 'flanking', 'lurker', 'virus', 'lowkick', 'quickfeet', 'leaky', 'duck', 'virusbomb', 'smokealarm', 'viruscloud'] },
+  // Marc has no character in that game, so his are the cards any character can find, until he decides about the Regent's
+  marc: { hit: ['gangup', 'tagteam', 'theball', 'knockdown', 'fistsup', 'haymaker', 'followthrough', 'bigentrance', 'pileon', 'boomerang', 'bola'],
+    other: ['lift', 'rally', 'beacon', 'coordinate', 'mimic', 'believe', 'huddle', 'takehit', 'bracehard', 'shockwave', 'cutpower', 'warmup'] }
 };
-const RARE = ['rally', 'beacon', 'mimic', 'knockdown', 'bigtarget', 'flanking', 'lurker', 'freebies', 'upgrade'];
+const BASIC = { dave: ['knuckle', 'plating'], aaron: ['zap', 'shield'], chris: ['rifle', 'digin'], marc: ['jab', 'guard'] };
+// 18 cards: 3 basic attacks, 3 basic blocks, then 6 different attacks and 6 other cards. Half the deck is attacks. 3 of the other cards are co-op ones, and at most 2 of the rest are blocks.
+function dealDecks(S) {
+  const D = {}; for (const h of ORDER) { const P = POOL[h], hits = shuffle(S, P.hit), co = shuffle(S, P.other.filter(k => CARDS[k].mp)), solo = shuffle(S, P.other.filter(k => !CARDS[k].mp)); let b = 0;
+    const own = solo.filter(k => !CARDS[k].block || ++b <= 2).slice(0, 3), d = D[h] = { [BASIC[h][0]]: 3, [BASIC[h][1]]: 3 }; for (const k of hits.slice(0, 6).concat(co.slice(0, 6 - own.length), own)) d[k] = 1; } return D; }
+const COLORLESS = POOL.marc.hit.concat(POOL.marc.other).filter((k, i, a) => a.indexOf(k) === i);
+const PICKS = {}; for (const h of ['dave', 'aaron', 'chris', 'marc']) PICKS[h] = h === 'marc' ? [] : POOL[h].hit.concat(POOL[h].other).filter(k => !COLORLESS.includes(k));
+const RARE = ['rally', 'beacon', 'mimic', 'knockdown', 'bigtarget', 'flanking', 'lurker', 'freebies', 'upgrade', 'fortress', 'bigbeam', 'shieldlance', 'markedshot', 'pileon', 'bola'];
 // Cards. when: move, set, shove or hit. That is also the order a round plays out in.
 const CARDS = {
   // ---- From Slay the Spire (of: the original). Ranges are ours, because that game has no squares. ----
@@ -117,6 +146,52 @@ const CARDS = {
   twinstrike: { name: 'One Two', of: 'Twin Strike', cost: 1, when: 'hit', to: 'robot', range: 1, text: '5 damage twice', dmg: 5, times: 2 },
   ironwave: { name: 'Shoulder In', of: 'Iron Wave', cost: 1, when: 'hit', to: 'robot', range: 1, text: 'Block 5 and 5 damage', dmg: 5, plusBlock: 5 },
   glacier: { name: 'Shield Wall', of: 'Glacier', cost: 2, when: 'set', to: 'self', text: 'Block 6, and 2 shield drones go up', block: 6 },
+  // ---- More of its normal cards (spire-codex.com card list, Jan 1 2027). These all run on the same few rules, see general(). ----
+  // lose: health it costs you. near: every robot in range. copy: a copy goes in your used pile. grow: does that much more each time. ret: back in your hand next round. innate: always in your first hand.
+  cheapshot: { gen: 1, name: 'Cheap Shot', of: 'Anger', cost: 0, when: 'hit', to: 'robot', range: 1, text: '6 damage. A copy goes in your used pile', dmg: 6, copy: 1 },
+  barge: { gen: 1, name: 'Barge Through', of: 'Breakthrough', cost: 1, when: 'hit', to: 'near', range: 3, text: 'Lose 1 health. 9 damage to every robot within 3', dmg: 9, lose: 1, say: 'All 9' },
+  groundpound: { gen: 1, name: 'Ground Pound', of: 'Thunderclap', cost: 1, when: 'hit', to: 'near', range: 3, text: '4 damage to every robot within 3, and they take 50% more this round', dmg: 4, cracked: 1, say: 'All 4, +50%' },
+  allin: { gen: 1, name: 'All In', of: 'Hemokinesis', cost: 1, when: 'hit', to: 'robot', range: 1, text: 'Lose 2 health. 15 damage', dmg: 15, lose: 2 },
+  takeapart: { gen: 1, name: 'Take Apart', of: 'Dismantle', cost: 1, when: 'hit', to: 'robot', range: 1, text: '8 damage. Twice if it already takes 50% more', dmg: 8 },
+  windup: { gen: 1, name: 'Wind Up', of: 'Setup Strike', cost: 1, when: 'hit', to: 'robot', range: 1, text: '7 damage, then you hit for 3 more this round', dmg: 7, strT: 3 },
+  hammerdown: { gen: 1, name: 'Hammer Down', of: 'Rampage', cost: 1, when: 'hit', to: 'robot', range: 1, text: '10 damage, and 5 more each time you use it', dmg: 10, grow: 5 },
+  thickplating: { gen: 1, name: 'Thick Plating', of: 'Blood Wall', cost: 2, when: 'set', to: 'self', text: 'Lose 2 health. Block 16', block: 16, lose: 2 },
+  fortress: { gen: 1, name: 'Fortress', of: 'Impervious', cost: 2, when: 'set', to: 'self', once: 1, text: 'Block 30. Once a fight', block: 30 },
+  overhere: { gen: 1, name: 'Over Here', of: 'Taunt', cost: 1, when: 'set', to: 'robot', range: 4, text: 'Block 6. A robot takes 50% more this round', block: 6, cracked: 1 },
+  crackopen: { gen: 1, name: 'Crack It Open', of: 'Tremble', cost: 1, when: 'set', to: 'robot', range: 4, once: 1, text: 'A robot takes 50% more for 3 rounds. Once a fight', cracked: 3, say: 'It takes +50%' },
+  nailgun: { gen: 1, name: 'Nail Gun', of: 'Gunk Up', cost: 1, when: 'hit', to: 'robot', range: 6, text: '4 damage, three times. A Clog goes in your used pile', dmg: 4, times: 3, junk: 'clog' },
+  chargedshot: { gen: 1, name: 'Charged Shot', of: 'Momentum Strike', cost: 1, when: 'hit', to: 'robot', range: 6, text: '11 damage. After this it costs 0', dmg: 11, free: 1 },
+  focusedshot: { gen: 1, name: 'Focused Shot', of: 'Focused Strike', cost: 1, when: 'hit', to: 'robot', range: 6, text: '9 damage. Your drones do 1 more this round', dmg: 9, focusT: 1 },
+  blindit: { gen: 1, name: 'Blind It', of: 'Go for the Eyes', cost: 0, when: 'hit', to: 'robot', range: 6, text: '3 damage. If it’s about to attack, it hits 25% weaker', dmg: 3, weak: 1 },
+  bigbeam: { gen: 1, name: 'Big Beam', of: 'Hyperbeam', cost: 2, when: 'hit', to: 'near', range: 5, text: '24 damage to every robot within 5. Your drones do 3 less this round', dmg: 24, focusT: -3, say: 'All 24' },
+  shieldlance: { gen: 1, name: 'Shield Lance', of: 'Ice Lance', cost: 3, when: 'hit', to: 'robot', range: 6, text: '19 damage, and 3 shield drones go up', dmg: 19, orbs: 'FFF' },
+  dronestorm: { gen: 1, name: 'Drone Storm', of: 'Tesla Coil', cost: 0, when: 'hit', to: 'robot', range: 6, text: '3 damage, then each spark drone hits it too', dmg: 3 },
+  duckbehind: { gen: 1, name: 'Duck Behind', of: 'Leap', cost: 1, when: 'set', to: 'self', text: 'Block 9', block: 9 },
+  headstart: { gen: 1, name: 'Head Start', of: 'Boot Sequence', cost: 0, when: 'set', to: 'self', once: 1, innate: 1, text: 'Block 10. Always in your first hand, once a fight', block: 10 },
+  quickshield: { gen: 1, name: 'Quick Shield', of: 'Boost Away', cost: 0, when: 'set', to: 'self', text: 'Block 6. A dead card goes in your used pile', block: 6, junk: 'dazed' },
+  virusround: { gen: 1, name: 'Virus Round', of: 'Poisoned Stab', cost: 1, when: 'hit', to: 'robot', range: 7, text: '6 damage and 3 virus', dmg: 6, virus: 3 },
+  quickshot: { gen: 1, name: 'Quick Shot', of: 'Slice', cost: 0, when: 'hit', to: 'robot', range: 7, text: '6 damage', dmg: 6 },
+  legshot: { gen: 1, name: 'Leg Shot', of: 'Sucker Punch', cost: 1, when: 'hit', to: 'robot', range: 7, text: '8 damage. It hits 25% weaker this round', dmg: 8, weak: 1 },
+  firstshot: { gen: 1, name: 'First Shot', of: 'Backstab', cost: 0, when: 'hit', to: 'robot', range: 7, once: 1, innate: 1, text: '11 damage. Always in your first hand, once a fight', dmg: 11 },
+  markedshot: { gen: 1, name: 'Marked Shot', of: 'Assassinate', cost: 0, when: 'hit', to: 'robot', range: 7, once: 1, innate: 1, text: '10 damage, and it takes 50% more this round. Always in your first hand, once a fight', dmg: 10, cracked: 1 },
+  shootscoot: { gen: 1, name: 'Shoot and Scoot', of: 'Dash', cost: 2, when: 'hit', to: 'robot', range: 7, text: 'Block 10 and 10 damage', dmg: 10, plusBlock: 10 },
+  spreadshot: { gen: 1, name: 'Spread Shot', of: 'Flick-Flack', cost: 1, when: 'hit', to: 'near', range: 5, text: '7 damage to every robot within 5', dmg: 7, say: 'All 7' },
+  duck: { gen: 1, name: 'Duck', of: 'Deflect', cost: 0, when: 'set', to: 'self', text: 'Block 4', block: 4 },
+  virusbomb: { gen: 1, name: 'Virus Bomb', of: 'Snakebite', cost: 2, when: 'set', to: 'robot', range: 7, retain: 1, text: '7 virus. Stays in your hand until used', virus: 7 },
+  smokealarm: { gen: 1, name: 'Smoke Alarm', of: 'Piercing Wail', cost: 1, when: 'set', to: 'self', once: 1, text: 'Every robot hits for 6 less this round. Once a fight', every: 1, sap: 6, say: 'Robots hit −6' },
+  viruscloud: { gen: 1, name: 'Virus Cloud', of: 'Haze', cost: 2, when: 'set', to: 'self', text: 'Every robot gets 4 virus and hits 25% weaker this round', every: 1, virus: 4, weak: 1, say: 'All virus 4' },
+  fistsup: { gen: 1, name: 'Fists Up', of: 'Fisticuffs', cost: 1, when: 'hit', to: 'robot', range: 1, text: '7 damage. Block as much as it does', dmg: 7, leech: 1 },
+  haymaker: { gen: 1, name: 'Haymaker', of: 'Ultimate Strike', cost: 1, when: 'hit', to: 'robot', range: 1, text: '14 damage', dmg: 14 },
+  followthrough: { gen: 1, name: 'Follow Through', of: 'Omnislice', cost: 0, when: 'hit', to: 'robot', range: 1, text: '8 damage. Every other robot within 4 takes as much', dmg: 8 },
+  bigentrance: { gen: 1, name: 'Big Entrance', of: 'Dramatic Entrance', cost: 0, when: 'hit', to: 'near', range: 4, once: 1, innate: 1, text: '11 damage to every robot within 4. Always in your first hand, once a fight', dmg: 11, say: 'All 11' },
+  pileon: { gen: 1, name: 'Pile On', of: 'Rend', cost: 1, when: 'hit', to: 'robot', range: 1, text: '10 damage, and 5 more for each bad thing on it (takes more, hits weaker, virus)', dmg: 10 },
+  boomerang: { gen: 1, name: 'Boomerang', of: 'Thrumming Hatchet', cost: 1, when: 'hit', to: 'robot', range: 4, text: '11 damage, up to 4 away. Back in your hand next round', dmg: 11, ret: 1 },
+  bola: { gen: 1, name: 'Bola', of: 'Bolas', cost: 0, when: 'hit', to: 'robot', range: 4, text: '3 damage, up to 4 away. Back in your hand next round', dmg: 3, ret: 1 },
+  bracehard: { gen: 1, name: 'Brace Hard', of: 'Ultimate Defend', cost: 1, when: 'set', to: 'self', text: 'Block 11', block: 11 },
+  shockwave: { gen: 1, name: 'Shock Wave', of: 'Shockwave', cost: 2, when: 'set', to: 'self', once: 1, text: 'For 3 rounds, every robot takes 50% more and hits 25% weaker. Once a fight', every: 1, cracked: 3, weak: 3, say: 'Weaken all' },
+  cutpower: { gen: 1, name: 'Cut the Power', of: 'Dark Shackles', cost: 0, when: 'set', to: 'robot', range: 6, once: 1, text: 'A robot hits for 9 less this round. Once a fight', sap: 9, say: 'It hits −9' },
+  warmup: { gen: 1, name: 'Warm Up', of: 'Prowess', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: you hit for 1 more and block 1 more', str: 1, dex: 1, say: 'Hit, block +1' },
+  clog: { gen: 1, name: 'Clog', of: 'Slimed', cost: 1, when: 'set', to: 'self', once: 1, text: 'Does nothing. Play it to get rid of it', say: 'Junk' },
   knockdown: { name: 'Knockdown', of: 'Knockdown', mp: 1, cost: 3, when: 'hit', to: 'robot', range: 1, text: '10 damage. This round it takes double from everyone else', dmg: 10 },
   // ---- The stronger cards, with their original costs and numbers. once: used up for the whole fight. ----
   wideswing: { hero: 'dave', name: 'Wide Swing', of: 'Cleave', cost: 1, when: 'hit', to: 'near', range: 1, text: '8 damage to every robot beside you', dmg: 8, say: 'Hit all 8' },
@@ -129,7 +204,7 @@ const CARDS = {
   laserpointer: { hero: 'aaron', name: 'Laser Pointer', of: 'Beam Cell', cost: 0, when: 'hit', to: 'robot', range: 6, text: '3 damage. It takes 50% more this round', dmg: 3, cracked: 1 },
   battery: { hero: 'aaron', name: 'Spare Battery', of: 'Charge Battery', cost: 1, when: 'set', to: 'self', text: 'Block 7. Next round you get 1 more energy', block: 7 },
   upgrade: { hero: 'aaron', name: 'Drone Upgrade', of: 'Defragment', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'Drones hit for 1 more, all fight', say: 'Drones +1' },
-  crash: { hero: 'aaron', name: 'System Crash', of: 'Sunder', cost: 3, when: 'hit', to: 'robot', range: 6, text: '24 damage. If that wrecks it, get 3 energy back', dmg: 24 },
+  crash: { hero: 'aaron', name: 'System Crash', of: 'Sunder', cost: 3, when: 'hit', to: 'robot', range: 6, text: '26 damage. If that wrecks it, get 3 energy back', dmg: 26 },
   swarm: { hero: 'aaron', name: 'Swarm', of: 'Electrodynamics', cost: 2, when: 'set', to: 'self', power: 1, once: 1, text: '2 drones up. All fight, drones hit every robot', say: '2 drones' },
   salvo: { hero: 'aaron', name: 'Full Salvo', of: 'Barrage', cost: 1, when: 'hit', to: 'robot', range: 6, hits: 'drones', text: '5 damage for each drone you have up', say: '5 a drone' },
   outbreak: { hero: 'chris', name: 'Outbreak', of: 'Catalyst', cost: 1, when: 'set', to: 'sick', range: 9, once: 1, text: 'Double the virus on a robot. Once a fight', say: 'Virus x2' },
@@ -184,20 +259,20 @@ const ARENAS = [
   { id: 'street', name: 'The street', goal: 'box', idea: 'Two houses, a street of dead cars and a parking lot.',
     map: ['................',
           '................',
-          '......G.........',
-          '............H...',
-          '.T..............',
           '................',
+          '........G.......',
+          '................',
+          '......T...H.....',
           '1..............2',
           '................',
           '................',
           '................',
+          '.L............L.',
+          '.......dB.......',
+          '......a..m......',
+          '........c.......',
           '................',
-          '........B.......',
-          '................',
-          '................',
-          '.......dm.......',
-          '......a..c......'], arrive: ['leaper', 'hauler'],
+          '................'], arrive: ['leaper', 'hauler'],
     props: [
       ['house', 1, 0, 5, 3, '#8fa9bd'], ['house', 9, 0, 5, 3, '#e0c295'], ['hedge', 0, 0, 1, 3], ['tree', 7, 1, 1, 1], ['hedge', 15, 0, 1, 3],
       ['car', 14, 0, 1, 3, '#7f9c8f'], ['hedge', 4, 3, 2, 1], ['fence', 9, 3, 2, 1],
@@ -242,8 +317,9 @@ const free = (S, x, y) => !solid(S, x, y) && !at(S, x, y);
 const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; return HEX ? Object.assign({}, A, { props: A.props.map(p => p[0] === 'hedge' && p[1] === 15 ? ['hedge', 15, 0, 1, 2] : p) }) : A; };
 function newFight(arenaId, seed, opts) {
   opts = opts || {};
-  const A = arenaOf(arenaId), R = Object.assign({}, RULES, (opts.foes || 'elite') === 'elite' ? { maxRounds: 25 } : {}, opts.rules); // elites have far more health, so the clock is longer
-  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, orbs: [], zero: 0, net: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * N).fill(0), units: [], traps: [], arrivals: [], turns: !!opts.turns, order: opts.order || 'type', hpX: opts.hpX || 1, hitX: opts.hitX || 1, focus: 0, swarm: 0, fumes: 0, spark: 0, guard: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
+  const A = arenaOf(arenaId), R = Object.assign({}, RULES, (opts.foes || 'elite') !== 'spire' ? { maxRounds: 25 } : {}, opts.rules); // elites have far more health, so the clock is longer
+  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, orbs: [], zero: 0, net: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * N).fill(0), units: [], traps: [], arrivals: [], turns: !!opts.turns, order: opts.order || 'type', hpX: opts.hpX || 1, hitX: opts.hitX || 1, focus: 0, swarm: 0, fumes: 0, spark: 0, guard: 0, kinds: {}, first: {}, focusT: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
+  for (const t in ROBOTS) S.first[t] = Math.floor(rnd(S) * 2); // which of the two kinds comes first; the next one of that body is the other kind
   const rb = { G: 'grabber', H: 'hauler', T: 'trimmer', L: 'leaper' }, hr = { d: 'dave', a: 'aaron', c: 'chris', m: 'marc' };
   for (const p of A.props) for (const { x, y } of covers(p)) if (inb(x, y)) S.blocks[y * N + x] = 1;
   A.map.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -256,17 +332,18 @@ function newFight(arenaId, seed, opts) {
   A.map.forEach((row, y) => [...row].forEach((ch, x) => { if (rb[ch]) spawn(S, rb[ch], x, y); }));
   S.units.sort((a, b) => (a.kind === 'hero' ? ORDER.indexOf(a.id) : 9) - (b.kind === 'hero' ? ORDER.indexOf(b.id) : 9));
   A.arrive.concat(opts.extra || []).forEach((t, i) => S.arrivals.push({ type: t, x: S.arriveAt[i % 2].x, y: S.arriveAt[i % 2].y, round: i + 3 }));
-  S.decks = {};
+  S.decks = {}; const dealt = opts.decks || (S.set === 'mix' ? dealDecks(S) : DECKS[S.set]); S.list = dealt;
   for (const h of ORDER) {
-    const d = [], deck = (opts.decks || DECKS[S.set])[h]; let k = 0;
+    const d = [], deck = dealt[h]; let k = 0;
     for (const id in CARDS) if (deck[id] && !(opts.without === id)) for (let i = 0; i < deck[id]; i++) d.push({ uid: h + k++, id });
-    S.decks[h] = { draw: shuffle(S, d), hand: [], used: [], energy: 0 };
+    const pile = shuffle(S, d), top = c => CARDS[c.id].innate ? 1 : 0; pile.sort((a, b) => top(a) - top(b)); // cards are drawn from the end
+    S.decks[h] = { draw: pile, hand: [], used: [], energy: 0 };
   }
   return S;
 }
-function spawn(S, type, x, y) { const r = ROBOTS[type], q = FOES[S.foes] && FOES[S.foes][type], hp = Math.round((q ? q.hp[0] + Math.floor(rnd(S) * (q.hp[1] - q.hp[0] + 1)) : r.hp) * S.hpX); const u = { id: 'r' + S.nextId++, kind: 'robot', type, name: r.name, x, y, hp, max: hp, intent: null, set: S.foes, act: null, past: [], str: 0, block: (q && q.shell) || 0, hitX: S.hitX, asleep: !!(q && q.sleeps), artifact: (q && q.artifact) || 0, enraged: false, skills: 0, virus: 0, tagged: false, cracked: 0, weak: 0 }; S.units.push(u); return u; }
+function spawn(S, type, x, y) { const two = S.foes === 'sts2' && Object.keys(STS2).filter(k => STS2[k].body === type), foe = two ? two[(S.kinds[type] = ((S.kinds[type] || 0) + 1)) % 2 ? S.first[type] : 1 - S.first[type]] : null; const r = ROBOTS[type], q = foe ? STS2[foe] : FOES[S.foes] && FOES[S.foes][type], hp = Math.round((q ? q.hp[0] + Math.floor(rnd(S) * (q.hp[1] - q.hp[0] + 1)) : r.hp) * S.hpX); const u = { id: 'r' + S.nextId++, kind: 'robot', type, foe, name: foe ? q.name : r.name, x, y, hp, max: hp, intent: null, set: S.foes, act: null, past: [], str: 0, block: (q && q.shell) || 0, hitX: S.hitX, asleep: !!(q && q.sleeps), artifact: (q && q.artifact) || 0, enraged: false, skills: 0, virus: 0, tagged: false, cracked: 0, weak: 0 }; S.units.push(u); return u; }
 
-function clone(S) { const C = Object.assign({}, S); C.units = S.units.map(u => Object.assign({}, u)); C.traps = S.traps.slice(); C.orbs = S.orbs.slice(); C.arrivals = S.arrivals.slice(); return C; }
+function clone(S) { const C = Object.assign({}, S); C.units = S.units.map(u => Object.assign({}, u)); C.traps = S.traps.slice(); C.orbs = S.orbs.slice(); C.kinds = Object.assign({}, S.kinds); C.arrivals = S.arrivals.slice(); return C; }
 
 // ---- Robots choose, then show it ----
 function marks(S, r, pos, intent) {
@@ -295,7 +372,7 @@ function field(S, t) { // steps from every square to t, around whatever stands i
 function robotPlan(S, log) {
   const taken = {}, fields = {}; const fieldOf = t => fields[t.id] = fields[t.id] || field(S, t);
   for (const r of robots(S)) {
-    const T = ROBOTS[r.type], g = goalOf(S), hs = heroes(S).filter(h => !h.down); r.intent = null; r.tagged = false; if (FOES[S.foes]) { r.act = S.foes === 'spire' ? SPIRE[r.type].next(S, r.past) : ELITE[r.type].next(S, r, r.past); r.past = [r.act].concat(r.past); } const idle = actOf(r) && !actOf(r).dmg && !actOf(r).tangle;
+    const T = ROBOTS[r.type], g = goalOf(S), hs = heroes(S).filter(h => !h.down); r.intent = null; r.tagged = false; if (FOES[S.foes]) { r.act = S.foes === 'spire' ? SPIRE[r.type].next(S, r.past) : kindOf(r).next(S, r, r.past); r.past = [r.act].concat(r.past); } const idle = actOf(r) && !actOf(r).dmg && !actOf(r).tangle;
     const held = hs.find(h => h.held === r.id), spots = [{ x: r.x, y: r.y, d: 0 }].concat(held || r.asleep ? [] : reach(S, r, T.move)); let best = [], top = -1e9;
     const ox = r.x, oy = r.y;
     for (const p of spots) {
@@ -323,12 +400,13 @@ function startRound(S) {
   S = clone(S); S.round++; const log = [{ t: 'round', n: S.round }];
   for (const h of heroes(S)) { h.block = 0; h.hurt = h.hit; h.hit = false; h.done = !!h.down; h.extra = h.thorns = h.walked = h.strT = h.dexT = h.venom = 0; h.cover = null; if (h.held && !get(S, h.held)) h.held = null; }
   robotPlan(S, log);
-  S.net = 0; for (const u of robots(S)) { u.flank = u.double = u.hits = null; }
+  S.net = 0; S.focusT = 0; for (const u of robots(S)) { u.flank = u.double = u.hits = null; }
   if (S.fumes) for (const u of robots(S)) if (!shrug(u, log)) u.virus += S.fumes;
   S.decks = Object.assign({}, S.decks);
   for (const h of heroes(S)) {
     const o = S.decks[h.id], d = S.decks[h.id] = { draw: o.draw.slice(), used: o.used.concat(o.hand.filter(c => c.id !== 'dazed' && !CARDS[c.id].retain && !(o.gone || []).includes(c.uid))), hand: o.hand.filter(c => CARDS[c.id].retain), energy: 0 };
     if (o.back) { const i = d.used.findIndex(c => c.uid === o.back); if (i >= 0) d.draw.splice(Math.floor(rnd(S) * (d.draw.length + 1)), 0, d.used.splice(i, 1)[0]); } // goes straight back into the draw pile
+    for (const u of o.ret || []) { const i = d.used.findIndex(c => c.uid === u); if (i >= 0) d.hand.push(d.used.splice(i, 1)[0]); }
     if (h.down) continue;
     d.energy = inRange(S, h) ? S.R.boxEnergy : (S.goal === 'box' && S.goalState === 'lost' ? S.R.lostEnergy : S.R.energy);
     d.energy += (h.nextEnergy || 0) + (h.cell || 0); const want = d.hand.length + S.R.hand + (h.nextDraw || 0); h.nextEnergy = h.nextDraw = 0;
@@ -342,7 +420,7 @@ function damage(S, u, amt, log, plain) { // plain: virus and drones skip what ma
   if (!u || u.gone || u.down || amt <= 0) return;
   if (u.kind === 'box' || u.kind === 'person') { if (u.struck === S.by) return; u.struck = S.by; u.hp--; log.push({ t: 'hit', id: u.id, n: 1, hp: u.hp }); if (u.hp <= 0) { u.gone = true; S.goalState = 'lost'; log.push({ t: 'lost', id: u.id });
       if (u.kind === 'person' && S.R.neighborEnds) S.over = 'lost'; /* Marc, Jan 1: losing the neighbor loses the match */ } return; }
-  if (u.kind === 'robot') { if (!plain && (u.tagged || u.cracked)) amt = Math.floor(amt * 1.5); const rb = plain === 'loss' ? 0 : Math.min(u.block || 0, amt); u.block = (u.block || 0) - rb; amt -= rb; if (rb) log.push({ t: 'block', id: u.id, n: 0, block: u.block }); u.hp -= amt; log.push({ t: 'hit', id: u.id, n: amt, hp: Math.max(0, u.hp) }); if (u.asleep && amt > 0) { u.asleep = false; u.act = 'stun'; u.past = []; log.push({ t: 'note', id: u.id, s: 'Woken up' }); } if (u.hp <= 0) { u.gone = true; for (const h of heroes(S)) if (h.held === u.id) h.held = null; log.push({ t: 'wreck', id: u.id }); if (u.set === 'spire' && SPIRE[u.type].spores) { for (const h of heroes(S)) if (!h.down) h.vuln += SPIRE[u.type].spores; log.push({ t: 'note', id: u.id, s: 'Sparks: you all take 50% more' }); } } return; }
+  if (u.kind === 'robot') { if (!plain && (u.tagged || u.cracked)) amt = Math.floor(amt * 1.5); const rb = plain === 'loss' ? 0 : Math.min(u.block || 0, amt); u.block = (u.block || 0) - rb; amt -= rb; if (rb) log.push({ t: 'block', id: u.id, n: 0, block: u.block }); u.hp -= amt; log.push({ t: 'hit', id: u.id, n: amt, hp: Math.max(0, u.hp) }); if (u.asleep && amt > 0) { u.asleep = false; u.act = 'stun'; u.past = []; log.push({ t: 'note', id: u.id, s: 'Woken up' }); } if (u.hp <= 0) { u.gone = true; for (const o of robots(S)) { const k = kindOf(o); if (k && k.ravenous) { if (o.act !== 'stun') o.past = o.past.slice(1); o.act = 'stun'; o.str += k.ravenous; log.push({ t: 'note', id: o.id, s: 'Eats the scrap: hits ' + k.ravenous + ' harder' }); } } for (const h of heroes(S)) if (h.held === u.id) h.held = null; log.push({ t: 'wreck', id: u.id }); if (u.set === 'spire' && SPIRE[u.type].spores) { for (const h of heroes(S)) if (!h.down) h.vuln += SPIRE[u.type].spores; log.push({ t: 'note', id: u.id, s: 'Sparks: you all take 50% more' }); } } return; }
   if (plain === 'attack' && u.cover) { const g = get(S, u.cover); if (g && !g.down) { log.push({ t: 'note', id: g.id, s: 'Takes the hit' }); u = g; } } // someone stepped in front
   if (plain === 'attack') { if (u.tank) amt = Math.floor(amt * 1.5); else if (heroes(S).some(h => h.tank && !h.down)) amt = Math.floor(amt / 2); }
   if (u.vuln && plain === 'attack') amt = Math.floor(amt * 1.5); if (u.mode === 'over') amt *= 2; const b = Math.min(u.block, amt); u.block -= b; amt -= b;
@@ -365,7 +443,7 @@ const fresh = S => 'n' + S.nextId++; // a name for a card made during the fight
 const ready = S => heroes(S).filter(h => !h.down);
 function drawCards(S, id, n) { change(S, id, o => { const d = { draw: o.draw.slice(), used: o.used.slice(), hand: o.hand.slice() }; while (n-- > 0 && d.hand.length < 10) { if (!d.draw.length) { if (!d.used.length) break; d.draw = shuffle(S, d.used); d.used = []; } d.hand.push(d.draw.pop()); } return d; }); }
 function hit(S, h, t, c, base, log) { // one blow from an attack card, with everything friends added to it
-  let n = deal(S, h, base + (c.cost === 0 ? S.zero : 0)); if (t.flank && t.flank !== h.id) n *= 2; const was = t.hp; damage(S, t, n, log);
+  let n = deal(S, h, base + (c.cost === 0 ? S.zero : 0)); if (t.flank && t.flank !== h.id) n *= 2; const was = t.hp; damage(S, t, n, log); if (t.spikes && !h.down) { log.push({ t: 'note', id: h.id, s: 'Spikes' }); damage(S, h, t.spikes, log, true); }
   if (h.venom && !t.gone && t.hp < was && !shrug(t, log)) { t.virus += h.venom; log.push({ t: 'note', id: t.id, s: 'Virus ' + t.virus }); }
 }
 function attacked(S, h, t, log) { t.hits = Object.assign({}, t.hits); t.hits[h.id] = (t.hits[h.id] || 0) + 1; for (const f of heroes(S)) if (f.lurk && f.id !== h.id && !f.down) { f.block += f.lurk; log.push({ t: 'block', id: f.id, n: f.lurk, block: f.block }); } }
@@ -376,6 +454,8 @@ function sight(S, a, b) {
 const canHit = (S, h, r, range) => range === 1 ? step(h, r) === 1 : cheb(h, r) <= range && sight(S, h, r);
 const shovePower = h => HEROES[h.id].shove + (h.id === 'dave' && h.hurt ? 1 : 0);
 const cardOf = (S, it) => it.card === 'shove' || it.card === 'pickup' ? CARDS[it.card] : CARDS[(S.decks[it.hero].hand.find(c => c.uid === it.card) || {}).id];
+// What a card costs right now: pinned arms make attacks cost 1 more, and some cards turn free once played.
+const costOf = (S, hero, uid) => { const c = cardOf(S, { hero, card: uid }), k = S.decks[hero].hand.find(q => q.uid === uid), h = S.units.find(u => u.id === hero); return (k && k.free ? 0 : c.cost) + (S.foes === 'sts2' && h.tangle && attack(c) ? 1 : 0); };
 const whenOf = (S, it) => it.walk ? 'move' : cardOf(S, it).when;
 
 const shrug = (t, log) => t.artifact > 0 && (t.artifact--, log.push({ t: 'note', id: t.id, s: 'Shrugged it off' }), true);
@@ -386,18 +466,19 @@ function setMode(S, h, m, log) { // Calm, Overclock or neither. Leaving Calm giv
 // Aaron's drones, at most 3. L: spark (hits a random robot), F: shield (blocks for Aaron). One too many, and the oldest goes off.
 function count(S) { S.drones = S.orbs.filter(o => o === 'L').length; }
 function droneUp(S, log, kind) { if (S.orbs.length >= 3) goOff(S, S.orbs.shift(), log); S.orbs.push(kind || 'L'); count(S); }
-function goOff(S, kind, log) { if (kind === 'F') { const a = heroes(S).find(h => h.id === 'aaron'); if (a && !a.down) { a.block += 5 + S.focus; log.push({ t: 'block', id: a.id, n: 5 + S.focus, block: a.block }); } } else if (!S.peek) droneHit(S, 8, log, 'Drone'); }
+function goOff(S, kind, log) { if (kind === 'F') { const a = heroes(S).find(h => h.id === 'aaron'); if (a && !a.down) { const n = Math.max(0, 5 + S.focus + S.focusT); a.block += n; log.push({ t: 'block', id: a.id, n, block: a.block }); } } else if (!S.peek) droneHit(S, 8, log, 'Drone'); }
 function doStep(S, it, log) {
   const h = get(S, it.hero); if (!h || h.down) return false;
   if (it.walk) { if (h.held || !free(S, it.x, it.y)) return false; h.x = it.x; h.y = it.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y }); return true; }
   const c = cardOf(S, it), id = it.card === 'shove' ? 'shove' : it.card === 'pickup' ? 'pickup' : Object.keys(CARDS).find(k => CARDS[k] === c); let t = it.id && get(S, it.id);
   log.push({ t: 'card', id: h.id, card: id, to: it.id });
   if (skill(c) && id !== 'pickup' && id !== 'shove') for (const r of robots(S)) if (r.enraged && ++r.skills % 2 === 0) { r.str++; log.push({ t: 'note', id: r.id, s: 'Angrier' }); } // Enrage is 2 per Skill for one player; four players share it, so half a point each
-  const block = (u, n, own) => { if (!own) n = Math.max(0, n + (h.dex || 0) + (h.dexT || 0)); u.block += n; log.push({ t: 'block', id: u.id, n, block: u.block }); if (h.beacon && u === h && n > 1) for (const f of heroes(S)) if (f !== h && !f.down) { f.block += Math.floor(n / 2); log.push({ t: 'block', id: f.id, n: Math.floor(n / 2), block: f.block }); } };
+  const block = (u, n, own) => { if (!own) n = Math.max(0, n + (h.dex || 0) + (h.dexT || 0)); if (!own && h.frail) n = Math.floor(n * .75); u.block += n; log.push({ t: 'block', id: u.id, n, block: u.block }); if (h.beacon && u === h && n > 1) for (const f of heroes(S)) if (f !== h && !f.down) { f.block += Math.floor(n / 2); log.push({ t: 'block', id: f.id, n: Math.floor(n / 2), block: f.block }); } };
   const spoiled = () => { block(h, S.R.brace, 1); log.push({ t: 'spoiled', id: h.id }); return false; };
   if (c.once) { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { gone: (d.gone || []).concat(it.card) }) }); }
   if (c.back) { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { back: it.card }) }); }
   const near = () => robots(S).filter(r => canHit(S, h, r, c.range));
+  if (c.gen) return general(S, h, t, c, id, it, log, { block, spoiled, near });
   switch (id) {
     case 'lendarmor': if (!t || t.down) return spoiled(); h.hp = Math.max(1, h.hp - 1); h.hit = true; log.push({ t: 'hit', id: h.id, n: 1, hp: h.hp, block: h.block }); block(t, h.block, 1); return true;
     case 'fireup': if (!t || t.down) return spoiled(); t.str += 5; log.push({ t: 'note', id: t.id, s: 'Hits +5, all fight' }); return true;
@@ -470,19 +551,40 @@ function doStep(S, it, log) {
     }
   }
 }
+// The cards marked gen: a cost, hits, things that stick to the robots, then what you get. In that order.
+function general(S, h, t, c, id, it, log, { block, spoiled, near }) {
+  let ok = true, ts = []; const held = S.decks[h.id].hand.find(k => k.uid === it.card) || {}, note = (u, s) => log.push({ t: 'note', id: u.id, s });
+  if (c.to === 'robot') { if (!t || !canHit(S, h, t, c.range)) { ok = false; t = near().sort((a, b) => cheb(a, h) - cheb(b, h))[0]; if (!t) return spoiled(); } ts = [t]; } else if (c.to === 'near') { ts = near(); if (!ts.length) return spoiled(); } else if (c.every) ts = robots(S);
+  if (c.lose) { const n = Math.min(c.lose, h.hp - 1); h.hp -= n; h.hit = true; log.push({ t: 'hit', id: h.id, n, hp: h.hp, block: h.block }); }
+  const plays = t && c.dmg && t.double && t.double !== h.id ? 2 : 1, A = t && actOf(t), aims = t && !!(A && A.dmg); if (plays > 1) { t.double = null; note(t, 'Tag Team: twice'); }
+  for (let p = 0; p < plays; p++) {
+    if (c.dmg) { const k = held.free ? Object.assign({}, c, { cost: 0 }) : c, n = c.dmg + (held.plus || 0) + (id === 'pileon' ? 5 * ((t.cracked > 0) + (t.weak > 0) + (t.virus > 0)) : 0), times = (c.times || 1) * (id === 'takeapart' && t.cracked ? 2 : 1), was = t && t.hp;
+      for (let i = 0; i < times; i++) for (const r of ts) if (!r.gone) hit(S, h, r, k, n, log); for (const r of ts) attacked(S, h, r, log);
+      const did = t ? was - Math.max(0, t.hp) : 0; if (c.leech && did > 0) block(h, did, 1); if (id === 'followthrough' && did > 0) for (const r of robots(S)) if (r !== t && cheb(r, h) <= 4) damage(S, r, did, log, true);
+      if (id === 'dronestorm') for (const o of S.orbs) if (o === 'L' && !t.gone) { note(t, 'Spark drone'); damage(S, t, Math.max(0, 3 + S.focus + S.focusT), log, true); } }
+    for (const r of ts) if (!r.gone) { if (c.cracked && !shrug(r, log)) { r.cracked += c.cracked; note(r, 'Takes 50% more'); } if (c.weak && (id !== 'blindit' || aims) && !shrug(r, log)) { r.weak += c.weak; note(r, 'Hits weaker'); } if (c.virus && !shrug(r, log)) { r.virus += c.virus; note(r, 'Virus ' + r.virus); } if (c.sap && !shrug(r, log)) { r.strT = (r.strT || 0) - c.sap; note(r, 'Hits for ' + c.sap + ' less'); } }
+  }
+  if (c.block || c.plusBlock) block(h, c.block || c.plusBlock); if (c.strT) { h.strT += c.strT; note(h, 'Hits +' + c.strT); } if (c.str) { h.str += c.str; note(h, 'Hits +' + c.str); } if (c.dex) { h.dex += c.dex; note(h, 'Blocks +' + c.dex); }
+  if (c.focusT) S.focusT += c.focusT; for (const o of c.orbs || '') droneUp(S, log, o);
+  const mine = f => change(S, h.id, d => ({ hand: d.hand.map(k => k.uid === it.card ? Object.assign({}, k, f) : k) }));
+  if (c.grow) mine({ plus: (held.plus || 0) + c.grow }); if (c.free) mine({ free: 1 }); if (c.ret) change(S, h.id, d => ({ ret: (d.ret || []).concat(it.card) }));
+  const put = k => change(S, h.id, d => ({ used: d.used.concat({ uid: fresh(S), id: k }) })); if (c.copy) put(id); if (c.junk) { put(c.junk); note(h, c.junk === 'clog' ? 'Clog added' : 'Dead card added'); }
+  return ok;
+}
 // A drone hits a random robot for 8 as it burns out. While planning, nobody knows which one yet.
-function droneHit(S, n, log, s) { const rs = robots(S); if (!rs.length) return; for (const r of S.swarm ? rs : [rs[Math.floor(rnd(S) * rs.length)]]) { log.push({ t: 'note', id: r.id, s }); damage(S, r, n + S.focus, log, true); } }
-const hitOf = r => { const a = actOf(r); return Math.floor((a ? (a.dmg ? a.dmg + r.str : 0) : ROBOTS[r.type].dmg) * (r.weak ? .75 : 1) * (r.hitX || 1)); };
+function droneHit(S, n, log, s) { const rs = robots(S); if (!rs.length) return; for (const r of S.swarm ? rs : [rs[Math.floor(rnd(S) * rs.length)]]) { log.push({ t: 'note', id: r.id, s }); damage(S, r, Math.max(0, n + S.focus + S.focusT), log, true); } }
+const hitOf = r => { const a = actOf(r); return Math.floor((a ? (a.dmg ? Math.max(0, a.dmg + r.str + (r.strT || 0)) : 0) : ROBOTS[r.type].dmg) * (r.weak ? .75 : 1) * (r.hitX || 1)); };
 function robotAct(S, r, log) { S.by = S.round + r.id; S.acter = r; log.push({ t: 'turn', id: r.id });
   if (r.virus) { const v = r.virus--; log.push({ t: 'note', id: r.id, s: 'Virus' }); damage(S, r, v, log, 'loss'); if (r.gone) return; }
-  const A = actOf(r) || {}, Q = FOES[r.set] && FOES[r.set][r.type];
+  const A = actOf(r) || {}, Q = kindOf(r);
   if (A.enrage) { r.enraged = true; log.push({ t: 'note', id: r.id, s: 'Enraged by every Skill' }); }
   if (A.all) for (const h of heroes(S)) if (!h.down) { // moves that only weaken you hit everybody, like in that game's co-op
-    if (A.all === 'drain') { h.str--; h.dex--; log.push({ t: 'note', id: h.id, s: '1 weaker, 1 less block' }); } else { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { used: d.used.concat([0, 1].map(i => ({ uid: 'z' + S.round + r.id + i, id: 'dazed' }))) }) }); log.push({ t: 'note', id: h.id, s: '2 dead cards' }); } }
+    if (A.all === 'vuln') { h.vuln += A.n; log.push({ t: 'note', id: h.id, s: 'Takes 50% more' }); } else if (A.all === 'frail') { h.frail = (h.frail || 0) + A.n; log.push({ t: 'note', id: h.id, s: 'Blocks 25% less' }); } else if (A.all === 'drain') { h.str--; h.dex--; log.push({ t: 'note', id: h.id, s: '1 weaker, 1 less block' }); } else { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { used: d.used.concat([0, 1].map(i => ({ uid: 'z' + S.round + r.id + i, id: 'dazed' }))) }) }); log.push({ t: 'note', id: h.id, s: '2 dead cards' }); } }
   if (r.asleep && Q.shell) r.block = Q.shell;
-  if (A.str) { r.str += A.str; log.push({ t: 'note', id: r.id, s: 'Hits ' + A.str + ' harder' }); } if (A.block) { r.block = A.block; log.push({ t: 'block', id: r.id, n: A.block, block: r.block }); }
+  if (A.spikes) { r.spikes = A.spikes; log.push({ t: 'note', id: r.id, s: 'Spikes out' }); }
+  if (A.str && !A.after) { r.str += A.str; log.push({ t: 'note', id: r.id, s: 'Hits ' + A.str + ' harder' }); } if (A.block) { r.block = A.block; log.push({ t: 'block', id: r.id, n: A.block, block: r.block }); }
   if (!r.intent || (r.act && !A.dmg && !A.tangle)) return; const T = Object.assign({}, ROBOTS[r.type], { dmg: hitOf(r) }), it = r.intent,
-    hurt = o => { if (A.tangle) { if (o.kind === 'hero' && !o.down) { o.tangle = 2; log.push({ t: 'held', id: o.id }); } return; } for (let i = 0; i < (A.times || 1); i++) damage(S, o, T.dmg, log, 'attack'); if (o.kind === 'hero' && !o.down) { if (A.weak) o.weak += A.weak; if (A.vuln) o.vuln += A.vuln; } else if (o.kind === 'robot' && !o.gone) { if (A.weak) o.weak += A.weak; if (A.vuln) o.cracked += A.vuln; } }, ms = marks(S, r); log.push({ t: 'act', id: r.id, marks: ms });
+    hurt = o => { if (A.tangle) { if (o.kind === 'hero' && !o.down) { o.tangle = 2; log.push(r.foe ? { t: 'note', id: o.id, s: 'Arms pinned: attacks cost 1 more' } : { t: 'held', id: o.id }); } if (!A.dmg) return; } for (let i = 0; i < (A.times || 1); i++) damage(S, o, T.dmg, log, 'attack'); if (o.kind === 'hero' && !o.down) { if (A.weak) o.weak += A.weak; if (A.vuln) o.vuln += A.vuln; } else if (o.kind === 'robot' && !o.gone) { if (A.weak) o.weak += A.weak; if (A.vuln) o.cracked += A.vuln; } }, ms = marks(S, r); log.push({ t: 'act', id: r.id, marks: ms });
   if (r.type === 'leaper') {
     if (!ms.length) return; const L = ms[0]; let spot = free(S, L.x, L.y) ? L : null; const hitUnits = ms.map(m => at(S, m.x, m.y)).filter(o => o && o.id !== r.id);
     if (!spot) spot = around(L).filter(p => free(S, p.x, p.y)).sort((a, b) => step(a, r) - step(b, r))[0];
@@ -539,11 +641,11 @@ function play(S0, plan, until) {
     if (until === ph) return { S, log, spoiled };
   }
   for (let i = 0; i < S.spark; i++) { const a = get(S, 'aaron'), r = a && robots(S).sort((p, q) => cheb(p, a) - cheb(q, a))[0]; if (r) { log.push({ t: 'note', id: r.id, s: 'Spark drone' }); damage(S, r, 3, log); } }
-  for (const o of S.orbs) if (o === 'L') droneHit(S, 3, log, 'Spark drone'); else for (const f of heroes(S)) if (!f.down && (f.id === 'aaron' || S.net)) { f.block += 2 + S.focus; log.push({ t: 'block', id: f.id, n: 2 + S.focus, block: f.block }); }
+  for (const o of S.orbs) if (o === 'L') droneHit(S, 3, log, 'Spark drone'); else for (const f of heroes(S)) if (!f.down && (f.id === 'aaron' || S.net)) { const n = Math.max(0, 2 + S.focus + S.focusT); f.block += n; log.push({ t: 'block', id: f.id, n, block: f.block }); }
   const done = () => { if (S.over) return S.over; if (!robots(S).length && !S.arrivals.length) S.over = 'win'; else if (heroes(S).every(h => h.down)) S.over = 'lose'; return S.over; };
   if (!done()) {
-    S.acting = true; log.push({ t: 'phase', s: 'robots' }); for (const r of robots(S)) r.block = 0; for (const h of heroes(S)) { h.had = [h.vuln, h.weak]; h.slip = !!h.held; h.held = null; } // a grab lasts one round, and can't be renewed straight away
-    for (const r of robots(S)) if (!r.gone && !S.over) robotAct(S, r, log); for (const r of robots(S)) { if (r.cracked) r.cracked--; if (r.weak) r.weak--; if (r.set === 'elite' && ELITE[r.type].grows && r.past.length) { r.str += ELITE[r.type].grows; log.push({ t: 'note', id: r.id, s: '1 stronger' }); } } for (const h of heroes(S)) { if (h.had[0]) h.vuln--; if (h.had[1]) h.weak--; if (h.tangle) h.tangle--; }
+    S.acting = true; log.push({ t: 'phase', s: 'robots' }); for (const r of robots(S)) r.block = 0; for (const h of heroes(S)) { h.had = [h.vuln, h.weak, h.frail]; h.slip = !!h.held; h.held = null; } // a grab lasts one round, and can't be renewed straight away
+    for (const r of robots(S)) if (!r.gone && !S.over) { robotAct(S, r, log); const A = actOf(r); if (!r.gone && A && A.after) { r.str += A.str; log.push({ t: 'note', id: r.id, s: 'Hits ' + A.str + ' harder' }); } } for (const r of robots(S)) { if (r.cracked) r.cracked--; if (r.weak) r.weak--; r.strT = 0; const k = kindOf(r); if (k && k.grows && r.past.length) { r.str += k.grows; log.push({ t: 'note', id: r.id, s: '1 stronger' }); } } for (const h of heroes(S)) { if (h.had[0]) h.vuln--; if (h.had[1]) h.weak--; if (h.had[2]) h.frail--; if (h.tangle) h.tangle--; }
     const p = !S.over && personStep(S); if (p) { const g = goalOf(S); g.x = p.x; g.y = p.y; log.push({ t: 'move', id: g.id, x: p.x, y: p.y }); if (p.x === S.door.x && p.y === S.door.y) { g.gone = true; S.goalState = 'safe'; log.push({ t: 'safe', id: g.id }); } }
     if (!S.over) for (const a of S.arrivals.slice()) if (a.round <= S.round) { // standing on the square holds a robot back for one round, no longer
       const o = at(S, a.x, a.y); let spot = o ? null : a;
@@ -557,15 +659,15 @@ function play(S0, plan, until) {
 }
 // ---- What may be planned ----
 function energyLeft(S, plan, hero) { // leaving Calm gives 2, and the order is the order things play out in
-  if (S.turns) return plan.reduce((e, it) => e - (it.hero === hero && !it.walk ? cardOf(S, it).cost : 0), S.decks[hero].energy) + (play(S, plan, 'hit').S.units.find(u => u.id === hero).extra || 0);
+  if (S.turns) return plan.reduce((e, it) => e - (it.hero === hero && !it.walk ? costOf(S, hero, it.card) : 0), S.decks[hero].energy) + (play(S, plan, 'hit').S.units.find(u => u.id === hero).extra || 0);
   let e = S.decks[hero].energy, mode = (S.units.find(u => u.id === hero) || {}).mode; const mine = plan.filter(it => it.hero === hero && !it.walk).map(it => cardOf(S, it)).sort((a, b) => PHASES.indexOf(a.when) - PHASES.indexOf(b.when));
   for (const c of mine) { e -= c.cost; if (c === CARDS.runhot) e += 2; if (c === CARDS.steady || c === CARDS.holdsteady) mode = 'calm'; if (c === CARDS.overclock || c === CARDS.breakloose) { if (mode === 'calm') e += 2; mode = 'over'; } } return e;
 }
 function stepsLeft(S, plan, hero) { return S.R.freeMove - (S.units.find(u => u.id === hero).walked || 0) - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
 function walks(S, plan, hero) { const P = play(S, plan, 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).map(p => ({ hero, walk: true, x: p.x, y: p.y, d: p.d })); }
 function options(S, plan, hero, card) { // every legal way to play this card now
-  const c = cardOf(S, { hero, card }); if (!c || c.cost > energyLeft(S, plan, hero) || plan.some(it => it.hero === hero && (it.card === card || it.drop === card)) || (S.set !== 'first' && card === 'shove')) return [];
-  const P = play(S, plan, c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (!h || h.done || h.down || (h.tangle && attack(c))) return []; const base = { hero, card };
+  const c = cardOf(S, { hero, card }); if (!c || costOf(S, hero, card) > energyLeft(S, plan, hero) || plan.some(it => it.hero === hero && (it.card === card || it.drop === card)) || (S.set !== 'first' && card === 'shove')) return [];
+  const P = play(S, plan, c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (!h || h.done || h.down || (h.tangle && S.foes !== 'sts2' && attack(c))) return []; const base = { hero, card };
   const mk = a => a.map(o => Object.assign({}, base, o)), R = robots(P), F = heroes(P).filter(f => !f.down);
   switch (c.to) {
     case 'self': return [base];
@@ -585,6 +687,16 @@ function options(S, plan, hero, card) { // every legal way to play this card now
   }
   return [];
 }
-const api = { setGrid, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, PICKS, COLORLESS, RARE, SPIRE, actOf, hitOf, N, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, turn, stepOf, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
+// Targets you could use this card on after a walk, with the walk to take (via): out of the red if possible, then the shortest. Spots that would spoil something already planned are skipped.
+function far(S, plan, hero, card) {
+  const c = cardOf(S, { hero, card }); if (!c || !['robot', 'near', 'mate', 'sick'].includes(c.to) || costOf(S, hero, card) > energyLeft(S, plan, hero) || plan.some(it => it.hero === hero && it.card === card)) return [];
+  const ws = walks(S, plan, hero); if (!ws.length) return []; const P = play(S, plan, 'hit').S, h = get(P, hero); if (!h) return []; const red = {}; for (const r of robots(P)) for (const m of marks(P, r)) red[m.y * N + m.x] = (red[m.y * N + m.x] || 0) + hitOf(r) * ((actOf(r) || {}).times || 1);
+  const cost = w => (red[w.y * N + w.x] || 0) * 2 + w.d, sorted = ws.map(w => [cost(w), w]).sort((a, b) => a[0] - b[0]).map(a => a[1]), bad0 = play(S, plan, 'hit').spoiled.length, fine = w => play(S, plan.concat([w]), 'hit').spoiled.length <= bad0, ok = new Map(), good = w => { if (!ok.has(w)) ok.set(w, !plan.length || fine(w)); return ok.get(w); };
+  const can = (w, u) => c.to === 'mate' ? cheb(w, u) <= c.range : canHit(P, w, u, c.range), here = { x: h.x, y: h.y };
+  if (c.to === 'near') { if (robots(P).some(r => can(here, r))) return []; let best = null, top = 0; for (const w of sorted) { const n = robots(P).filter(r => can(w, r)).length; if (n > top && good(w)) { top = n; best = w; } } return best ? [{ hero, card, via: best }] : []; }
+  const us = c.to === 'mate' ? heroes(P).filter(f => !f.down && f.id !== hero) : robots(P).filter(r => c.to !== 'sick' || r.virus), out = [];
+  for (const u of us) if (!can(here, u)) { const w = sorted.find(w => can(w, u) && good(w)); if (w) out.push({ hero, card, id: u.id, via: w }); } return out;
+}
+const api = { setGrid, far, costOf, kindOf, POOL, BASIC, dealDecks, STS2, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, PICKS, COLORLESS, RARE, SPIRE, actOf, hitOf, N, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, turn, stepOf, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
 })(typeof self !== 'undefined' ? self : this);
