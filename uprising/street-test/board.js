@@ -70,7 +70,7 @@ window.makeBoard = function (holder, onTap, onView) {
   const mat = c => new THREE.MeshLambertMaterial({ color: lin(c) });
   const box = (w, h, d, c, x, y, z, rx, rz) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'string' ? mat(c) : c); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, 0, rz || 0); return m; };
   const group = (...a) => { const g = new THREE.Group(); a.forEach(m => g.add(m)); return g; };
-  let fixed = new THREE.Group(), pieces = {}, paint = new THREE.Group(), blocks = []; scene.add(fixed, paint);
+  let fixed = new THREE.Group(), pieces = {}, shades = new THREE.Group(), paint = new THREE.Group(), blocks = []; scene.add(fixed, paint, shades);
   const square = new THREE.PlaneGeometry(.94, .94); square.rotateX(-Math.PI / 2); const six = hexFlat(.54);
   const shade = new THREE.CircleGeometry(.38, 18); shade.rotateX(-Math.PI / 2); const shadeMat = new THREE.MeshBasicMaterial({ color: 0x2a1f3a, transparent: true, opacity: .34, depthWrite: false });
   const loaded = {};
@@ -119,6 +119,16 @@ window.makeBoard = function (holder, onTap, onView) {
         if (g.userData.hop === 1 && g.userData.path.length) g.userData.hop = Math.hypot(x - g.position.x, z - g.position.z) || 1;
         if (u.kind === 'hero') { g.children[0].rotation.x = u.down ? -Math.PI / 2 : 0; g.children[0].position.y = u.down ? .15 : 0; } if (u.intent) g.userData.turn = Math.atan2(u.intent.dx, u.intent.dy); }
       for (const k in pieces) if (!seen[k]) { scene.remove(pieces[k]); delete pieces[k]; } api.dirty = true;
+    },
+    // Silhouettes: where a hero plans to be, and who they aim at. list: {id, from: [x, y], to: [x, y], aims: [[x, y]], strong}
+    ghosts(list) {
+      scene.remove(shades); shades.traverse(o => { if (o.material && o.userData.own) o.material.dispose(); }); shades = new THREE.Group(); scene.add(shades);
+      const strip = (ax, az, bx, bz, w, m, y) => { const d = Math.hypot(bx - ax, bz - az), g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); const k = new THREE.Mesh(g, m); k.userData.own = 1; k.position.set((ax + bx) / 2, y, (az + bz) / 2); k.rotation.y = Math.atan2(bx - ax, bz - az); k.renderOrder = 2; shades.add(k); };
+      for (const g of list) { const m = new THREE.MeshBasicMaterial({ color: lin(window.HERO_COLORS[g.id]), transparent: true, opacity: g.strong ? .95 : .7, depthWrite: false }), skin = new THREE.MeshBasicMaterial({ color: lin(window.HERO_COLORS[g.id]), transparent: true, opacity: g.strong ? .9 : .78 }), to = P(...g.to), moved = g.from[0] !== g.to[0] || g.from[1] !== g.to[1];
+        if (moved) { let at = P(...g.from); for (const q of route(g.from, g.to)) { strip(at[0], at[1], q[0], q[1], .13, m, .035); at = q; }
+          const body = loaded[g.id] ? loaded[g.id].clone() : person('#ffffff', 1); body.traverse(o => { if (o.isMesh) { o.material = skin; o.castShadow = false; o.userData.own = 1; o.renderOrder = 3; } }); body.position.set(to[0], 0, to[1]); body.rotation.y = Math.PI - .4; if (g.aims.length) { const a = P(...g.aims[0]); if (a[0] !== to[0] || a[1] !== to[1]) body.rotation.y = Math.atan2(a[0] - to[0], a[1] - to[1]); } shades.add(body); }
+        for (const q of g.aims) { const a = P(...q), d = Math.hypot(a[0] - to[0], a[1] - to[1]); if (d < .1) continue; const ux = (a[0] - to[0]) / d, uz = (a[1] - to[1]) / d; strip(to[0] + ux * .4, to[1] + uz * .4, a[0] - ux * .5, a[1] - uz * .5, .09, m, .05); const c = new THREE.Mesh(new THREE.CircleGeometry(.2, 3), m); c.userData.own = 1; c.rotation.set(-Math.PI / 2, 0, Math.atan2(-uz, ux)); c.position.set(a[0] - ux * .48, .05, a[1] - uz * .48); c.renderOrder = 2; shades.add(c); } }
+      api.dirty = true;
     },
     jump(id) { if (pieces[id]) pieces[id].userData.hop = 1; },
     paint(list) { // colored squares: {x, y, c, o, s}

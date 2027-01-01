@@ -9,7 +9,7 @@ Sources:
 - All 37 multiplayer-only cards, v0.110: https://sts2-calculator.com/multiplayer-cards/
 - Drone (orb) numbers: https://sts2-calculator.com/orbs
 
-Ours, not theirs: names, reach in squares, and giving to a friend only within 6. The newest list wins where sources differ (Blade Symphony costs 2, The Ball grows by 10).
+Ours, not theirs: names, reach in squares, giving to a friend only within 6, and that cards which hand out cards or energy happen at once while everything else waits for all four to lock in. The newest list wins where sources differ (Blade Symphony costs 2, The Ball grows by 10).
 
 ## Dave
 

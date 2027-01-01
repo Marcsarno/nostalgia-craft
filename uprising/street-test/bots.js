@@ -24,8 +24,8 @@ function value(S0, plan) {
   for (const h of E.heroes(S)) if (!h.down && rs.length) v -= Math.min(...rs.map(r => E.step(r, h))) * (h.id === 'dave' || h.id === 'marc' ? 1 : .4);
   for (const t of S.traps) v += 2; return v;
 }
-let only = null; // one hero at a time, the way the page plays it; stops to look whenever a card shows new cards
-function whole(S) { if (!S.turns) return E.play(S, think(S)).S; for (const h of E.ORDER) { if (S.units.find(u => u.id === h).down) continue; only = h; for (let i = 0; i < 6; i++) { const p = think(S), k = p.findIndex(it => it.card && (E.cardOf(S, it) || {}).now); S = E.turn(S, k < 0 ? p : p.slice(0, k + 1), h, k >= 0).S; if (k < 0) break; } } only = null; return E.play(S, []).S; }
+let only = null, prior = []; // heroes plan one after another, each seeing what the others locked in; then it all plays out together
+function whole(S) { if (!S.turns) return E.play(S, think(S)).S; prior = []; for (const h of E.ORDER) { if (S.units.find(u => u.id === h).down) continue; only = h; for (let i = 0; i < 8; i++) { const p = think(S), now = p.slice(prior.length).find(it => it.card && (E.cardOf(S, it) || {}).now); if (!now) { prior = p; break; } S = E.turn(S, [now], h, true).S; } } const all = prior; only = null; prior = []; return E.play(S, all).S; }
 let care = 0; // in a run: extra worth of each health point while boards are still to come
 const use = {};
 const note = (id, k) => { (use[id] = use[id] || { seen: 0, played: 0, gain: 0 })[k]++; };
@@ -33,9 +33,9 @@ function moves(S, plan, h) {
   let out = E.walks(S, plan, h); for (const c of S.decks[h].hand) { const d = E.CARDS[c.id]; if (style === 'dodge' && d.dmg) continue; if (false) continue; if (style === 'noshove' && c.id === 'rigkick') continue; out = out.concat(E.options(S, plan, h, c.uid)); }
   if (style !== 'noshove' && style !== 'dodge') out = out.concat(E.options(S, plan, h, 'shove')); return out.concat(E.options(S, plan, h, 'pickup'));
 }
-let seed = 1; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+let seed = (opt.seed || 1000) * 7 - 6999; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 function think(S) {
-  let plan = [], cur = value(S, plan); const order = (only ? [only] : E.ORDER).filter(h => !E.heroes(S).find(u => u.id === h).down);
+  let plan = prior.slice(), cur = value(S, plan); const order = (only ? [only] : E.ORDER).filter(h => !E.heroes(S).find(u => u.id === h).down);
   if (style === 'random') { for (let i = 0; i < 24; i++) { const h = order[Math.floor(R() * order.length)], m = moves(S, plan, h); if (m.length) plan.push(m[Math.floor(R() * m.length)]); } return plan; }
   if (style === 'worst') { for (let n = 0; n < 24; n++) { let bad = null, low = cur - .01; for (const h of order) for (const m of moves(S, plan, h)) { const v = value(S, plan.concat([m])); if (v < low) { low = v; bad = m; } } if (!bad) break; plan.push(bad); cur = low; } return plan; }
   for (let n = 0; n < 24; n++) { // add whatever helps most; look one step past each walk
@@ -50,16 +50,19 @@ function think(S) {
 if (arena === 'run') {
   const order = opt.order || ['street', 'street', 'street', 'street', 'street'], out = { style, goOn: !!opt.goOn, runs: fights, finished: 0, ends: {}, neighborLost: 0, boxLost: 0, boards: order.map(() => ({ n: 0, hp: 0, each: { dave: 0, aaron: 0, chris: 0, marc: 0 }, downs: 0, rounds: 0, low: 999 })) };
   for (let f = 0; f < fights; f++) {
-    let hp = null, k = 0, end = null;
+    let hp = null, k = 0, end = null, decks = JSON.parse(JSON.stringify(E.DECKS[opt.set || 'spire']));
     for (; k < order.length && !end; k++) {
-      care = k < order.length - 1 ? .8 : 0; let S = E.newFight(order[k], (opt.seed || 1000) + f * 77 + k * 1009, { rules: Object.assign({ neighborEnds: !opt.goOn }, rules), hp, set: opt.set, turns: opt.turns, foes: opt.foes }), downs = 0;
+      care = k < order.length - 1 ? .8 : 0; let S = E.newFight(order[k], (opt.seed || 1000) + f * 77 + k * 1009, { rules: Object.assign({ neighborEnds: !opt.goOn }, rules), hp, set: opt.set, turns: opt.turns, foes: opt.foes, decks, hpX: 1 + k * ((opt.grow || [])[0] || 0), hitX: 1 + k * ((opt.grow || [])[1] || 0), extra: ['trimmer', 'hauler', 'leaper', 'trimmer'].slice(0, (opt.grow || [])[2] ? k : 0) }), downs = 0;
       while (!S.over) { S = E.startRound(S).S; S = whole(S); }
       if (S.goalState === 'lost') out[S.goal === 'person' ? 'neighborLost' : 'boxLost']++;
       if (S.over === 'lose') end = 'all down, board ' + (k + 1); else if (S.over === 'lost') end = 'neighbor, board ' + (k + 1); else if (S.over === 'time') { if (opt.goOn) out.ends['(out of rounds, went on)'] = (out.ends['(out of rounds, went on)'] || 0) + 1; else end = 'out of rounds, board ' + (k + 1); }
-      const B = out.boards[k]; let sum = 0; hp = {}; for (const h of E.heroes(S)) { const left = h.down ? 0 : h.hp; if (h.down) B.downs++; sum += left; B.each[h.id] += left; hp[h.id] = h.down ? S.R.pickupHp : h.hp; } B.n++; B.hp += sum; B.rounds += S.round; B.low = Math.min(B.low, sum);
+      if (opt.picks) for (const h of E.ORDER) { // three cards on offer, rare ones less often; the player takes one without thinking hard about it
+        const pool = E.PICKS[h].concat(E.COLORLESS).flatMap(c => E.RARE.includes(c) ? [c] : [c, c, c]), offer = []; while (offer.length < 3) { const c = pool[Math.floor(R() * pool.length)]; if (!offer.includes(c)) offer.push(c); } const c = offer[Math.floor(R() * 3)]; decks[h][c] = (decks[h][c] || 0) + 1; }
+      const B = out.boards[k]; B.win = (B.win || 0) + (S.over === 'win'); B.box = (B.box || 0) + (S.goalState !== 'lost'); let sum = 0; hp = {}; for (const h of E.heroes(S)) { const left = h.down ? 0 : h.hp; if (h.down) B.downs++; sum += left; B.each[h.id] += left; hp[h.id] = h.down ? S.R.pickupHp : h.hp; } B.n++; B.hp += sum; B.rounds += S.round; B.low = Math.min(B.low, sum);
     }
     if (end) out.ends[end] = (out.ends[end] || 0) + 1; else out.finished++;
   }
+  if (opt.raw) { console.log(JSON.stringify(out)); process.exit(0); }
   out.boards = out.boards.map((b, i) => b.n ? order[i] + ': ' + Math.round(b.hp / b.n) + ' left (low ' + b.low + ', n ' + b.n + ') ' + Object.entries(b.each).map(([h, v]) => h[0] + Math.round(v / b.n)).join(' ') + ', downs ' + b.downs + ', rounds ' + (b.rounds / b.n).toFixed(1) : order[i] + ': -');
   console.log(JSON.stringify(out, null, 1)); process.exit(0);
 }
