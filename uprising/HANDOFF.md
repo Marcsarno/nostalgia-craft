@@ -25,13 +25,18 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 
 ## Art
 - The burger place picture (pictures/09-burger-place.jpg) is the standard: hard flat cuts, warm light, soft purple shadows.
-- Heroes come from Tripo, about 10,000 triangles each, in heroes/. They face +X, arms out, one color picture each. Scale by height: Marc 74.7, Chris 73, Dave 72, Aaron 69 inches. Not rigged or animated.
-- Marc rated his 10 of 10 from far and 9 up close. heroes/marc.glb is the cleaned-up version (9,153 triangles): Tripo had given him six fingers on each hand, now five, and his eyelids, lips and ears are fixed. test-fight/heroes still holds the older one. Check the other three for extra fingers and the same small mistakes. Dave's leg braces are lumpy at the hips and mostly missing from behind.
+- Heroes come from Tripo, about 10,000 triangles each, in heroes/. They face +X, arms out, one color picture each. Scale by height: Marc 74.7, Chris 73, Dave 72, Aaron 69 inches. Rigged on January 1: rig-tools/ makes the rigs, rig-viewer/ shows them (https://claude.ai/artifact/2yA7K9oXr2N19RWBTKNnFq, private). Mixamo joint names, exact mirror, five fingers, 122 shared moves. The street game uses the standing versions, without animation for now.
+- Marc rated his 10 of 10 from far and 9 up close. heroes/marc.glb is the cleaned-up version (9,153 triangles): Tripo had given him six fingers on each hand, now five, and his eyelids, lips and ears are fixed. test-fight/heroes still holds the older one; the street game showed it too until the rigged heroes went in. Check the other three for extra fingers and the same small mistakes. Dave's leg braces are lumpy at the hips and mostly missing from behind.
 - He likes visible flat squares. No gray-box characters. No animation until the fights are fun.
 - New Tripo builds and paid pictures need his yes. He makes pictures with the generator in his After Wedding Quest chat.
 
+## Maple Street (street-test, January 1)
+- Goal: five levels in about an hour, won with about 25% health left. This is level one: 64 by 44 hexes, fog, sleeping guards, three towers, wreck any two. Each hero has his own move. Knocked down once: a friend helps him up for 1 point; twice: 2 points, back at 25%; third time he is out.
+- Bots on the current numbers: regular won 20 of 22, usually 9 to 20 rounds, about half health left; sharp won 6 of 6, about 55% left. So it is still easier than the 25% goal. Knobs in engine.js: hitX (1.35 in town), fitHigh, fitLow.
+- Robots are Marc's seven. Guns are placeholders; he is making modular weapons. Robots are not animated.
+
 ## Still open
-Phone upright or sideways. The neighbor fight's layout. Whether the Leaper stays. The oldest phone the four will play on. Whether a pick-up costs a point. Story, tone and the final name. The fight hasn't been tried on a real iPhone.
+Login and multiplayer, levels 2 to 5, whether health carries between levels, whether Marc's class may use Regent cards. Phone upright or sideways. The neighbor fight's layout. Whether the Leaper stays. The oldest phone the four will play on. Whether a pick-up costs a point. Story, tone and the final name. The fight hasn't been tried on a real iPhone.
 
 ## How Marc works
 He watches his usage, so keep runs short and explain in plain words. Show him results even when you don't like them.

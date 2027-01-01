@@ -80,3 +80,12 @@ header{display:flex;align-items:center;gap:10px;padding:4px 10px;min-height:48px
 @media (max-width:899px),(max-height:599px){#mini:not([hidden])~#banner{left:8px;transform:none;max-width:calc(100% - 160px);white-space:normal;border-radius:14px;padding:5px 12px;font-size:15px;line-height:18px}}
 @media (orientation:landscape) and (max-height:599px){#mini{width:104px;height:61px}}
 @media (min-width:900px) and (max-width:1239px) and (min-height:600px){.card{padding:8px}.card b{font-size:14px;line-height:16px;min-height:34px;padding-right:0}.card .co{top:auto;bottom:6px;right:6px;margin:0}.card .short{display:block;text-align:left;font-weight:700;font-size:14px}.card .full{display:none}}
+.kd{font-style:normal;color:#ffb25e;font-weight:700}
+.en{font-style:normal;font-size:.72em;font-weight:600;opacity:.92;background:rgba(0,0,0,.28);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.card.sig{border-top:3px solid #ffcf4a}.mk{display:inline-block;background:#ffcf4a;color:#2a2230;border-radius:3px;padding:0 4px;margin-right:3px;font-weight:700}
+/* Each hero's own move gets a row of its own above the cards when a phone is held upright */
+@media (orientation:portrait) and (max-width:899px){#hand:has(.sig){height:126px;grid-template-rows:36px 84px;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:6px}#hand .card.sig{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;padding:0 34px 0 10px}.card.sig b{min-height:0;margin:0}.card.sig .short{display:flex;gap:8px;align-items:baseline;margin-left:auto}.card.sig .co{top:8px;right:8px;bottom:auto}
+#hand:has(.sig)[data-n="7"],#hand:has(.sig)[data-n="8"],#hand:has(.sig)[data-n="9"],#hand:has(.sig)[data-n="10"],#hand:has(.sig)[data-n="11"],#hand:has(.sig)[data-n="12"]{grid-template-columns:none;grid-auto-columns:70px;grid-auto-flow:column}#hand:has(.sig)[data-n="7"] .sig,#hand:has(.sig)[data-n="8"] .sig,#hand:has(.sig)[data-n="9"] .sig,#hand:has(.sig)[data-n="10"] .sig,#hand:has(.sig)[data-n="11"] .sig,#hand:has(.sig)[data-n="12"] .sig{grid-column:1/span 5;grid-row:1}#hand:has(.sig) .card:not(.sig){grid-row:2}
+#heroes b{display:flex;flex-wrap:wrap;gap:0 4px;justify-content:space-between}#heroes .en{font-size:11px;padding:0 4px}}
+
+@media (min-width:1240px) and (min-height:600px){.card.long .short{display:block;text-align:left;font-weight:700;font-size:15px;line-height:19px}.card.long .full{display:none}.card.long .short small{font-size:14px;line-height:17px;font-weight:400}}

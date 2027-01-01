@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Uprising rig viewer</title>
+<meta name="claude:search" content="A 3D rig viewer for the four Uprising heroes: Dave, Aaron, Chris and Marc. Pick one hero, play walk, run and over a hundred other moves, slow them down, and look at the skin, the skeleton or the joint weights from any side, with a Mixamo figure doing the same move alongside. Character inspector, animation viewer, skeleton checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#cdbfc0;color:#2b2030;font:16px/1.4 Overpass,system-ui,sans-serif;overflow:hidden;color-scheme:light;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 320px}
+header{grid-column:1/-1;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;background:#3a2b45;color:#fff;padding:8px 16px}
+h1{font-size:20px;font-weight:800;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#e8622c;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>button{flex:1 1 auto}
+header .row{flex:1 1 260px}header button{background:#55425f}
+#view{position:relative;overflow:hidden;touch-action:none}#view canvas{display:block;position:absolute;inset:0}
+#tag{position:absolute;left:12px;right:12px;bottom:10px;font-size:14px;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600}
+aside{background:#f4ecea;overflow:auto;padding:14px 16px 24px;display:grid;gap:16px;align-content:start}
+h2{font-size:15px;margin:0 0 6px;font-weight:600}
+aside button{background:#fff}
+select{width:100%;min-height:44px;border:1px solid #b6a3a8;border-radius:8px;background:#fff;padding:0 10px;font-size:16px}
+input[type=range]{width:100%;height:32px;accent-color:#e8622c;margin:0}
+p{margin:0}.small{font-size:14px;color:#5c4a60}
+dl{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;margin:0;font-size:14px;font-variant-numeric:tabular-nums}dt,dd{margin:0}dd{text-align:right}
+@media(max-width:760px){body{grid-template:auto minmax(0,1fr) 42%/minmax(0,1fr)}header{padding:6px 10px}h1{display:none}header button{padding:0 8px}aside{padding:10px 12px 24px;gap:12px}}
+@media(max-height:500px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 270px}h1{display:none}header{padding:4px 10px}}
+</style></head><body>
+<header><h1>Uprising rig viewer</h1><div class="row" id="who" role="group" aria-label="Hero"></div></header>
+<div id="view"><div id="wait" role="status">Loading the heroes…</div><div id="tag"></div></div>
+<aside>
+<section><h2>Move</h2><div class="row" id="quick"></div><p style="height:8px"></p><label class="small" for="move">All moves</label><select id="move"></select></section>
+<section><h2>Show</h2><div class="row" id="show"></div><div class="row" style="margin-top:6px"><button id="mate" aria-pressed="true">Mixamo figure alongside</button></div></section>
+<section id="wb"><h2><label for="joint">Weights of one joint</label></h2><select id="joint"></select><p class="small">Red follows the joint fully, blue not at all.</p></section>
+<section><h2>Look from</h2><div class="row" id="cam"></div></section>
+<section><div class="row"><button id="play" aria-pressed="true">Playing</button><button id="spot" aria-pressed="true">On the spot</button></div><label class="small" for="speed">Speed <span id="sp">100%</span></label><input id="speed" type="range" min="5" max="150" step="5" value="100"><label class="small" for="time">Step through</label><input id="time" type="range" min="0" max="1000" value="0"></section>
+<section><h2>Blend</h2><label class="small" for="blend">Fade from one move to the next over <span id="bl">0.30 s</span></label><input id="blend" type="range" min="0" max="1.5" step="0.05" value="0.3"><label class="small" for="with">Mix in a second move, <span id="am">50%</span></label><select id="with"></select><input id="amount" type="range" min="0" max="100" value="50" aria-label="How much of the second move"></section>
+<section><h2>Skeleton, left against right</h2><dl id="dims"></dl><p class="small" id="sym"></p></section>
+<section><label class="small" for="space">Arm space: how far the arms are held off the body in every move <span id="as"></span></label><input id="space" type="range" min="-10" max="45" step="1"></section>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="viewer.js"></script>
+</body></html>
