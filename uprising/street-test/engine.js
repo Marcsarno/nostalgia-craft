@@ -43,10 +43,23 @@ const ELITE = {
 };
 const FOES = { spire: SPIRE, elite: ELITE };
 const actOf = r => r.act ? FOES[r.set][r.type].acts[r.act] : null;
-const skill = c => !c.dmg && c.when !== 'move'; // every card that isn't an Attack in that game is a Skill here (it has no Powers in these decks)
+const attack = c => c.dmg || c.hits, skill = c => !attack(c) && !c.power && c.when !== 'move'; // every card that isn't an Attack in that game is a Skill here (it has no Powers in these decks)
 // Two card sets. 'spire': only cards from Slay the Spire, in our own names, as its own starting decks plus two more of its cards.
 // 'first': the very first version, with made-up cards and the always-there Shove. Kept so those cards can come back.
+// 'deep' (Marc, Jan 1): 3 attacks and 3 blocks instead of 4 or 5 of each, one starter special, then 7 of that game's stronger cards. 14 cards, half of them advanced.
+// 'coop' (Marc, Jan 1): Slay the Spire 2. Co-op there mixes normal character cards with cards that only exist in multiplayer, so these do too.
+// 15 cards each: 3 attacks, 3 blocks, 4 single-player cards, 5 multiplayer-only ones. Marc's old character isn't in that game, so his 9 are its colorless multiplayer cards.
 const DECKS = {
+  coop: {
+    dave: { knuckle: 3, plating: 3, rigslam: 1, bodycheck: 1, jawbreaker: 1, hotplating: 1, lendarmor: 1, fireup: 1, bigtarget: 1, outrage: 1, takehit: 1 },
+    aaron: { zap: 3, shield: 3, doubletap: 1, dronestrike: 1, laserpointer: 1, coldsnap: 1, surge: 1, powercell: 1, shieldnet: 1, freebies: 1, huddle: 1 },
+    chris: { rifle: 3, digin: 3, jam: 1, virus: 1, lowkick: 1, biggame: 1, knivesall: 1, toxictips: 1, smoke: 1, flanking: 1, lurker: 1 },
+    marc: { jab: 3, guard: 3, lift: 1, rally: 1, beacon: 1, coordinate: 1, mimic: 1, gangup: 1, tagteam: 1, theball: 1, knockdown: 1 } },
+  deep: {
+    dave: { knuckle: 3, plating: 3, rigslam: 1, runhot: 1, wideswing: 1, jawbreaker: 1, powerup: 1, hotplating: 1, bodycheck: 1, wreckingball: 1 },
+    aaron: { zap: 3, shield: 3, doubletap: 1, dronestrike: 1, laserpointer: 1, battery: 1, upgrade: 1, crash: 1, swarm: 1, salvo: 1 },
+    chris: { rifle: 3, digin: 3, jam: 1, virus: 1, outbreak: 1, scatter: 1, quickfeet: 1, lowkick: 1, leaky: 1, biggame: 1 },
+    marc: { jab: 3, guard: 3, breakloose: 1, resetpunch: 1, resetguard: 1, meltdown: 1, readmove: 1, steelmind: 1, hitcover: 1, lastresort: 1 } },
   spire: { dave: { knuckle: 5, plating: 4, rigslam: 1, runhot: 1 }, aaron: { zap: 4, shield: 4, sparkup: 1, doubletap: 1 }, chris: { rifle: 5, digin: 5, rollaway: 1, jam: 1, virus: 1 }, marc: { jab: 4, guard: 4, breakloose: 1, holdsteady: 1 } },
   first: { dave: { knuckle: 3, plating: 2, widestance: 1, rigkick: 1, payback: 1, runhot: 1 }, aaron: { zap: 3, static: 2, spark: 1, guarddrone: 1, rewire: 1, overload: 1 }, chris: { rifle: 3, dropprone: 2, tag: 1, virus: 1, snare: 1, knives: 1 }, marc: { jab: 3, coverme: 2, steady: 1, overclock: 1, swap: 1, moveout: 1 } }
 };
@@ -61,8 +74,63 @@ const CARDS = {
   rollaway: { hero: 'chris', name: 'Roll Away', of: 'Survivor', cost: 1, when: 'set', to: 'drop', text: 'Block 8, then throw away 1 card', block: 8 },
   jam: { hero: 'chris', name: 'Jam', of: 'Neutralize', cost: 0, when: 'hit', to: 'robot', range: 9, text: '3 damage. Its next hit is 25% weaker', dmg: 3, weak: 1 },
   guard: { hero: 'marc', name: 'Guard Up', of: 'Defend', cost: 1, when: 'set', to: 'self', text: 'Block 5', block: 5 },
-  breakloose: { hero: 'marc', name: 'Overclock', of: 'Eruption', cost: 2, when: 'hit', to: 'robot', range: 1, text: '9 damage, then you deal and take double', dmg: 9 },
+  breakloose: { hero: 'marc', name: 'Overclock', of: 'Eruption', cost: 2, when: 'hit', to: 'robot', range: 1, text: '9 damage, then you deal and take double', dmg: 9, mode: 'over' },
   holdsteady: { hero: 'marc', name: 'Calm Mode', of: 'Vigilance', cost: 2, when: 'set', to: 'self', text: 'Block 8. Leaving Calm gives 2 energy', block: 8 },
+  // ---- Slay the Spire 2, multiplayer-only. Text and numbers from its v0.108 patch notes and the v0.110 card list (see research/). mate: another player. ----
+  // ready: only worth giving to someone who hasn't gone yet this round. now: shows you new cards, so it is played on the spot.
+  lendarmor: { name: 'Lend Armor', of: 'Demonic Shield', mp: 1, cost: 0, when: 'set', to: 'mate', range: 6, once: 1, text: 'Lose 1 health. Give a friend block equal to your block. Once a fight', say: 'Share block' },
+  fireup: { name: 'Fire Up', of: 'Blaze', mp: 1, cost: 2, when: 'set', to: 'mate', range: 6, text: 'A friend hits for 5 more, all fight', say: 'Friend +5' },
+  bigtarget: { name: 'Big Target', of: 'Tank', mp: 1, cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: robots hurt you 50% more, and your friends 50% less', say: 'Friends ½' },
+  outrage: { name: 'Outrage', of: 'Outrage', mp: 1, cost: 0, when: 'hit', to: 'robot', range: 1, text: '9 damage. Everyone gets a copy of this card in their used pile', dmg: 9 },
+  takehit: { name: 'Take the Hit', of: 'Intercept', mp: 1, cost: 1, when: 'set', to: 'mate', range: 6, text: 'Block 9. Attacks on one friend hit you instead this round', block: 9 },
+  surge: { name: 'Energy Surge', of: 'Energy Surge', mp: 1, cost: 1, when: 'set', to: 'self', once: 1, text: 'You and everyone still to go get 2 energy. Once a fight', say: 'All +2 energy' },
+  powercell: { name: 'Power Cell', of: 'Ignition', mp: 1, cost: 1, when: 'set', to: 'mate', range: 6, once: 1, text: 'A friend gets 1 more energy every round. Once a fight', say: '+1 energy' },
+  shieldnet: { name: 'Shield Net', of: 'Hibernate', mp: 1, cost: 2, when: 'set', to: 'self', text: '2 shield drones up. This round they block for all of you', say: '2 shields' },
+  freebies: { name: 'Free Hits', of: 'One for All', mp: 1, cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: everyone’s attacks that cost 0 do 3 more', say: '0-cost +3' },
+  huddle: { name: 'Huddle Up', of: 'Huddle Up', mp: 1, cost: 1, when: 'set', to: 'self', once: 1, now: 1, text: 'You and everyone still to go draw 2 cards. Once a fight', say: 'All draw 2' },
+  coldsnap: { name: 'Shield Drone', of: 'Cold Snap', cost: 1, when: 'hit', to: 'robot', range: 6, text: '6 damage, and a shield drone goes up', dmg: 6, orb: 'F' },
+  knivesall: { name: 'Knives for All', of: 'Blade Symphony', mp: 1, cost: 2, when: 'set', to: 'self', now: 1, text: 'You and everyone still to go get 2 free throwing knives', say: '2 knives each' },
+  shiv: { name: 'Knife', of: 'Shiv', cost: 0, when: 'hit', to: 'robot', range: 4, once: 1, text: '4 damage, up to 4 away. Used up', dmg: 4 },
+  toxictips: { name: 'Toxic Tips', of: 'Concoct', mp: 1, cost: 0, when: 'set', to: 'mate', ready: 1, range: 6, text: 'This round, a friend’s hits also give 3 virus', say: 'Hits: virus 3' },
+  smoke: { name: 'Smoke Cover', of: 'Fade', mp: 1, cost: 0, when: 'set', to: 'mate', ready: 1, range: 6, retain: 1, text: 'This round, a friend’s blocks give 6 more. Stays in your hand until used', say: 'Blocks +6' },
+  flanking: { name: 'Flanking', of: 'Flanking', mp: 1, cost: 2, when: 'set', to: 'robot', range: 9, text: 'This round, a robot takes double from everyone else’s attacks', say: 'Friends x2' },
+  lurker: { name: 'Lurker', of: 'Sneaky', mp: 1, cost: 2, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: you get 1 block each time a friend attacks', say: 'Block 1 each' },
+  lift: { name: 'Lift', of: 'Lift', mp: 1, cost: 1, when: 'set', to: 'mate', range: 6, text: 'Give a friend block 11', block: 11 },
+  rally: { name: 'Rally', of: 'Rally', mp: 1, cost: 2, when: 'set', to: 'self', text: 'Block 12 for all four of you', block: 12 },
+  beacon: { name: 'Beacon of Hope', of: 'Beacon of Hope', mp: 1, cost: 2, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: when you get block on your turn, friends get half as much', say: 'Share ½ block' },
+  coordinate: { name: 'Coordinate', of: 'Coordinate', mp: 1, cost: 1, when: 'set', to: 'mate', ready: 1, range: 6, text: 'This round, a friend hits for 5 more', say: 'Friend +5' },
+  mimic: { name: 'Mimic', of: 'Mimic', mp: 1, cost: 1, when: 'set', to: 'mate', range: 6, once: 1, text: 'Get block equal to a friend’s block. Once a fight', say: 'Copy block' },
+  gangup: { name: 'Gang Up', of: 'Gang Up', mp: 1, cost: 1, when: 'hit', to: 'robot', range: 1, text: '5 damage, and 5 more for each time a friend attacked it this round', dmg: 5 },
+  tagteam: { name: 'Tag Team', of: 'Tag Team', mp: 1, cost: 2, when: 'hit', to: 'robot', range: 1, text: '11 damage. The next attack a friend plays on it happens twice', dmg: 11 },
+  theball: { name: 'The Ball', of: 'The Ball', mp: 1, cost: 1, when: 'hit', to: 'robot', range: 5, text: '10 damage. Then it goes to a random friend and does 10 more next time', dmg: 10 },
+  knockdown: { name: 'Knockdown', of: 'Knockdown', mp: 1, cost: 3, when: 'hit', to: 'robot', range: 1, text: '10 damage. This round it takes double from everyone else', dmg: 10 },
+  // ---- The stronger cards, with their original costs and numbers. once: used up for the whole fight. ----
+  wideswing: { hero: 'dave', name: 'Wide Swing', of: 'Cleave', cost: 1, when: 'hit', to: 'near', range: 1, text: '8 damage to every robot beside you', dmg: 8, say: 'Hit all 8' },
+  jawbreaker: { hero: 'dave', name: 'Jaw Breaker', of: 'Uppercut', cost: 2, when: 'hit', to: 'robot', range: 1, text: '13 damage. This round it takes 50% more and hits 25% weaker', dmg: 13, cracked: 1, weak: 1 },
+  powerup: { hero: 'dave', name: 'Power Up', of: 'Inflame', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'Your hits do 2 more for the whole fight', say: 'Hits +2' },
+  hotplating: { hero: 'dave', name: 'Hot Plating', of: 'Flame Barrier', cost: 2, when: 'set', to: 'self', text: 'Block 12. Robots that hit you this round take 4', block: 12 },
+  bodycheck: { hero: 'dave', name: 'Body Check', of: 'Body Slam', cost: 1, when: 'hit', to: 'robot', range: 1, hits: 'block', text: 'Damage equal to your block', say: 'Hit = block' },
+  wreckingball: { hero: 'dave', name: 'Wrecking Ball', of: 'Bludgeon', cost: 3, when: 'hit', to: 'robot', range: 1, text: '32 damage, next to you', dmg: 32 },
+  dronestrike: { hero: 'aaron', name: 'Drone Strike', of: 'Ball Lightning', cost: 1, when: 'hit', to: 'robot', range: 6, text: '7 damage, and a drone goes up', dmg: 7, drones: 1 },
+  laserpointer: { hero: 'aaron', name: 'Laser Pointer', of: 'Beam Cell', cost: 0, when: 'hit', to: 'robot', range: 6, text: '3 damage. It takes 50% more this round', dmg: 3, cracked: 1 },
+  battery: { hero: 'aaron', name: 'Spare Battery', of: 'Charge Battery', cost: 1, when: 'set', to: 'self', text: 'Block 7. Next round you get 1 more energy', block: 7 },
+  upgrade: { hero: 'aaron', name: 'Drone Upgrade', of: 'Defragment', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'Drones hit for 1 more, all fight', say: 'Drones +1' },
+  crash: { hero: 'aaron', name: 'System Crash', of: 'Sunder', cost: 3, when: 'hit', to: 'robot', range: 6, text: '24 damage. If that wrecks it, get 3 energy back', dmg: 24 },
+  swarm: { hero: 'aaron', name: 'Swarm', of: 'Electrodynamics', cost: 2, when: 'set', to: 'self', power: 1, once: 1, text: '2 drones up. All fight, drones hit every robot', say: '2 drones' },
+  salvo: { hero: 'aaron', name: 'Full Salvo', of: 'Barrage', cost: 1, when: 'hit', to: 'robot', range: 6, hits: 'drones', text: '4 damage for each drone you have up', say: '4 a drone' },
+  outbreak: { hero: 'chris', name: 'Outbreak', of: 'Catalyst', cost: 1, when: 'set', to: 'sick', range: 9, once: 1, text: 'Double the virus on a robot. Once a fight', say: 'Virus x2' },
+  scatter: { hero: 'chris', name: 'Scatter Shot', of: 'Dagger Spray', cost: 1, when: 'hit', to: 'near', range: 4, text: '4 damage twice to every robot within 4', dmg: 4, times: 2, say: 'All 4 x2' },
+  quickfeet: { hero: 'chris', name: 'Quick Feet', of: 'Footwork', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'Your blocks give 2 more for the whole fight', say: 'Blocks +2' },
+  lowkick: { hero: 'chris', name: 'Low Kick', of: 'Leg Sweep', cost: 2, when: 'set', to: 'robot', range: 1, text: 'Block 11. A robot beside you hits 25% weaker for 2 rounds', block: 11, weak: 2 },
+  leaky: { hero: 'chris', name: 'Leaky Virus', of: 'Noxious Fumes', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'Every new round, all robots get 2 virus', say: 'All virus 2' },
+  biggame: { hero: 'chris', name: 'Big Game Shot', of: 'Predator', cost: 2, when: 'hit', to: 'robot', range: 9, text: '15 damage. Next round you get 2 more cards', dmg: 15 },
+  resetpunch: { hero: 'marc', name: 'Reset Punch', of: 'Empty Fist', cost: 1, when: 'hit', to: 'robot', range: 1, text: '9 damage, then leave Calm or Overclock', dmg: 9, mode: null },
+  resetguard: { hero: 'marc', name: 'Reset Guard', of: 'Empty Body', cost: 1, when: 'set', to: 'self', text: 'Block 7, then leave Calm or Overclock', block: 7 },
+  meltdown: { hero: 'marc', name: 'Meltdown', of: 'Tantrum', cost: 1, when: 'hit', to: 'robot', range: 1, text: '3 damage 3 times, then Overclock: you deal and take double', dmg: 3, times: 3, mode: 'over', back: 1 },
+  readmove: { hero: 'marc', name: 'Read the Move', of: 'Fear No Evil', cost: 1, when: 'hit', to: 'robot', range: 1, text: '8 damage. If it is about to attack, go Calm', dmg: 8 },
+  steelmind: { hero: 'marc', name: 'Steel Mind', of: 'Mental Fortress', cost: 1, when: 'set', to: 'self', power: 1, once: 1, text: 'All fight: block 4 each time your mode changes', say: 'Mode: block 4' },
+  hitcover: { hero: 'marc', name: 'Hit and Cover', of: 'Wallop', cost: 2, when: 'hit', to: 'robot', range: 1, text: '9 damage. Get block equal to the damage it takes', dmg: 9 },
+  lastresort: { hero: 'marc', name: 'Last Resort', of: 'Ragnarok', cost: 3, when: 'hit', to: 'near', range: 3, text: '5 damage 5 times, to random robots within 3', dmg: 5, times: 5, say: '5 x5 random' },
   // ---- Dave, first version. Knuckle, Plating and Run Hot are in both sets. ----
   knuckle: { hero: 'dave', name: 'Knuckle', of: 'Strike', cost: 1, when: 'hit', to: 'robot', range: 1, n: 3, text: '6 damage, next to you', dmg: 6 },
   plating: { hero: 'dave', name: 'Plating', of: 'Defend', cost: 1, when: 'set', to: 'self', n: 2, text: 'Block 5', block: 5 },
@@ -161,7 +229,7 @@ const arenaOf = id => { const A = ARENAS.find(a => a.id === id) || ARENAS[0]; re
 function newFight(arenaId, seed, opts) {
   opts = opts || {};
   const A = arenaOf(arenaId), R = Object.assign({}, RULES, (opts.foes || 'elite') === 'elite' ? { maxRounds: 25 } : {}, opts.rules); // elites have far more health, so the clock is longer
-  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * N).fill(0), units: [], traps: [], arrivals: [], spark: 0, guard: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
+  const S = { set: opts.set || 'spire', foes: opts.foes || 'elite', drones: 0, orbs: [], zero: 0, net: 0, arena: A.id, goal: A.goal, seed: seed | 0, R, round: 0, blocks: new Array(N * N).fill(0), units: [], traps: [], arrivals: [], turns: !!opts.turns, focus: 0, swarm: 0, fumes: 0, spark: 0, guard: 0, over: null, goalState: 'ok', nextId: 1, arriveAt: [] };
   const rb = { G: 'grabber', H: 'hauler', T: 'trimmer', L: 'leaper' }, hr = { d: 'dave', a: 'aaron', c: 'chris', m: 'marc' };
   for (const p of A.props) for (const { x, y } of covers(p)) if (inb(x, y)) S.blocks[y * N + x] = 1;
   A.map.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -184,7 +252,7 @@ function newFight(arenaId, seed, opts) {
 }
 function spawn(S, type, x, y) { const r = ROBOTS[type], q = FOES[S.foes] && FOES[S.foes][type], hp = q ? q.hp[0] + Math.floor(rnd(S) * (q.hp[1] - q.hp[0] + 1)) : r.hp; const u = { id: 'r' + S.nextId++, kind: 'robot', type, name: r.name, x, y, hp, max: hp, intent: null, set: S.foes, act: null, past: [], str: 0, block: (q && q.shell) || 0, asleep: !!(q && q.sleeps), artifact: (q && q.artifact) || 0, enraged: false, skills: 0, virus: 0, tagged: false, cracked: 0, weak: 0 }; S.units.push(u); return u; }
 
-function clone(S) { const C = Object.assign({}, S); C.units = S.units.map(u => Object.assign({}, u)); C.traps = S.traps.slice(); C.arrivals = S.arrivals.slice(); return C; }
+function clone(S) { const C = Object.assign({}, S); C.units = S.units.map(u => Object.assign({}, u)); C.traps = S.traps.slice(); C.orbs = S.orbs.slice(); C.arrivals = S.arrivals.slice(); return C; }
 
 // ---- Robots choose, then show it ----
 function marks(S, r, pos, intent) {
@@ -239,14 +307,18 @@ function robotPlan(S, log) {
 const inRange = (S, h) => { const g = goalOf(S); return !!g && g.kind === 'box' && cheb(g, h) <= S.R.boxRange; };
 function startRound(S) {
   S = clone(S); S.round++; const log = [{ t: 'round', n: S.round }];
-  for (const h of heroes(S)) { h.block = 0; h.hurt = h.hit; h.hit = false; if (h.held && !get(S, h.held)) h.held = null; }
+  for (const h of heroes(S)) { h.block = 0; h.hurt = h.hit; h.hit = false; h.done = !!h.down; h.extra = h.thorns = h.walked = h.strT = h.dexT = h.venom = 0; h.cover = null; if (h.held && !get(S, h.held)) h.held = null; }
   robotPlan(S, log);
+  S.net = 0; for (const u of robots(S)) { u.flank = u.double = u.hits = null; }
+  if (S.fumes) for (const u of robots(S)) if (!shrug(u, log)) u.virus += S.fumes;
   S.decks = Object.assign({}, S.decks);
   for (const h of heroes(S)) {
-    const o = S.decks[h.id], d = S.decks[h.id] = { draw: o.draw.slice(), used: o.used.concat(o.hand.filter(c => c.id !== 'dazed')), hand: [], energy: 0 };
+    const o = S.decks[h.id], d = S.decks[h.id] = { draw: o.draw.slice(), used: o.used.concat(o.hand.filter(c => c.id !== 'dazed' && !CARDS[c.id].retain && !(o.gone || []).includes(c.uid))), hand: o.hand.filter(c => CARDS[c.id].retain), energy: 0 };
+    if (o.back) { const i = d.used.findIndex(c => c.uid === o.back); if (i >= 0) d.draw.splice(Math.floor(rnd(S) * (d.draw.length + 1)), 0, d.used.splice(i, 1)[0]); } // goes straight back into the draw pile
     if (h.down) continue;
     d.energy = inRange(S, h) ? S.R.boxEnergy : (S.goal === 'box' && S.goalState === 'lost' ? S.R.lostEnergy : S.R.energy);
-    while (d.hand.length < S.R.hand) { if (!d.draw.length) { if (!d.used.length) break; d.draw = shuffle(S, d.used); d.used = []; } d.hand.push(d.draw.pop()); }
+    d.energy += (h.nextEnergy || 0) + (h.cell || 0); const want = d.hand.length + S.R.hand + (h.nextDraw || 0); h.nextEnergy = h.nextDraw = 0;
+    while (d.hand.length < want) { if (!d.draw.length) { if (!d.used.length) break; d.draw = shuffle(S, d.used); d.used = []; } d.hand.push(d.draw.pop()); }
   }
   return { S, log };
 }
@@ -257,8 +329,11 @@ function damage(S, u, amt, log, plain) { // plain: virus and drones skip what ma
   if (u.kind === 'box' || u.kind === 'person') { if (u.struck === S.by) return; u.struck = S.by; u.hp--; log.push({ t: 'hit', id: u.id, n: 1, hp: u.hp }); if (u.hp <= 0) { u.gone = true; S.goalState = 'lost'; log.push({ t: 'lost', id: u.id });
       if (u.kind === 'person' && S.R.neighborEnds) S.over = 'lost'; /* Marc, Jan 1: losing the neighbor loses the match */ } return; }
   if (u.kind === 'robot') { if (!plain && (u.tagged || u.cracked)) amt = Math.floor(amt * 1.5); const rb = plain === 'loss' ? 0 : Math.min(u.block || 0, amt); u.block = (u.block || 0) - rb; amt -= rb; if (rb) log.push({ t: 'block', id: u.id, n: 0, block: u.block }); u.hp -= amt; log.push({ t: 'hit', id: u.id, n: amt, hp: Math.max(0, u.hp) }); if (u.asleep && amt > 0) { u.asleep = false; u.act = 'stun'; u.past = []; log.push({ t: 'note', id: u.id, s: 'Woken up' }); } if (u.hp <= 0) { u.gone = true; for (const h of heroes(S)) if (h.held === u.id) h.held = null; log.push({ t: 'wreck', id: u.id }); if (u.set === 'spire' && SPIRE[u.type].spores) { for (const h of heroes(S)) if (!h.down) h.vuln += SPIRE[u.type].spores; log.push({ t: 'note', id: u.id, s: 'Sparks: you all take 50% more' }); } } return; }
+  if (plain === 'attack' && u.cover) { const g = get(S, u.cover); if (g && !g.down) { log.push({ t: 'note', id: g.id, s: 'Takes the hit' }); u = g; } } // someone stepped in front
+  if (plain === 'attack') { if (u.tank) amt = Math.floor(amt * 1.5); else if (heroes(S).some(h => h.tank && !h.down)) amt = Math.floor(amt / 2); }
   if (u.vuln && plain === 'attack') amt = Math.floor(amt * 1.5); if (u.mode === 'over') amt *= 2; const b = Math.min(u.block, amt); u.block -= b; amt -= b;
   if (amt > 0) { u.hp -= amt; u.hit = true; } log.push({ t: 'hit', id: u.id, n: amt, blocked: b, hp: Math.max(0, u.hp), block: u.block });
+  if (plain === 'attack' && u.thorns && S.acter && !S.acter.gone) damage(S, S.acter, u.thorns, log, true);
   if (u.hp <= 0) { u.hp = 0; u.down = true; u.held = null; u.mode = null; log.push({ t: 'down', id: u.id }); }
 }
 function letGo(S, u, log) { for (const h of heroes(S)) if (h.held && (h.id === u.id || h.held === u.id)) { h.held = null; log.push({ t: 'loose', id: h.id }); } }
@@ -271,7 +346,16 @@ function push(S, u, w, n, log) {
   }
 }
 function sprung(S, u, log) { if (u.kind !== 'robot') return false; const i = S.traps.findIndex(t => t.x === u.x && t.y === u.y); if (i < 0) return false; S.traps.splice(i, 1); log.push({ t: 'snap', x: u.x, y: u.y }); damage(S, u, 10, log); return true; }
-function deal(S, h, base) { base = Math.max(0, base + (h.str || 0)); if (h.weak) return Math.floor(base * .75 * (h.mode === 'over' ? 2 : 1)); if (h.mode === 'over') return base * 2; const m = get(S, 'marc'); return base + (h.id !== 'marc' && m && !m.down && m.mode === 'calm' && m.lead && cheb(m, h) <= 2 ? 2 : 0); }
+const change = (S, id, f) => { S.decks = Object.assign({}, S.decks, { [id]: Object.assign({}, S.decks[id], f(S.decks[id])) }); };
+const fresh = S => 'n' + S.nextId++; // a name for a card made during the fight
+const ready = S => heroes(S).filter(h => !h.down && !h.done);
+function drawCards(S, id, n) { change(S, id, o => { const d = { draw: o.draw.slice(), used: o.used.slice(), hand: o.hand.slice() }; while (n-- > 0 && d.hand.length < 10) { if (!d.draw.length) { if (!d.used.length) break; d.draw = shuffle(S, d.used); d.used = []; } d.hand.push(d.draw.pop()); } return d; }); }
+function hit(S, h, t, c, base, log) { // one blow from an attack card, with everything friends added to it
+  let n = deal(S, h, base + (c.cost === 0 ? S.zero : 0)); if (t.flank && t.flank !== h.id) n *= 2; const was = t.hp; damage(S, t, n, log);
+  if (h.venom && !t.gone && t.hp < was && !shrug(t, log)) { t.virus += h.venom; log.push({ t: 'note', id: t.id, s: 'Virus ' + t.virus }); }
+}
+function attacked(S, h, t, log) { t.hits = Object.assign({}, t.hits); t.hits[h.id] = (t.hits[h.id] || 0) + 1; for (const f of heroes(S)) if (f.lurk && f.id !== h.id && !f.down) { f.block += f.lurk; log.push({ t: 'block', id: f.id, n: f.lurk, block: f.block }); } }
+function deal(S, h, base) { base = Math.max(0, base + (h.str || 0) + (h.strT || 0)); if (h.weak) return Math.floor(base * .75 * (h.mode === 'over' ? 2 : 1)); if (h.mode === 'over') return base * 2; const m = get(S, 'marc'); return base + (h.id !== 'marc' && m && !m.down && m.mode === 'calm' && m.lead && cheb(m, h) <= 2 ? 2 : 0); }
 function sight(S, a, b) {
   if (HEX) { const [ax, ay] = mid(a), [bx, by] = mid(b), L = Math.hypot(bx - ax, by - ay) || 1, side = e => { for (let i = 1; i < 60; i++) { const t = i / 60, p = hexAt(ax + (bx - ax) * t - (by - ay) / L * e, ay + (by - ay) * t + (bx - ax) / L * e); if (inb(p.x, p.y) && S.blocks[p.y * N + p.x]) return false; } return true; }; return side(.02) || side(-.02); } /* a shot along an edge may pass on either side */
   const n = 60; for (let i = 1; i < n; i++) { const t = i / n, px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t, x = Math.round(px), y = Math.round(py); if (Math.abs(Math.abs(px - Math.trunc(px)) - .5) < .02 || Math.abs(Math.abs(py - Math.trunc(py)) - .5) < .02) continue; if (S.blocks[y * N + x]) return false; } return true; }
@@ -282,24 +366,66 @@ const whenOf = (S, it) => it.walk ? 'move' : cardOf(S, it).when;
 
 const shrug = (t, log) => t.artifact > 0 && (t.artifact--, log.push({ t: 'note', id: t.id, s: 'Shrugged it off' }), true);
 // One planned step. Returns false when it could not do what was asked.
+function setMode(S, h, m, log) { // Calm, Overclock or neither. Leaving Calm gives 2 energy
+  if (h.mode === m) return; if (h.mode === 'calm') h.extra = (h.extra || 0) + 2; h.mode = m; log.push({ t: 'note', id: h.id, s: m === 'calm' ? 'Calm' : m ? 'Overclock' : 'Back to normal' }); if (h.fort) { h.block += h.fort; log.push({ t: 'block', id: h.id, n: h.fort, block: h.block }); }
+}
+// Aaron's drones, at most 3. L: spark (hits a random robot), F: shield (blocks for Aaron). One too many, and the oldest goes off.
+function count(S) { S.drones = S.orbs.filter(o => o === 'L').length; }
+function droneUp(S, log, kind) { if (S.orbs.length >= 3) goOff(S, S.orbs.shift(), log); S.orbs.push(kind || 'L'); count(S); }
+function goOff(S, kind, log) { if (kind === 'F') { const a = heroes(S).find(h => h.id === 'aaron'); if (a && !a.down) { a.block += 5 + S.focus; log.push({ t: 'block', id: a.id, n: 5 + S.focus, block: a.block }); } } else if (!S.peek) droneHit(S, 8, log, 'Drone'); }
 function doStep(S, it, log) {
   const h = get(S, it.hero); if (!h || h.down) return false;
   if (it.walk) { if (h.held || !free(S, it.x, it.y)) return false; h.x = it.x; h.y = it.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y }); return true; }
   const c = cardOf(S, it), id = it.card === 'shove' ? 'shove' : it.card === 'pickup' ? 'pickup' : Object.keys(CARDS).find(k => CARDS[k] === c); let t = it.id && get(S, it.id);
   log.push({ t: 'card', id: h.id, card: id, to: it.id });
   if (skill(c) && id !== 'pickup' && id !== 'shove') for (const r of robots(S)) if (r.enraged && ++r.skills % 2 === 0) { r.str++; log.push({ t: 'note', id: r.id, s: 'Angrier' }); } // Enrage is 2 per Skill for one player; four players share it, so half a point each
-  const block = (u, n, own) => { if (!own) n = Math.max(0, n + (h.dex || 0)); u.block += n; log.push({ t: 'block', id: u.id, n, block: u.block }); };
+  const block = (u, n, own) => { if (!own) n = Math.max(0, n + (h.dex || 0) + (h.dexT || 0)); u.block += n; log.push({ t: 'block', id: u.id, n, block: u.block }); if (h.beacon && u === h && n > 1) for (const f of heroes(S)) if (f !== h && !f.down) { f.block += Math.floor(n / 2); log.push({ t: 'block', id: f.id, n: Math.floor(n / 2), block: f.block }); } };
   const spoiled = () => { block(h, S.R.brace, 1); log.push({ t: 'spoiled', id: h.id }); return false; };
+  if (c.once) { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { gone: (d.gone || []).concat(it.card) }) }); }
+  if (c.back) { const d = S.decks[h.id]; S.decks = Object.assign({}, S.decks, { [h.id]: Object.assign({}, d, { back: it.card }) }); }
+  const near = () => robots(S).filter(r => canHit(S, h, r, c.range));
   switch (id) {
+    case 'lendarmor': if (!t || t.down) return spoiled(); h.hp = Math.max(1, h.hp - 1); h.hit = true; log.push({ t: 'hit', id: h.id, n: 1, hp: h.hp, block: h.block }); block(t, h.block, 1); return true;
+    case 'fireup': if (!t || t.down) return spoiled(); t.str += 5; log.push({ t: 'note', id: t.id, s: 'Hits +5, all fight' }); return true;
+    case 'bigtarget': h.tank = 1; log.push({ t: 'note', id: h.id, s: 'Big Target' }); return true;
+    case 'takehit': block(h, c.block); if (t && !t.down) { t.cover = h.id; log.push({ t: 'note', id: t.id, s: 'Covered by ' + h.name }); } return true;
+    case 'surge': for (const f of ready(S)) { f.extra = (f.extra || 0) + 2; log.push({ t: 'note', id: f.id, s: '+2 energy' }); } return true;
+    case 'powercell': if (!t || t.down) return spoiled(); t.cell = (t.cell || 0) + 1; log.push({ t: 'note', id: t.id, s: '+1 energy a round' }); return true;
+    case 'shieldnet': S.net = 1; droneUp(S, log, 'F'); droneUp(S, log, 'F'); log.push({ t: 'note', id: h.id, s: '2 shield drones up' }); return true;
+    case 'freebies': S.zero += 3; log.push({ t: 'note', id: h.id, s: 'Free attacks +3' }); return true;
+    case 'huddle': for (const f of ready(S)) { drawCards(S, f.id, 2); log.push({ t: 'note', id: f.id, s: '2 more cards' }); } return true;
+    case 'knivesall': for (const f of ready(S)) { change(S, f.id, d => ({ hand: d.hand.concat([0, 1].map(() => ({ uid: fresh(S), id: 'shiv' }))) })); log.push({ t: 'note', id: f.id, s: '2 knives' }); } return true;
+    case 'toxictips': if (!t || t.down) return spoiled(); t.venom = (t.venom || 0) + 3; log.push({ t: 'note', id: t.id, s: 'Toxic hits' }); return true;
+    case 'smoke': if (!t || t.down) return spoiled(); t.dexT = (t.dexT || 0) + 6; log.push({ t: 'note', id: t.id, s: 'Blocks +6' }); return true;
+    case 'coordinate': if (!t || t.down) return spoiled(); t.strT = (t.strT || 0) + 5; log.push({ t: 'note', id: t.id, s: 'Hits +5' }); return true;
+    case 'flanking': if (!t) return spoiled(); t.flank = h.id; log.push({ t: 'note', id: t.id, s: 'Flanked' }); return true;
+    case 'lurker': h.lurk = (h.lurk || 0) + 1; log.push({ t: 'note', id: h.id, s: 'Lurker' }); return true;
+    case 'lift': if (!t || t.down) return spoiled(); block(t, c.block); return true;
+    case 'rally': for (const f of heroes(S)) if (!f.down && f !== h) block(f, c.block); block(h, c.block); return true;
+    case 'beacon': h.beacon = 1; log.push({ t: 'note', id: h.id, s: 'Beacon of Hope' }); return true;
+    case 'mimic': if (!t || t.down) return spoiled(); block(h, t.block, 1); return true;
+    case 'powerup': h.str += 2; log.push({ t: 'note', id: h.id, s: 'Hits +2' }); return true;
+    case 'quickfeet': h.dex += 2; log.push({ t: 'note', id: h.id, s: 'Blocks +2' }); return true;
+    case 'steelmind': h.fort = (h.fort || 0) + 4; log.push({ t: 'note', id: h.id, s: 'Steel Mind' }); return true;
+    case 'upgrade': S.focus++; log.push({ t: 'note', id: h.id, s: 'Drones +1' }); return true;
+    case 'swarm': S.swarm = 1; droneUp(S, log); droneUp(S, log); log.push({ t: 'note', id: h.id, s: '2 drones up' }); return true;
+    case 'leaky': S.fumes += 2; log.push({ t: 'note', id: h.id, s: 'Leaky Virus' }); return true;
+    case 'hotplating': h.thorns = (h.thorns || 0) + 4; block(h, c.block); return true;
+    case 'battery': h.nextEnergy = (h.nextEnergy || 0) + 1; block(h, c.block); return true;
+    case 'resetguard': block(h, c.block); setMode(S, h, null, log); return true;
+    case 'outbreak': if (!t || !t.virus) return spoiled(); t.virus *= 2; log.push({ t: 'note', id: t.id, s: 'Virus ' + t.virus }); return true;
+    case 'lowkick': block(h, c.block); if (t && !shrug(t, log)) { t.weak += c.weak; log.push({ t: 'note', id: t.id, s: 'Hits weaker' }); } return true;
+    case 'wideswing': case 'scatter': { const all = near(); if (!all.length) return spoiled(); for (let i = 0; i < (c.times || 1); i++) for (const r of all) if (!r.gone) hit(S, h, r, c, c.dmg, log); for (const r of all) attacked(S, h, r, log); return true; }
+    case 'lastresort': if (!near().length) return spoiled(); if (!S.peek) for (let i = 0; i < c.times; i++) { const a = near(); if (a.length) hit(S, h, a[Math.floor(rnd(S) * a.length)], c, c.dmg, log); } return true;
     case 'swap': { if (!t || t.down) return spoiled(); const a = { x: h.x, y: h.y }; letGo(S, h, log); letGo(S, t, log); h.x = t.x; h.y = t.y; t.x = a.x; t.y = a.y; log.push({ t: 'move', id: h.id, x: h.x, y: h.y }, { t: 'move', id: t.id, x: t.x, y: t.y }); return true; }
     case 'moveout': if (!t || t.down || t.held || !free(S, it.x, it.y)) return spoiled(); t.x = it.x; t.y = it.y; log.push({ t: 'move', id: t.id, x: t.x, y: t.y }); return true;
-    case 'holdsteady': h.mode = 'calm'; block(h, c.block); log.push({ t: 'note', id: h.id, s: 'Calm' }); return true;
-    case 'sparkup': if (S.drones >= 3) burn(S, log); S.drones++; log.push({ t: 'note', id: h.id, s: 'Drone up' }); return true;
-    case 'doubletap': if (!S.drones) return spoiled(); S.drones--; burn(S, log, 1); burn(S, log, 1); return true;
+    case 'holdsteady': block(h, c.block); setMode(S, h, 'calm', log); return true;
+    case 'sparkup': droneUp(S, log); log.push({ t: 'note', id: h.id, s: 'Drone up' }); return true;
+    case 'doubletap': { if (!S.orbs.length) return spoiled(); const k = S.orbs.shift(); count(S); goOff(S, k, log); goOff(S, k, log); return true; }
     case 'rollaway': block(h, c.block); return true;
     case 'shield': case 'digin': case 'guard': case 'plating': block(h, c.block); return true;
     case 'widestance': for (const f of heroes(S)) if (!f.down && cheb(f, h) <= 1) block(f, c.block); return true;
-    case 'runhot': h.hp = Math.max(1, h.hp - 3); h.hit = true; log.push({ t: 'hit', id: h.id, n: 3, hp: h.hp, block: h.block }); return true;
+    case 'runhot': h.hp = Math.max(1, h.hp - 3); h.hit = true; h.extra = (h.extra || 0) + 2; log.push({ t: 'hit', id: h.id, n: 3, hp: h.hp, block: h.block }); return true;
     case 'static': case 'coverme': case 'dropprone': block(t && !t.down ? t : h, c.block); return true;
     case 'spark': S.spark++; log.push({ t: 'note', id: h.id, s: 'Spark drone up' }); return true;
     case 'guarddrone': S.guard++; log.push({ t: 'note', id: h.id, s: 'Guard drone up' }); return true;
@@ -307,8 +433,8 @@ function doStep(S, it, log) {
     case 'tag': if (!t) return spoiled(); t.tagged = true; log.push({ t: 'note', id: t.id, s: 'Tagged' }); return true;
     case 'virus': if (!t) return spoiled(); if (shrug(t, log)) return true; t.virus += c.virus; log.push({ t: 'note', id: t.id, s: 'Virus ' + t.virus }); return true;
     case 'snare': if (!free(S, it.x, it.y)) return spoiled(); S.traps.push({ x: it.x, y: it.y }); log.push({ t: 'trap', x: it.x, y: it.y }); return true;
-    case 'steady': h.mode = 'calm'; h.lead = true; block(h, c.block); log.push({ t: 'note', id: h.id, s: 'Calm' }); return true;
-    case 'overclock': h.mode = 'over'; log.push({ t: 'note', id: h.id, s: 'Overclock' }); return true;
+    case 'steady': h.lead = true; block(h, c.block); setMode(S, h, 'calm', log); return true;
+    case 'overclock': setMode(S, h, 'over', log); return true;
     case 'pickup': { const f = heroes(S).find(q => q.id === it.id); if (!f || !f.down || step(f, h) !== 1) return spoiled(); f.down = false; f.hp = S.R.pickupHp; log.push({ t: 'up', id: f.id, hp: f.hp }); return true; }
     case 'shove': case 'rigkick': {
       let ok = true; if (!t || step(t, h) !== 1) { ok = false; t = robots(S).find(r => step(r, h) === 1); if (!t) return spoiled(); }
@@ -316,16 +442,22 @@ function doStep(S, it, log) {
     }
     default: { // plain hits
       let ok = true; if (!t || !canHit(S, h, t, c.range)) { ok = false; t = robots(S).filter(r => canHit(S, h, r, c.range)).sort((a, b) => cheb(a, h) - cheb(b, h))[0]; if (!t) return spoiled(); }
-      const base = c.dmgHurt && h.hurt ? c.dmgHurt : c.dmg; for (let i = 0; i < (c.times || 1); i++) damage(S, t, deal(S, h, base), log);
+      const base = c.hits === 'block' ? h.block : c.hits === 'drones' ? 4 : c.dmgHurt && h.hurt ? c.dmgHurt : c.dmg + (id === 'theball' ? (S.decks[h.id].hand.find(k => k.uid === it.card) || {}).plus || 0 : 0) + (id === 'gangup' ? 5 * Object.keys(t.hits || {}).reduce((n, k) => n + (k === h.id ? 0 : t.hits[k]), 0) : 0), twice = t.double && t.double !== h.id ? 2 : 1, A = actOf(t), was = t.hp, threat = !t.asleep && (!A || A.dmg);
+      if (twice > 1) { t.double = null; log.push({ t: 'note', id: t.id, s: 'Tag Team: twice' }); }
+      for (let i = 0; i < twice * (c.hits === 'drones' ? S.orbs.length : c.times || 1); i++) if (!t.gone) hit(S, h, t, c, base, log); attacked(S, h, t, log);
+      if (c.drones) droneUp(S, log); if (c.orb) droneUp(S, log, c.orb); if (id === 'tagteam') t.double = h.id; if (id === 'knockdown') t.flank = h.id;
+      if (id === 'outrage') for (const f of heroes(S)) change(S, f.id, d => ({ used: d.used.concat({ uid: fresh(S), id: 'outrage' }) }));
+      if (id === 'theball') { const all = heroes(S).filter(f => f !== h && !f.down), f = all[Math.floor(rnd(S) * all.length)] || h, ball = { uid: fresh(S), id: 'theball', plus: ((S.decks[h.id].hand.find(k => k.uid === it.card) || {}).plus || 0) + 10 }; change(S, h.id, d => ({ gone: (d.gone || []).concat(it.card) })); change(S, f.id, d => f.done ? { draw: d.draw.concat(ball) } : { hand: d.hand.concat(ball) }); log.push({ t: 'note', id: f.id, s: 'Got the Ball: ' + (10 + ball.plus) }); } if (id === 'biggame') h.nextDraw = (h.nextDraw || 0) + 2; if (id === 'crash' && t.gone) h.extra = (h.extra || 0) + 3; if (id === 'hitcover') { const n = was - Math.max(0, t.hp); if (n > 0) block(h, n, 1); }
+      if (c.mode !== undefined) setMode(S, h, c.mode, log); if (id === 'readmove' && threat) setMode(S, h, 'calm', log);
       if ((c.cracked || c.weak) && !t.gone && shrug(t, log)) return ok; if (c.cracked && !t.gone) { t.cracked += c.cracked; log.push({ t: 'note', id: t.id, s: 'Cracked open' }); } if (c.weak && !t.gone) { t.weak += c.weak; log.push({ t: 'note', id: t.id, s: 'Jammed' }); }
-      if (id === 'breakloose') { h.mode = 'over'; log.push({ t: 'note', id: h.id, s: 'Overclock' }); } return ok;
+      return ok;
     }
   }
 }
 // A drone hits a random robot for 8 as it burns out. While planning, nobody knows which one yet.
-function burn(S, log, kept) { if (!kept) S.drones--; if (S.peek) return; const rs = robots(S); if (rs.length) { const r = rs[Math.floor(rnd(S) * rs.length)]; log.push({ t: 'note', id: r.id, s: 'Drone' }); damage(S, r, 8, log, true); } }
+function droneHit(S, n, log, s) { const rs = robots(S); if (!rs.length) return; for (const r of S.swarm ? rs : [rs[Math.floor(rnd(S) * rs.length)]]) { log.push({ t: 'note', id: r.id, s }); damage(S, r, n + S.focus, log, true); } }
 const hitOf = r => { const a = actOf(r); return Math.floor((a ? (a.dmg ? a.dmg + r.str : 0) : ROBOTS[r.type].dmg) * (r.weak ? .75 : 1)); };
-function robotAct(S, r, log) { S.by = S.round + r.id;
+function robotAct(S, r, log) { S.by = S.round + r.id; S.acter = r; log.push({ t: 'turn', id: r.id });
   if (r.virus) { const v = r.virus--; log.push({ t: 'note', id: r.id, s: 'Virus' }); damage(S, r, v, log, 'loss'); if (r.gone) return; }
   const A = actOf(r) || {}, Q = FOES[r.set] && FOES[r.set][r.type];
   if (A.enrage) { r.enraged = true; log.push({ t: 'note', id: r.id, s: 'Enraged by every Skill' }); }
@@ -360,17 +492,25 @@ function personStep(S) {
   const here = dist.get(g.y * N + g.x); return around(g).find(p => inb(p.x, p.y) && dist.get(p.y * N + p.x) < here && free(S, p.x, p.y)) || null;
 }
 const PHASES = ['move', 'set', 'shove', 'hit'];
+// One hero's turn, for real. Everything happens in the order it was tapped. When all four have gone, play(S, []) is the robots' turn.
+// more: this hero isn't finished (they played something that drew cards), so what they used is paid for and they carry on.
+function turn(S0, plan, hero, more) {
+  const S = clone(S0), log = [], left = energyLeft(S0, plan, hero), used = plan.map(it => it.card).filter(Boolean); S.peek = S.acting = false; plan.forEach(it => doStep(S, it, log));
+  const h = S.units.find(u => u.id === hero); change(S, hero, d => ({ energy: left, hand: d.hand.filter(c => !used.includes(c.uid)), used: d.used.concat(d.hand.filter(c => used.includes(c.uid) && !(d.gone || []).includes(c.uid))) }));
+  h.extra = 0; h.walked = (h.walked || 0) + plan.reduce((n, it) => n + (it.walk ? it.d : 0), 0); h.done = !more; return { S, log };
+}
 // Plays a plan out. until: 'move', 'set', 'shove' (used while planning) or nothing for the whole round.
 function play(S0, plan, until) {
   const S = clone(S0), log = [], spoiled = []; S.acting = false; S.peek = !!until;
-  for (const ph of PHASES) {
+  if (S0.turns) { plan.forEach((it, i) => { if (!doStep(S, it, log)) spoiled.push(i); }); if (until) return { S, log, spoiled }; for (let i = 0; i < S.guard; i++) { const w = heroes(S).filter(h => !h.down).sort((a, b) => a.hp + a.block - b.hp - b.block)[0]; if (w) { w.block += 3; log.push({ t: 'block', id: w.id, n: 3, block: w.block }); } } }
+  else for (const ph of PHASES) {
     log.push({ t: 'phase', s: ph });
     plan.forEach((it, i) => { if (whenOf(S0, it) === ph && !doStep(S, it, log)) spoiled.push(i); });
     if (ph === 'set') for (let i = 0; i < S.guard; i++) { const w = heroes(S).filter(h => !h.down).sort((a, b) => a.hp + a.block - b.hp - b.block)[0]; if (w) { w.block += 3; log.push({ t: 'block', id: w.id, n: 3, block: w.block }); } }
     if (until === ph) return { S, log, spoiled };
   }
   for (let i = 0; i < S.spark; i++) { const a = get(S, 'aaron'), r = a && robots(S).sort((p, q) => cheb(p, a) - cheb(q, a))[0]; if (r) { log.push({ t: 'note', id: r.id, s: 'Spark drone' }); damage(S, r, 3, log); } }
-  for (let i = 0; i < S.drones; i++) { const rs = robots(S); if (rs.length) { const r = rs[Math.floor(rnd(S) * rs.length)]; log.push({ t: 'note', id: r.id, s: 'Spark drone' }); damage(S, r, 3, log, true); } }
+  for (const o of S.orbs) if (o === 'L') droneHit(S, 3, log, 'Spark drone'); else for (const f of heroes(S)) if (!f.down && (f.id === 'aaron' || S.net)) { f.block += 2 + S.focus; log.push({ t: 'block', id: f.id, n: 2 + S.focus, block: f.block }); }
   const done = () => { if (S.over) return S.over; if (!robots(S).length && !S.arrivals.length) S.over = 'win'; else if (heroes(S).every(h => h.down)) S.over = 'lose'; return S.over; };
   if (!done()) {
     S.acting = true; log.push({ t: 'phase', s: 'robots' }); for (const r of robots(S)) r.block = 0; for (const h of heroes(S)) { h.had = [h.vuln, h.weak]; h.slip = !!h.held; h.held = null; } // a grab lasts one round, and can't be renewed straight away
@@ -383,23 +523,27 @@ function play(S0, plan, until) {
       S.arrivals.splice(S.arrivals.indexOf(a), 1); const u = spawn(S, a.type, spot.x, spot.y); log.push({ t: 'arrive', id: u.id, unit: Object.assign({}, u) }); }
     if (!done() && S.round >= S.R.maxRounds) S.over = 'time';
   }
-  if (S.over) log.push({ t: 'over', s: S.over });
+  S.acter = null; if (S.over) log.push({ t: 'over', s: S.over });
   return { S, log, spoiled };
 }
 // ---- What may be planned ----
 function energyLeft(S, plan, hero) { // leaving Calm gives 2, and the order is the order things play out in
+  if (S.turns) return plan.reduce((e, it) => e - (it.hero === hero && !it.walk ? cardOf(S, it).cost : 0), S.decks[hero].energy) + (play(S, plan, 'hit').S.units.find(u => u.id === hero).extra || 0);
   let e = S.decks[hero].energy, mode = (S.units.find(u => u.id === hero) || {}).mode; const mine = plan.filter(it => it.hero === hero && !it.walk).map(it => cardOf(S, it)).sort((a, b) => PHASES.indexOf(a.when) - PHASES.indexOf(b.when));
   for (const c of mine) { e -= c.cost; if (c === CARDS.runhot) e += 2; if (c === CARDS.steady || c === CARDS.holdsteady) mode = 'calm'; if (c === CARDS.overclock || c === CARDS.breakloose) { if (mode === 'calm') e += 2; mode = 'over'; } } return e;
 }
-function stepsLeft(S, plan, hero) { return S.R.freeMove - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
-function walks(S, plan, hero) { const P = play(S, plan, 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.down || h.held || n <= 0 ? [] : reach(P, h, n).map(p => ({ hero, walk: true, x: p.x, y: p.y, d: p.d })); }
+function stepsLeft(S, plan, hero) { return S.R.freeMove - (S.units.find(u => u.id === hero).walked || 0) - plan.reduce((n, it) => n + (it.hero === hero && it.walk ? it.d : 0), 0); }
+function walks(S, plan, hero) { const P = play(S, plan, 'move').S, h = get(P, hero), n = stepsLeft(S, plan, hero); return !h || h.done || h.down || h.held || n <= 0 ? [] : reach(P, h, n).map(p => ({ hero, walk: true, x: p.x, y: p.y, d: p.d })); }
 function options(S, plan, hero, card) { // every legal way to play this card now
   const c = cardOf(S, { hero, card }); if (!c || c.cost > energyLeft(S, plan, hero) || plan.some(it => it.hero === hero && (it.card === card || it.drop === card)) || (S.set !== 'first' && card === 'shove')) return [];
-  const P = play(S, plan, c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (!h || h.down || (h.tangle && c.dmg)) return []; const base = { hero, card };
+  const P = play(S, plan, c.when === 'hit' ? 'shove' : c.when).S, h = get(P, hero); if (!h || h.done || h.down || (h.tangle && attack(c))) return []; const base = { hero, card };
   const mk = a => a.map(o => Object.assign({}, base, o)), R = robots(P), F = heroes(P).filter(f => !f.down);
   switch (c.to) {
     case 'self': return [base];
-    case 'drone': return P.drones ? [base] : [];
+    case 'near': return R.some(r => canHit(P, h, r, c.range)) ? [base] : [];
+    case 'sick': return mk(R.filter(r => r.virus && canHit(P, h, r, c.range)).map(r => ({ id: r.id })));
+    case 'mate': return mk(F.filter(f => f.id !== hero && !(c.ready && f.done) && cheb(f, h) <= c.range).map(f => ({ id: f.id })));
+    case 'drone': return P.orbs.length ? [base] : [];
     case 'drop': { const left = S.decks[hero].hand.filter(c => c.uid !== card && !plan.some(it => it.hero === hero && (it.card === c.uid || it.drop === c.uid))); return left.length ? left.map(c => Object.assign({ drop: c.uid }, base)) : [base]; }
     case 'robot': return mk(R.filter(r => canHit(P, h, r, c.range)).map(r => ({ id: r.id })));
     case 'friend': return mk(F.filter(f => cheb(f, h) <= c.range).map(f => ({ id: f.id })));
@@ -412,6 +556,6 @@ function options(S, plan, hero, card) { // every legal way to play this card now
   }
   return [];
 }
-const api = { setGrid, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, SPIRE, actOf, hitOf, N, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
+const api = { setGrid, get hex() { return HEX; }, around, covers, hexAt, mid, reach, DECKS, SPIRE, actOf, hitOf, N, RULES, HEROES, ROBOTS, CARDS, ARENAS, arenaOf, ORDER, DIRS, newFight, startRound, play, turn, marks, options, walks, energyLeft, stepsLeft, personStep, shovePower, cardOf, whenOf, heroes, robots, goalOf, at, get, inRange, clone, cheb, step };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
 })(typeof self !== 'undefined' ? self : this);

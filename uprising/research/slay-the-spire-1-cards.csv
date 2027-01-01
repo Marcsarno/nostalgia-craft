@@ -1,0 +1,654 @@
+name,character,type,rarity,cost,text,text when upgraded
+Accuracy,silent,Power,Uncommon,1,Shivs deal 4 additional damage.,
+Acrobatics,silent,Skill,Common,1,"Draw 3 cards.
+Discard 1 card.",
+Rushdown,watcher,Power,Uncommon,1,"Whenever you enter Wrath, draw 2 cards.",
+Adrenaline,silent,Skill,Rare,0,"Gain [G].
+Draw 2 cards.
+Exhaust.",
+After Image,silent,Power,Rare,1,"Whenever you play a card, gain 1 Block.",
+Aggregate,defect,Skill,Uncommon,1,Gain [B] for every 4 cards in your draw pile.,
+All for One,defect,Attack,Rare,2,"Deal 10 damage.
+Put all cost 0 cards from your discard pile into your hand.",
+All-Out Attack,silent,Attack,Uncommon,1,"Deal 10 damage to ALL enemies.
+Discard 1 card at random.",
+Alpha,watcher,Skill,Rare,1,"Shuffle a Beta into your draw pile.
+Exhaust.",
+Amplify,defect,Skill,Rare,1,"This turn, your next Power card is played twice.",
+Anger,ironclad,Attack,Common,0,"Deal 6 damage.
+Add a copy of this card into your discard pile.",
+Apotheosis,colorless,Skill,Rare,2,"Upgrade ALL your cards for the rest of combat.
+Exhaust.",
+Armaments,ironclad,Skill,Common,1,"Gain 5 Block.
+Upgrade a card in your hand for the rest of combat.",
+Ascender's Bane,curse,Curse,Special,-2,"Unplayable.
+Ethereal.
+Cannot be removed from your deck.",
+Auto-Shields,defect,Skill,Uncommon,1,"If you have no Block, gain 11 Block.",
+A Thousand Cuts,silent,Power,Rare,2,"Whenever you play a card, deal 1 damage to ALL enemies.",
+Backflip,silent,Skill,Common,1,"Gain 5 Block.
+Draw 2 cards.",
+Backstab,silent,Attack,Uncommon,0,"Innate.
+Deal 11 damage.
+Exhaust.",
+Ball Lightning,defect,Attack,Common,1,Deal 7 damage. Channel 1 Lightning.,
+Bandage Up,colorless,Skill,Uncommon,0,"Heal 4 HP.
+Exhaust.",
+Bane,silent,Attack,Common,1,"Deal 7 damage.
+If the enemy has Poison, deal 7 damage again.",
+Barrage,defect,Attack,Common,1,Deal 4 damage for each Channeled Orb.,
+Barricade,ironclad,Power,Rare,3,Block is not removed at the start of your turn.,
+Bash,ironclad,Attack,Basic,2,"Deal 8 damage.
+Apply 2 Vulnerable.",
+Battle Hymn,watcher,Power,Uncommon,1,"At the start of each turn, add a Smite into your hand.",
+Battle Trance,ironclad,Skill,Uncommon,0,"Draw 3 cards.
+You cannot draw additional cards this turn.",
+Beam Cell,defect,Attack,Common,0,"Deal 3 damage.
+Apply 1 Vulnerable.",
+Berserk,ironclad,Power,Rare,0,"Gain 2 Vulnerable.
+At the start of your turn, gain [R].",
+Biased Cognition,defect,Power,Rare,1,"Gain 4 Focus.
+At the start of your turn, lose 1 Focus.",
+Bite,colorless,Attack,Special,1,"Deal 7 damage.
+Heal 2 HP.",
+Blade Dance,silent,Skill,Common,1,Add 3 Shivs into your hand.,
+Blasphemy,watcher,Skill,Rare,1,"Enter Divinity.
+Die next turn.
+Exhaust.",
+Blind,colorless,Skill,Uncommon,0,Apply 2 Weak.,
+Blizzard,defect,Attack,Uncommon,1,Deal damage equal to 2 times the number of Frost Channeled this combat to ALL enemies.,
+Bloodletting,ironclad,Skill,Uncommon,0,"Lose 3 HP.
+Gain [R] [R].",
+Blood for Blood,ironclad,Attack,Uncommon,4,"Costs 1 less [R]
+for each time you lose HP this combat.
+Deal 18 damage.",
+Bludgeon,ironclad,Attack,Rare,3,Deal 32 damage.,
+Blur,silent,Skill,Uncommon,1,"Gain 5 Block.
+Block is not removed at the start of your next turn.",
+Body Slam,ironclad,Attack,Common,1,Deal damage equal to your Block.,
+Boot Sequence,defect,Skill,Uncommon,0,"Innate.
+Gain 10 Block.
+Exhaust.",
+Bouncing Flask,silent,Skill,Uncommon,2,Apply 3 Poison to a random enemy 3 times.,
+Bowling Bash,watcher,Attack,Common,1,Deal 7 damage for each enemy in combat.,
+Brilliance,watcher,Attack,Rare,1,"Deal 12 damage.
+Deals additional damage equal to Mantra gained this combat.",
+Brutality,ironclad,Power,Rare,0,"At the start of your turn, lose 1 HP and draw 1 card.",
+Buffer,defect,Power,Rare,2,Prevent the next time you would lose HP.,
+Bullet Time,silent,Skill,Rare,3,You cannot draw additional cards this turn. Reduce the cost of all cards in your hand to 0 this turn.,
+Burn,colorless,Status,Common,-2,"Unplayable.
+At the end of your turn, take 2 damage.",
+Burning Pact,ironclad,Skill,Uncommon,1,"Exhaust 1 card.
+Draw 2 cards.",
+Burst,silent,Skill,Rare,1,"This turn, your next Skill is played twice.",
+Calculated Gamble,silent,Skill,Uncommon,0,"Discard your hand,
+then draw that many cards.
+Exhaust.",
+Caltrops,silent,Power,Uncommon,1,"Whenever you are attacked, deal 3 damage back.",
+Capacitor,defect,Power,Uncommon,1,Gain 2 Orb slots.,
+Carnage,ironclad,Attack,Uncommon,2,"Ethereal.
+Deal 20 damage.",
+Carve Reality,watcher,Attack,Uncommon,1,"Deal 6 damage.
+Add a Smite into your hand.",
+Catalyst,silent,Skill,Uncommon,1,"Double the enemy's Poison.
+Exhaust.",
+Chaos,defect,Skill,Uncommon,1,Channel 1 random Orb.,
+Chill,defect,Skill,Uncommon,0,"Channel 1 Frost for each enemy in combat.
+Exhaust.",
+Choke,silent,Attack,Uncommon,2,"Deal 12 damage.
+Whenever you play a card this turn, the enemy loses 3 HP.",
+Chrysalis,colorless,Skill,Rare,2,"Shuffle 3 random Skills into your draw pile. They cost 0 this combat.
+Exhaust.",
+Clash,ironclad,Attack,Common,0,"Can only be played if every card in your hand is an Attack.
+Deal 14 damage.",
+Tranquility,watcher,Skill,Common,1,"Retain.
+Enter Calm.
+Exhaust.",
+Cleave,ironclad,Attack,Common,1,Deal 8 damage to ALL enemies.,
+Cloak and Dagger,silent,Skill,Common,1,"Gain 6 Block.
+Add 1 Shiv into your hand.",
+Clothesline,ironclad,Attack,Common,2,"Deal 12 damage.
+Apply 2 Weak.",
+Clumsy,curse,Curse,Curse,-2,"Unplayable.
+Ethereal.",
+Cold Snap,defect,Attack,Common,1,Deal 6 damage. Channel 1 Frost.,
+Collect,watcher,Skill,Uncommon,-1,"Put a Miracle+ into your hand at the start of your next X turns.
+Exhaust.",
+Combust,ironclad,Power,Uncommon,1,"At the end of your turn, lose 1 HP and deal 5 damage to ALL enemies.",
+Compile Driver,defect,Attack,Common,1,"Deal 7 damage.
+Draw 1 card for each unique Orb you have.",
+Concentrate,silent,Skill,Uncommon,0,"Discard 3 cards.
+Gain [G] [G].",
+Conclude,watcher,Attack,Uncommon,1,"Deal 12 damage to ALL enemies.
+End your turn.",
+Conjure Blade,watcher,Skill,Rare,-1,"Shuffle an Expunger into your draw pile.
+Exhaust.",
+Consecrate,watcher,Attack,Common,0,Deal 5 damage to ALL enemies.,
+Charge Battery,defect,Skill,Common,1,"Gain 7 Block.
+Next turn, gain [B].",
+Consume,defect,Skill,Uncommon,2,"Gain 2 Focus.
+Lose 1 Orb slot.",
+Coolheaded,defect,Skill,Common,1,"Channel 1 Frost.
+Draw 1 card.",
+Core Surge,defect,Attack,Rare,1,"Deal 11 damage.
+Gain 1 Artifact.
+Exhaust.",
+Corpse Explosion,silent,Skill,Rare,2,"Apply 6 Poison.
+When the enemy dies, deal damage equal to its Max HP to ALL enemies.",
+Corruption,ironclad,Power,Rare,3,"Skills cost 0.
+Whenever you play a Skill, Exhaust it.",
+Creative AI,defect,Power,Rare,3,"At the start of your turn, add a random Power card into your hand.",
+Crescendo,watcher,Skill,Common,1,"Retain.
+Enter Wrath.
+Exhaust.",
+Crippling Cloud,silent,Skill,Uncommon,2,"Apply 4 Poison and 2 Weak to ALL enemies.
+Exhaust.",
+Crush Joints,watcher,Attack,Common,1,"Deal 8 damage.
+If the last card played this combat was a Skill, apply 1 Vulnerable.",
+Curse of the Bell,curse,Curse,Special,-2,"Unplayable.
+Cannot be removed from your deck.",
+Cut Through Fate,watcher,Attack,Common,1,"Deal 7 damage.
+Scry 2.
+Draw 1 card.",
+Dagger Spray,silent,Attack,Common,1,Deal 4 damage to ALL enemies twice.,
+Dagger Throw,silent,Attack,Common,1,"Deal 9 damage.
+Draw 1 card.
+Discard 1 card.",
+Darkness,defect,Skill,Uncommon,1,Channel 1 Dark.,
+Dark Embrace,ironclad,Power,Uncommon,2,"Whenever a card is Exhausted,
+draw 1 card.",
+Dark Shackles,colorless,Skill,Uncommon,0,"Enemy loses 9 Strength this turn.
+Exhaust.",
+Dash,silent,Attack,Uncommon,2,"Gain 10 Block.
+Deal 10 damage.",
+Dazed,colorless,Status,Common,-2,"Unplayable.
+Ethereal.",
+Deadly Poison,silent,Skill,Common,1,Apply 5 Poison.,
+Decay,curse,Curse,Curse,-2,"Unplayable.
+At the end of your turn, take 2 damage.",
+Deceive Reality,watcher,Skill,Uncommon,1,"Gain 4 Block.
+Add a Safety into
+your hand.",
+Deep Breath,colorless,Skill,Uncommon,0,"Shuffle your discard pile into your draw pile.
+Draw 1 card.",
+Defend,defect,Skill,Basic,1,Gain 5 Block.,
+Defend,silent,Skill,Basic,1,Gain 5 Block.,
+Defend,watcher,Skill,Basic,1,Gain 5 Block.,
+Defend,ironclad,Skill,Basic,1,Gain 5 Block.,
+Deflect,silent,Skill,Common,0,Gain 4 Block.,
+Defragment,defect,Power,Uncommon,1,Gain 1 Focus.,
+Demon Form,ironclad,Power,Rare,3,"At the start of your turn, gain 2 Strength.",
+Deus Ex Machina,watcher,Skill,Rare,-2,"Unplayable.
+When you draw this card, add 2 Miracles to your hand and Exhaust.",
+Deva Form,watcher,Power,Rare,3,"Ethereal.
+At the start of your turn, gain 
+and increase this gain by 1.",
+Devotion,watcher,Power,Rare,1,"At the start of your turn, gain 2 Mantra.",
+Die Die Die,silent,Attack,Rare,1,"Deal 13 damage to ALL enemies.
+Exhaust.",
+Disarm,ironclad,Skill,Uncommon,1,"Enemy loses 2 Strength.
+Exhaust.",
+Discovery,colorless,Skill,Uncommon,1,"Choose 1 of 3 random cards to add into your hand. It costs 0 this turn.
+Exhaust.",
+Distraction,silent,Skill,Uncommon,1,"Add a random Skill into your hand.
+It costs 0 this turn.
+Exhaust.",
+Dodge and Roll,silent,Skill,Common,1,"Gain 4 Block.
+Next turn, gain 4 Block.",
+Doom and Gloom,defect,Attack,Uncommon,2,"Deal 10 damage to ALL enemies.
+Channel 1 Dark.",
+Doppelganger,silent,Skill,Rare,-1,"Next turn, draw X cards and gain X [G].
+Exhaust.",
+Double Energy,defect,Skill,Uncommon,1,"Double your Energy.
+Exhaust.",
+Double Tap,ironclad,Skill,Rare,1,"This turn, your next Attack is played twice.",
+Doubt,curse,Curse,Curse,-2,"Unplayable.
+At the end of your turn, gain 1 Weak.",
+Dramatic Entrance,colorless,Attack,Uncommon,0,"Innate.
+Deal 8 damage to ALL enemies.
+Exhaust.",
+Dropkick,ironclad,Attack,Uncommon,1,"Deal 5 damage.
+If the enemy has Vulnerable,
+gain [R] and
+draw 1 card.",
+Dualcast,defect,Skill,Basic,1,Evoke your next Orb twice.,
+Dual Wield,ironclad,Skill,Uncommon,1,Choose an Attack or Power card. Add a copy of that card into your hand.,
+Echo Form,defect,Power,Rare,3,"Ethereal.
+The first card you play each turn is played twice.",
+Electrodynamics,defect,Power,Rare,2,"Lightning now hits ALL enemies.
+Channel 2 Lightning.",
+Empty Body,watcher,Skill,Common,1,"Gain 7 Block.
+Exit your Stance.",
+Empty Fist,watcher,Attack,Common,1,"Deal 9 damage.
+Exit your Stance.",
+Empty Mind,watcher,Skill,Uncommon,1,"Draw 2 cards.
+Exit your Stance.",
+Endless Agony,silent,Attack,Uncommon,0,"Deal 4 damage.
+Whenever you draw this card, add a copy of it into your hand.
+Exhaust.",
+Enlightenment,colorless,Skill,Uncommon,0,Reduce the cost of all cards in your hand to 1 this turn.,
+Entrench,ironclad,Skill,Uncommon,2,Double your Block.,
+Envenom,silent,Power,Rare,2,"Whenever an Attack deals unblocked damage, apply 1 Poison.",
+Eruption,watcher,Attack,Basic,2,"Deal 9 damage.
+Enter Wrath.",
+Escape Plan,silent,Skill,Uncommon,0,"Draw 1 card.
+If you draw a Skill, gain 3 Block.",
+Establishment,watcher,Power,Rare,1,"Whenever a card is Retained, reduce its cost by 1 this combat.",
+Evaluate,watcher,Skill,Common,1,"Gain 6 Block.
+Shuffle an Insight into your draw pile.",
+Eviscerate,silent,Attack,Uncommon,3,"Costs 1 less [G]
+for each card discarded this turn.
+Deal 7 damage 3 times.",
+Evolve,ironclad,Power,Uncommon,1,"Whenever you draw a Status card, draw 1 card.",
+Exhume,ironclad,Skill,Rare,1,"Put a card from your exhaust pile into your hand.
+Exhaust.",
+Expertise,silent,Skill,Uncommon,1,Draw cards until you have 6 in your hand.,
+Fasting,watcher,Power,Uncommon,2,"Gain 3 Strength.
+Gain 3 Dexterity.
+Gain 1 less at the start of each turn.",
+Fear No Evil,watcher,Attack,Uncommon,1,"Deal 8 damage.
+If the enemy intends to Attack, enter Calm.",
+Feed,ironclad,Attack,Rare,1,"Deal 10 damage.
+If Fatal, raise your Max HP by 3. Exhaust.",
+Feel No Pain,ironclad,Power,Uncommon,1,"Whenever a card is Exhausted,
+gain 3 Block.",
+Fiend Fire,ironclad,Attack,Rare,2,"Exhaust your hand.
+Deal 7 damage for each card Exhausted.
+Exhaust.",
+Finesse,colorless,Skill,Uncommon,0,"Gain 2 Block.
+Draw 1 card.",
+Finisher,silent,Attack,Uncommon,1,Deal 6 damage for each Attack played this turn.,
+Fire Breathing,ironclad,Power,Uncommon,1,"Whenever you draw a Status or Curse card, deal 6 damage to ALL enemies.",
+Fission,defect,Skill,Rare,0,"Remove all your Orbs. Gain [B] and draw 1 card for each Orb removed.
+Exhaust.",
+Flame Barrier,ironclad,Skill,Uncommon,2,"Gain 12 Block.
+Whenever you are attacked this turn, deal 4 damage back.",
+Flash of Steel,colorless,Attack,Uncommon,0,"Deal 3 damage.
+Draw 1 card.",
+Flechettes,silent,Attack,Uncommon,1,Deal 4 damage for each Skill in your hand.,
+Flex,ironclad,Skill,Common,0,"Gain 2 Strength.
+At the end of this turn, lose 2 Strength.",
+Flurry of Blows,watcher,Attack,Common,0,"Deal 4 damage.
+Whenever you change Stances, return this from the discard pile to your hand.",
+Flying Sleeves,watcher,Attack,Common,1,"Retain.
+Deal 4 damage twice.",
+Flying Knee,silent,Attack,Common,1,"Deal 8 damage.
+Next turn, gain [G].",
+Follow-Up,watcher,Attack,Common,1,"Deal 7 damage.
+If the last card played this combat was an Attack, gain .",
+Footwork,silent,Power,Uncommon,1,Gain 2 Dexterity.,
+Force Field,defect,Skill,Uncommon,4,"Costs 1 less [B] for each Power card played this combat.
+Gain 12 Block.",
+Foreign Influence,watcher,Skill,Uncommon,0,"Choose 1 of 3 Attacks of any color to add into your hand.
+Exhaust.",
+Forethought,colorless,Skill,Uncommon,0,Put a card from your hand to the bottom of your draw pile. It costs 0 until played.,
+FTL,defect,Attack,Uncommon,0,"Deal 5 damage. If you have played less than 3 cards this turn, draw 1 card.",
+Fusion,defect,Skill,Uncommon,2,Channel 1 Plasma.,
+Claw,defect,Attack,Common,0,"Deal 3 damage.
+Increase the damage of ALL Claw cards by 2 this combat.",
+Genetic Algorithm,defect,Skill,Uncommon,1,"Gain Block. Permanently increase this card's Block by 2.
+Exhaust.",
+Apparition,colorless,Skill,Special,1,"Ethereal.
+Gain 1 Intangible.
+Exhaust.",
+Ghostly Armor,ironclad,Skill,Uncommon,1,"Ethereal.
+Gain 10 Block.",
+Glacier,defect,Skill,Uncommon,2,"Gain 7 Block.
+Channel 2 Frost.",
+Glass Knife,silent,Attack,Rare,1,Deal 8 damage twice. Decrease the damage of this card by 2 this combat.,
+Good Instincts,colorless,Skill,Uncommon,0,Gain 6 Block.,
+Go for the Eyes,defect,Attack,Common,0,"Deal 3 damage.
+If the enemy intends to attack, apply 1 Weak.",
+Grand Finale,silent,Attack,Rare,0,"Can only be played if there are no cards in your draw pile.
+Deal 50 damage to ALL enemies.",
+Halt,watcher,Skill,Common,0,"Gain 3 Block.
+If you are in Wrath, gain 9 additional Block.",
+Hand of Greed,colorless,Attack,Rare,2,"Deal 20 damage.
+If Fatal, gain 20 Gold.",
+Havoc,ironclad,Skill,Common,1,Play the top card of your draw pile and Exhaust it.,
+Headbutt,ironclad,Attack,Common,1,"Deal 9 damage.
+Put a card from your discard pile on top of your draw pile.",
+Heatsinks,defect,Power,Uncommon,1,"Whenever you play a Power card, draw 1 card.",
+Heavy Blade,ironclad,Attack,Common,2,"Deal 14 damage.
+Strength affects this card 3 times.",
+Heel Hook,silent,Attack,Uncommon,1,"Deal 5 damage.
+If the enemy has Weak,
+gain [G] and
+draw 1 card.",
+Hello World,defect,Power,Uncommon,1,"At the start of your turn, add a random Common card into your hand.",
+Hemokinesis,ironclad,Attack,Uncommon,1,"Lose 2 HP.
+Deal 15 damage.",
+Hologram,defect,Skill,Common,1,"Gain 3 Block.
+Put a card from your discard pile into your hand.
+Exhaust.",
+Hyperbeam,defect,Attack,Rare,2,"Deal 26 damage to ALL enemies.
+Lose 3 Focus.",
+Immolate,ironclad,Attack,Rare,2,"Deal 21 damage to ALL enemies.
+Add a Burn into your discard pile.",
+Impatience,colorless,Skill,Uncommon,0,"If you have no Attacks in your hand, draw 2 cards.",
+Impervious,ironclad,Skill,Rare,2,"Gain 30 Block.
+Exhaust.",
+Impulse,defect,Skill,Uncommon,1,,
+Indignation,watcher,Skill,Uncommon,1,"If you are in Wrath, apply 3 Vulnerable to ALL enemies, otherwise enter Wrath.",
+Infernal Blade,ironclad,Skill,Uncommon,1,"Add a random Attack into your hand.
+It costs 0 this turn.
+Exhaust.",
+Infinite Blades,silent,Power,Uncommon,1,"At the start of your turn, add a Shiv into your hand.",
+Inflame,ironclad,Power,Uncommon,1,Gain 2 Strength.,
+Injury,curse,Curse,Curse,-2,Unplayable.,
+Inner Peace,watcher,Skill,Uncommon,1,"If you are in Calm, draw 3 cards, otherwise enter Calm.",
+Intimidate,ironclad,Skill,Uncommon,0,"Apply 1 Weak to ALL enemies.
+Exhaust.",
+Iron Wave,ironclad,Attack,Common,1,"Gain 5 Block.
+Deal 5 damage.",
+Jack of All Trades,colorless,Skill,Uncommon,0,"Add 1 random Colorless card into your hand.
+Exhaust.",
+Judgment,watcher,Skill,Rare,1,"If the enemy has 30 or less HP, set their
+HP to 0.",
+Juggernaut,ironclad,Power,Rare,2,"Whenever you gain Block, deal 5 damage to a random enemy.",
+Just Lucky,watcher,Attack,Common,0,"Scry 1.
+Gain 2 Block.
+Deal 3 damage.",
+J.A.X.,colorless,Skill,Special,0,"Lose 3 HP.
+Gain 2 Strength.",
+Leap,defect,Skill,Common,1,Gain 9 Block.,
+Leg Sweep,silent,Skill,Uncommon,2,"Apply 2 Weak.
+Gain 11 Block.",
+Lesson Learned,watcher,Attack,Rare,2,"Deal 10 damage.
+If Fatal, Upgrade a random card in your deck.
+Exhaust.",
+Like Water,watcher,Power,Uncommon,1,"At the end of your turn, if you are in Calm, gain 5 Block.",
+Limit Break,ironclad,Skill,Rare,1,"Double your Strength.
+Exhaust.",
+Bullseye,defect,Attack,Uncommon,1,"Deal 8 damage.
+Apply 2 Lock-On.",
+Loop,defect,Power,Uncommon,1,"At the start of your turn, trigger the passive ability of your next Orb.",
+Machine Learning,defect,Power,Rare,1,"At the start of your turn, draw 1 additional card.",
+Madness,colorless,Skill,Uncommon,1,"Reduce the cost of a random card in your hand to 0 this combat.
+Exhaust.",
+Magnetism,colorless,Power,Rare,2,"At the start of your turn, add a random Colorless card into your hand.",
+Malaise,silent,Skill,Rare,-1,"Enemy loses X Strength. Apply X Weak.
+Exhaust.",
+Masterful Stab,silent,Attack,Uncommon,0,"Costs 1 additional [G]
+for each time you lose HP this combat.
+Deal 12 damage.",
+Master Reality,watcher,Power,Rare,1,"Whenever a card is created during combat, Upgrade it.",
+Master of Strategy,colorless,Skill,Rare,0,"Draw 3 cards.
+Exhaust.",
+Mayhem,colorless,Power,Rare,2,"At the start of your turn, play the top card of your draw pile.",
+Meditate,watcher,Skill,Uncommon,1,"Put a card from your discard pile into your hand and Retain it.
+Enter Calm.
+End your turn.",
+Melter,defect,Attack,Uncommon,1,"Remove all Block from the enemy.
+Deal 10 damage.",
+Mental Fortress,watcher,Power,Uncommon,1,"Whenever you change Stances, gain 4 Block.",
+Metallicize,ironclad,Power,Uncommon,1,"At the end of your turn, gain 3 Block.",
+Metamorphosis,colorless,Skill,Rare,2,"Shuffle 3 random Attacks into your draw pile. They cost 0 this combat.
+Exhaust.",
+Meteor Strike,defect,Attack,Rare,5,"Deal 24 damage.
+Channel 3 Plasma.",
+Mind Blast,colorless,Attack,Uncommon,2,"Innate.
+Deal damage equal to the number of cards in your draw pile.",
+Multi-Cast,defect,Skill,Rare,-1,Evoke your next Orb X times.,
+Necronomicurse,curse,Curse,Special,-2,"Unplayable.
+There is no escape from this Curse.",
+Neutralize,silent,Attack,Basic,0,"Deal 3 damage.
+Apply 1 Weak.",
+Nightmare,silent,Skill,Rare,3,"Choose a card.
+Next turn, add 3 copies of that card into your hand. Exhaust.",
+Nirvana,watcher,Power,Uncommon,1,"Whenever you Scry, gain 3 Block.",
+Normality,curse,Curse,Curse,-2,"Unplayable.
+While in hand, you cannot play more than 3 cards this turn.",
+Noxious Fumes,silent,Power,Uncommon,1,"At the start of your turn, apply 2 Poison to ALL enemies.",
+Offering,ironclad,Skill,Rare,0,"Lose 6 HP.
+Gain [R] [R].
+Draw 3 cards.
+Exhaust.",
+Omniscience,watcher,Skill,Rare,4,"Choose a card in your draw pile.
+Play the chosen card twice and exhaust it.
+Exhaust.",
+Outmaneuver,silent,Skill,Common,1,"Next turn,
+gain [G] [G].",
+Pain,curse,Curse,Curse,-2,"Unplayable.
+While in hand,
+lose 1 HP whenever you play another card.",
+Panacea,colorless,Skill,Uncommon,0,"Gain 1 Artifact.
+Exhaust.",
+Panache,colorless,Power,Rare,0,"Every time you play 5 cards in a single turn, deal 10 damage to ALL enemies.",
+Panic Button,colorless,Skill,Uncommon,0,"Gain 30 Block. You cannot gain Block from cards for 2 turns.
+Exhaust.",
+Parasite,curse,Curse,Curse,-2,"Unplayable.
+If transformed or removed from your deck, lose 3 Max HP.",
+Pressure Points,watcher,Skill,Common,1,"Apply 8 Mark.
+ALL enemies lose HP equal to their Mark.",
+Perfected Strike,ironclad,Attack,Common,2,"Deal 6 damage.
+Deals 2 additional damage for ALL your cards containing ""Strike"".",
+Perseverance,watcher,Skill,Uncommon,1,"Retain.
+Gain 5 Block.
+When Retained, increase its Block by 2 this combat.",
+Phantasmal Killer,silent,Skill,Rare,1,"Next turn, your Attacks deal double damage.",
+Piercing Wail,silent,Skill,Common,1,"ALL enemies lose 6 Strength this turn.
+Exhaust.",
+Poisoned Stab,silent,Attack,Common,1,"Deal 6 damage.
+Apply 3 Poison.",
+Pommel Strike,ironclad,Attack,Common,1,"Deal 9 damage.
+Draw 1 card.",
+Power Through,ironclad,Skill,Uncommon,1,"Add 2 Wounds into your hand.
+Gain 15 Block.",
+Pray,watcher,Skill,Uncommon,1,"Gain 3 Mantra.
+Shuffle an Insight into your draw pile.",
+Predator,silent,Attack,Uncommon,2,"Deal 15 damage.
+Next turn, draw 2 additional cards.",
+Prepared,silent,Skill,Common,0,"Draw 1 card.
+Discard 1 card.",
+Pride,curse,Curse,Special,1,"Innate.
+At the end of your turn, put a copy of this card on top of your draw pile. Exhaust.",
+Prostrate,watcher,Skill,Common,0,"Gain 2 Mantra.
+Gain 4 Block.",
+Protect,watcher,Skill,Common,2,"Retain.
+Gain 12 Block.",
+Pummel,ironclad,Attack,Uncommon,1,"Deal 2 damage 4 times.
+Exhaust.",
+Purity,colorless,Skill,Uncommon,0,"Exhaust up to 3 cards in your hand.
+Exhaust.",
+Quick Slash,silent,Attack,Common,1,"Deal 8 damage.
+Draw 1 card.",
+Rage,ironclad,Skill,Uncommon,0,"Whenever you play an Attack this turn, gain 3 Block.",
+Ragnarok,watcher,Attack,Rare,3,Deal 5 damage to a random enemy 5 times.,
+Rainbow,defect,Skill,Rare,2,"Channel 1 Lightning.
+Channel 1 Frost.
+Channel 1 Dark.
+Exhaust.",
+Rampage,ironclad,Attack,Uncommon,1,"Deal 8 damage.
+Increase this card's damage by 5 this combat.",
+Reach Heaven,watcher,Attack,Uncommon,2,"Deal 10 damage.
+Shuffle a
+Through Violence into your draw pile.",
+Reaper,ironclad,Attack,Rare,2,"Deal 4 damage to ALL enemies. Heal HP equal to unblocked damage.
+Exhaust.",
+Reboot,defect,Skill,Rare,0,"Shuffle ALL your cards into your draw pile.
+Draw 4 cards.
+Exhaust.",
+Rebound,defect,Attack,Common,1,"Deal 9 damage.
+Put the next card you play this turn on top of your draw pile.",
+Reckless Charge,ironclad,Attack,Uncommon,0,"Deal 7 damage.
+Shuffle a Dazed into your draw pile.",
+Recycle,defect,Skill,Uncommon,1,"Exhaust a card.
+Gain [B] equal to its cost.",
+Recursion,defect,Skill,Common,1,"Evoke your next Orb.
+Channel the Orb that was just Evoked.",
+Reflex,silent,Skill,Uncommon,-2,"Unplayable.
+If this card is discarded from your hand, draw 2 cards.",
+Regret,curse,Curse,Curse,-2,"Unplayable.
+At the end of your turn, lose HP equal to the number of cards in your hand.",
+Reinforced Body,defect,Skill,Uncommon,-1,Gain 7 Block X times.,
+Reprogram,defect,Skill,Uncommon,1,"Lose 1 Focus.
+Gain 1 Strength.
+Gain 1 Dexterity.",
+Riddle with Holes,silent,Attack,Uncommon,2,Deal 3 damage 5 times.,
+Rip and Tear,defect,Attack,Uncommon,1,Deal 7 damage to a random enemy twice.,
+Ritual Dagger,colorless,Attack,Special,1,"Deal damage.
+If Fatal, permanently increase this card's damage by 3.
+Exhaust.",
+Rupture,ironclad,Power,Uncommon,1,"Whenever you lose HP from a card,
+gain 1 Strength.",
+Sadistic Nature,colorless,Power,Rare,0,"Whenever you apply a debuff to an enemy, they take 5 damage.",
+Sanctity,watcher,Skill,Uncommon,1,"Gain 6 Block.
+If the last card played this combat was a Skill, draw 2 cards.",
+Sands of Time,watcher,Attack,Uncommon,4,"Retain.
+Deal 20 damage.
+When Retained, lower its cost by 1 this combat.",
+Sash Whip,watcher,Attack,Common,1,"Deal 8 damage.
+If the last card played this combat was an Attack, apply 1 Weak.",
+Scrape,defect,Attack,Uncommon,1,"Deal 7 damage.
+Draw 4 cards.
+Discard all cards drawn this way that do not cost 0.",
+Scrawl,watcher,Skill,Rare,1,"Draw cards until your hand is full.
+Exhaust.",
+Searing Blow,ironclad,Attack,Uncommon,2,"Deal 12 damage.
+Can be Upgraded any number of times.",
+Second Wind,ironclad,Skill,Uncommon,1,Exhaust all non-Attack cards in your hand. Gain 5 Block for each card Exhausted.,
+Secret Technique,colorless,Skill,Rare,0,"Put a Skill from your draw pile into your hand.
+Exhaust.",
+Secret Weapon,colorless,Skill,Rare,0,"Put an Attack from your draw pile into your hand.
+Exhaust.",
+Seeing Red,ironclad,Skill,Uncommon,1,"Gain [R] [R].
+Exhaust.",
+Seek,defect,Skill,Rare,0,"Put 1 card from your draw pile into your hand.
+Exhaust.",
+Self Repair,defect,Power,Uncommon,1,"At the end of combat, heal 7 HP.",
+Sentinel,ironclad,Skill,Uncommon,1,"Gain 5 Block.
+If this card is Exhausted,
+gain [R] [R].",
+Setup,silent,Skill,Uncommon,1,"Put a card from your hand on top of your draw pile.
+It costs 0 until played.",
+Sever Soul,ironclad,Attack,Uncommon,2,"Exhaust all non-Attack cards in your hand.
+Deal 16 damage.",
+Shame,curse,Curse,Curse,-2,"Unplayable.
+At the end of your turn, gain 1 Frail.",
+Shockwave,ironclad,Skill,Uncommon,2,"Apply 3 Weak and Vulnerable to ALL enemies.
+Exhaust.",
+Shrug It Off,ironclad,Skill,Common,1,"Gain 8 Block.
+Draw 1 card.",
+Signature Move,watcher,Attack,Uncommon,2,"Can only be played if this is the only Attack in your hand.
+Deal 30 damage.",
+Skewer,silent,Attack,Uncommon,-1,Deal 7 damage X times.,
+Skim,defect,Skill,Uncommon,1,Draw 3 cards.,
+Slice,silent,Attack,Common,0,Deal 6 damage.,
+Slimed,colorless,Status,Common,1,Exhaust.,
+Spirit Shield,watcher,Skill,Rare,2,Gain 3 Block for each card in your hand.,
+Spot Weakness,ironclad,Skill,Uncommon,1,"If the enemy intends to attack, gain 3 Strength.",
+Stack,defect,Skill,Common,1,Gain Block equal to the number of cards in your discard pile.,
+Static Discharge,defect,Power,Uncommon,1,"Whenever you receive unblocked attack damage, Channel 1 Lightning.",
+Steam Barrier,defect,Skill,Common,0,Gain 6 Block. Decrease this card's Block by 1 this combat.,
+Overclock,defect,Skill,Uncommon,0,"Draw 2 cards.
+Add a Burn into your discard pile.",
+Storm,defect,Power,Uncommon,1,"Whenever you play a Power card, Channel 1 Lightning.",
+Storm of Steel,silent,Skill,Rare,1,"Discard your hand.
+Add 1 Shiv into your hand for each card discarded.",
+Streamline,defect,Attack,Common,2,"Deal 15 damage.
+Reduce this card's cost by 1 this combat.",
+Strike,defect,Attack,Basic,1,Deal 6 damage.,
+Strike,silent,Attack,Basic,1,Deal 6 damage.,
+Strike,watcher,Attack,Basic,1,Deal 6 damage.,
+Strike,ironclad,Attack,Basic,1,Deal 6 damage.,
+Study,watcher,Power,Uncommon,2,"At the end of your turn, shuffle an Insight into your draw pile.",
+Sucker Punch,silent,Attack,Common,1,"Deal 7 damage.
+Apply 1 Weak.",
+Sunder,defect,Attack,Uncommon,3,"Deal 24 damage.
+If this kills an enemy, gain [B] [B] [B].",
+Survivor,silent,Skill,Basic,1,"Gain 8 Block.
+Discard 1 card.",
+Sweeping Beam,defect,Attack,Common,1,"Deal 6 damage to ALL enemies.
+Draw 1 card.",
+Swift Strike,colorless,Attack,Uncommon,0,Deal 7 damage.,
+Swivel,watcher,Skill,Uncommon,2,"Gain 8 Block.
+The next Attack you play costs 0.",
+Sword Boomerang,ironclad,Attack,Common,1,Deal 3 damage to a random enemy 3 times.,
+Tactician,silent,Skill,Uncommon,-2,"Unplayable.
+If this card is discarded from your hand, gain [G].",
+Talk to the Hand,watcher,Attack,Uncommon,1,"Deal 5 damage.
+Whenever you attack this enemy, gain 2 Block.
+Exhaust.",
+Tantrum,watcher,Attack,Uncommon,1,"Deal 3 damage
+3 times.
+Enter Wrath.
+Shuffle this card into your draw pile.",
+Tempest,defect,Skill,Uncommon,-1,"Channel X Lightning.
+Exhaust.",
+Terror,silent,Skill,Uncommon,1,"Apply 99 Vulnerable.
+Exhaust.",
+The Bomb,colorless,Skill,Rare,2,"At the end of 3 turns, deal 40 damage to ALL enemies.",
+Thinking Ahead,colorless,Skill,Rare,0,"Draw 2 cards.
+Put a card from your hand on top of your draw pile.
+Exhaust.",
+Third Eye,watcher,Skill,Common,1,"Gain 7 Block.
+Scry 3.",
+Thunderclap,ironclad,Attack,Common,1,Deal 4 damage and apply 1 Vulnerable to ALL enemies.,
+Thunder Strike,defect,Attack,Rare,3,Deal 7 damage to a random enemy for each Lightning Channeled this combat.,
+Tools of the Trade,silent,Power,Rare,1,"At the start of your turn, draw 1 card and discard 1 card.",
+Transmutation,colorless,Skill,Rare,-1,"Add X random Colorless cards into your hand. They cost 0 this turn.
+Exhaust.",
+Trip,colorless,Skill,Uncommon,0,Apply 2 Vulnerable.,
+True Grit,ironclad,Skill,Common,1,"Gain 7 Block.
+Exhaust 1 card at random.",
+TURBO,defect,Skill,Common,0,"Gain [B] [B].
+Add a Void into your discard pile.",
+Twin Strike,ironclad,Attack,Common,1,Deal 5 damage twice.,
+Sneaky Strike,silent,Attack,Common,2,"Deal 12 damage.
+If you have discarded a card this turn,
+gain [G] [G].",
+Equilibrium,defect,Skill,Uncommon,2,"Gain 13 Block.
+Retain your hand this turn.",
+Unload,silent,Attack,Rare,1,"Deal 14 damage.
+Discard all non-Attack cards in your hand.",
+Unraveling,watcher,Skill,Rare,2,"Play all of your cards from left to right. Targets are chosen randomly.
+Exhaust.",
+Uppercut,ironclad,Attack,Uncommon,2,"Deal 13 damage.
+Apply 1 Weak.
+Apply 1 Vulnerable.",
+Vault,watcher,Skill,Rare,3,"Take an extra turn after this one.
+End your turn.
+Exhaust.",
+Simmering Fury,watcher,Skill,Uncommon,1,"At the start of your next turn, enter Wrath and draw 2 cards.",
+Alchemize,silent,Skill,Rare,1,"Obtain a random potion.
+Exhaust.",
+Vigilance,watcher,Skill,Basic,2,"Gain 8 Block.
+Enter Calm.",
+Violence,colorless,Skill,Rare,0,"Put 3 random Attacks from your draw pile into your hand.
+Exhaust.",
+Void,colorless,Status,Common,-2,"Unplayable.
+Ethereal.
+Whenever this card is drawn, lose 1 Energy.",
+Wallop,watcher,Attack,Uncommon,2,"Deal 9 damage.
+Gain Block equal to unblocked damage dealt.",
+Warcry,ironclad,Skill,Common,0,"Draw 1 card.
+Put a card from your hand onto the top of your draw pile.
+Exhaust.",
+Wave of the Hand,watcher,Skill,Uncommon,1,"Whenever you gain Block this turn, apply 1 Weak to ALL enemies.",
+Weave,watcher,Attack,Uncommon,0,"Deal 4 damage.
+Whenever you Scry, return this from the discard pile to your Hand.",
+Well-Laid Plans,silent,Power,Uncommon,1,"At the end of your turn, Retain up to 1 card.",
+Wheel Kick,watcher,Attack,Uncommon,2,"Deal 15 damage.
+Draw 2 cards.",
+Whirlwind,ironclad,Attack,Uncommon,-1,Deal 5 damage to ALL enemies X times.,
+White Noise,defect,Skill,Uncommon,1,"Add a random Power card into your hand.
+It costs 0 this turn.
+Exhaust.",
+Wild Strike,ironclad,Attack,Common,1,"Deal 12 damage.
+Shuffle a Wound into your draw pile.",
+Windmill Strike,watcher,Attack,Uncommon,2,"Retain.
+Deal 7 damage.
+When Retained, increase its damage by 4 this combat.",
+Foresight,watcher,Power,Uncommon,1,"At the start of your turn, Scry 3.",
+Wish,watcher,Skill,Rare,3,"Choose one:
+Gain 6 Plated Armor, 3 Strength, or 25 Gold.
+Exhaust.",
+Worship,watcher,Skill,Uncommon,2,Gain 5 Mantra.,
+Wound,colorless,Status,Common,-2,Unplayable.,
+Wraith Form,silent,Power,Rare,3,"Gain 2 Intangible.
+At the end of your turn, lose 1 Dexterity.",
+Wreath of Flame,watcher,Skill,Uncommon,1,Your next Attack deals 5 additional damage.,
+Writhe,curse,Curse,Curse,-2,"Unplayable.
+Innate.",
+Zap,defect,Skill,Basic,1,Channel 1 Lightning.,

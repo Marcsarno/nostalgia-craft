@@ -19,11 +19,13 @@ function value(S0, plan) {
   for (const h of E.heroes(S)) { if (care) v += (h.down ? 0 : h.hp) * care; v += h.down ? -70 : Math.sqrt(h.hp / h.max) * 45; if (h.held) v -= 6; if (!h.down) v -= Math.min(3, h.vuln) * 2 + h.weak * 2 + (h.tangle ? 8 : 0); }
   const rs = E.robots(S), g = E.goalOf(S); for (const r of rs) v -= 22 + r.hp - Math.min(r.hp, (r.virus * (r.virus + 1)) / 2) * .8;
   if (S.goalState === 'lost') v -= 70; else if (g) v += g.hp * 16; else v += 70;
-  v += S.spark * 14 + S.guard * 9 + S.drones * 14; const m = E.get(S, 'marc'); if (m && m.mode === 'over') v += 2; if (m && m.mode === 'calm') v += 5; for (const r of rs) v += Math.min(2, r.cracked) * 3 + r.weak - r.str * 2 + (r.asleep ? 12 : 0);
+  v += S.spark * 14 + S.guard * 9 + S.drones * 14 * (S.swarm ? 2 : 1) + S.focus * 12 + S.fumes * 12 + S.orbs.filter(o => o === 'F').length * 6 + S.zero * 4; for (const r of rs) v += (r.flank ? 6 : 0) + (r.double ? 5 : 0); for (const h of E.heroes(S)) v += (h.cell || 0) * 12 + (h.beacon || 0) * 8 + (h.lurk || 0) * 8 + (h.done ? 0 : (h.strT || 0) + (h.dexT || 0) + (h.venom || 0)) * .8 + (h.tank ? 6 : 0) + (h.cover ? 2 : 0); for (const h of E.heroes(S)) v += h.str * 5 + h.dex * 4 + (h.fort || 0) * 2 + (h.nextEnergy || 0) * 5 + (h.nextDraw || 0) * 3; const m = E.get(S, 'marc'); if (m && m.mode === 'over') v += 2; if (m && m.mode === 'calm') v += 5; for (const r of rs) v += Math.min(2, r.cracked) * 3 + r.weak - r.str * 2 + (r.asleep ? 12 : 0);
   if (g && g.kind === 'box') for (const h of E.heroes(S)) if (!h.down && E.inRange(S, h)) v += 2.5;
   for (const h of E.heroes(S)) if (!h.down && rs.length) v -= Math.min(...rs.map(r => E.step(r, h))) * (h.id === 'dave' || h.id === 'marc' ? 1 : .4);
   for (const t of S.traps) v += 2; return v;
 }
+let only = null; // one hero at a time, the way the page plays it; stops to look whenever a card shows new cards
+function whole(S) { if (!S.turns) return E.play(S, think(S)).S; for (const h of E.ORDER) { if (S.units.find(u => u.id === h).down) continue; only = h; for (let i = 0; i < 6; i++) { const p = think(S), k = p.findIndex(it => it.card && (E.cardOf(S, it) || {}).now); S = E.turn(S, k < 0 ? p : p.slice(0, k + 1), h, k >= 0).S; if (k < 0) break; } } only = null; return E.play(S, []).S; }
 let care = 0; // in a run: extra worth of each health point while boards are still to come
 const use = {};
 const note = (id, k) => { (use[id] = use[id] || { seen: 0, played: 0, gain: 0 })[k]++; };
@@ -33,7 +35,7 @@ function moves(S, plan, h) {
 }
 let seed = 1; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 function think(S) {
-  let plan = [], cur = value(S, plan); const order = E.ORDER.filter(h => !E.heroes(S).find(u => u.id === h).down);
+  let plan = [], cur = value(S, plan); const order = (only ? [only] : E.ORDER).filter(h => !E.heroes(S).find(u => u.id === h).down);
   if (style === 'random') { for (let i = 0; i < 24; i++) { const h = order[Math.floor(R() * order.length)], m = moves(S, plan, h); if (m.length) plan.push(m[Math.floor(R() * m.length)]); } return plan; }
   if (style === 'worst') { for (let n = 0; n < 24; n++) { let bad = null, low = cur - .01; for (const h of order) for (const m of moves(S, plan, h)) { const v = value(S, plan.concat([m])); if (v < low) { low = v; bad = m; } } if (!bad) break; plan.push(bad); cur = low; } return plan; }
   for (let n = 0; n < 24; n++) { // add whatever helps most; look one step past each walk
@@ -50,8 +52,8 @@ if (arena === 'run') {
   for (let f = 0; f < fights; f++) {
     let hp = null, k = 0, end = null;
     for (; k < order.length && !end; k++) {
-      care = k < order.length - 1 ? .8 : 0; let S = E.newFight(order[k], (opt.seed || 1000) + f * 77 + k * 1009, { rules: Object.assign({ neighborEnds: !opt.goOn }, rules), hp, set: opt.set, foes: opt.foes }), downs = 0;
-      while (!S.over) { S = E.startRound(S).S; S = E.play(S, think(S)).S; }
+      care = k < order.length - 1 ? .8 : 0; let S = E.newFight(order[k], (opt.seed || 1000) + f * 77 + k * 1009, { rules: Object.assign({ neighborEnds: !opt.goOn }, rules), hp, set: opt.set, turns: opt.turns, foes: opt.foes }), downs = 0;
+      while (!S.over) { S = E.startRound(S).S; S = whole(S); }
       if (S.goalState === 'lost') out[S.goal === 'person' ? 'neighborLost' : 'boxLost']++;
       if (S.over === 'lose') end = 'all down, board ' + (k + 1); else if (S.over === 'lost') end = 'neighbor, board ' + (k + 1); else if (S.over === 'time') { if (opt.goOn) out.ends['(out of rounds, went on)'] = (out.ends['(out of rounds, went on)'] || 0) + 1; else end = 'out of rounds, board ' + (k + 1); }
       const B = out.boards[k]; let sum = 0; hp = {}; for (const h of E.heroes(S)) { const left = h.down ? 0 : h.hp; if (h.down) B.downs++; sum += left; B.each[h.id] += left; hp[h.id] = h.down ? S.R.pickupHp : h.hp; } B.n++; B.hp += sum; B.rounds += S.round; B.low = Math.min(B.low, sum);
@@ -63,11 +65,12 @@ if (arena === 'run') {
 }
 const T = { win: 0, lose: 0, lost: 0, time: 0, rounds: 0, goal: 0, standing: 0, hp: 0, lostFights: 0, lostWins: 0, lostAt: 0 };
 for (let f = 0; f < fights; f++) {
-  let S = E.newFight(arena, (opt.seed || 1000) + f * 77, { rules, without: opt.without, set: opt.set, foes: opt.foes }), lostAt = 0; if (opt.noGoal) { const g = E.goalOf(S); g.gone = true; S.goalState = 'lost'; }
+  let S = E.newFight(arena, (opt.seed || 1000) + f * 77, { rules, without: opt.without, set: opt.set, turns: opt.turns, foes: opt.foes }), lostAt = 0; if (opt.noGoal) { const g = E.goalOf(S); g.gone = true; S.goalState = 'lost'; }
   while (!S.over) {
     S = E.startRound(S).S; if (opt.dropGoal === S.round) { const g = E.goalOf(S); if (g) { S = E.clone(S); E.goalOf(S).gone = true; S.goalState = 'lost'; } }
+    if (S.turns) S = whole(S); else {
     const plan = think(S); for (const h of E.ORDER) { for (const c of S.decks[h].hand) note(c.id, 'seen'); } for (const it of plan) if (it.card) note(it.card === 'shove' || it.card === 'pickup' ? it.card : S.decks[it.hero].hand.find(c => c.uid === it.card).id, 'played');
-    S = E.play(S, plan).S; if (S.goalState === 'lost' && !lostAt) lostAt = S.round;
+    S = E.play(S, plan).S; } if (S.goalState === 'lost' && !lostAt) lostAt = S.round;
     for (const u of S.units) if (!u.gone && (u.x < 0 || u.y < 0 || u.x >= E.N || u.y >= E.N || S.blocks[u.y * E.N + u.x] || S.units.some(w => w !== u && !w.gone && w.x === u.x && w.y === u.y))) throw new Error('BROKEN square ' + JSON.stringify(u));
   }
   T[S.over]++; T.rounds += S.round; if (S.goalState !== 'lost') T.goal++; else { T.lostFights++; T.lostAt += lostAt; if (S.over === 'win') T.lostWins++; } const up = E.heroes(S).filter(h => !h.down); T.standing += up.length; T.hp += up.reduce((a, h) => a + h.hp, 0);

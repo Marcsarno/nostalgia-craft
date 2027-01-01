@@ -1,0 +1,875 @@
+name,character,type,rarity,cost,text,keywords
+Abrasive,silent,Power,Rare,3,"Gain 1 Dexterity.
+Gain 4 Thorns.","[""Sly""]"
+Accelerant,silent,Power,Rare,1,Poison is triggered 1 additional time.,[]
+Accuracy,silent,Power,Uncommon,1,Shivs deal 4 additional damage.,[]
+Acrobatics,silent,Skill,Uncommon,1,"Draw 3 cards.
+Discard 1 card.",[]
+Adaptive Strike,defect,Attack,Rare,2,"Deal 18 damage.
+Add a 0[E] copy of this card into your Discard Pile.",[]
+Adrenaline,silent,Skill,Rare,0,"Gain [E].
+Draw 2 cards.","[""Exhaust""]"
+Afterimage,silent,Power,Rare,1,"Whenever you play a card, gain 1 Block.",[]
+Afterlife,necrobinder,Skill,Common,1,Summon 6.,"[""Exhaust""]"
+Aggression,ironclad,Power,Rare,1,"At the start of your turn, put a random Attack from your Discard Pile into your Hand and Upgrade it.",[]
+Alchemize,colorless,Skill,Rare,1,Procure a random potion.,"[""Exhaust""]"
+Alignment,regent,Skill,Uncommon,0,Gain [E][E].,[]
+All for One,defect,Attack,Rare,2,"Deal 10 damage.
+Put ALL 0[E] cards from your Discard Pile into your Hand.",[]
+Anger,ironclad,Attack,Common,0,"Deal 6 damage.
+Add a copy of this card into your Discard Pile.",[]
+Anointed,colorless,Skill,Rare,1,Put every Rare card from your Draw Pile into your Hand.,"[""Exhaust""]"
+Anticipate,silent,Skill,Common,0,Gain 2 Dexterity this turn.,[]
+Apotheosis,event,Skill,Ancient,2,Upgrade ALL your cards.,"[""Exhaust"", ""Innate""]"
+Apparition,event,Skill,Ancient,1,Gain 1 Intangible.,"[""Ethereal"", ""Exhaust""]"
+Armaments,ironclad,Skill,Common,1,"Gain 5 Block.
+Upgrade a card in your Hand.",[]
+Arsenal,regent,Power,Rare,1,"Whenever you create a card, gain 1 Strength.",[]
+Ascender's Bane,curse,Curse,Curse,,,"[""Eternal"", ""Ethereal"", ""Unplayable""]"
+Ashen Strike,ironclad,Attack,Uncommon,1,"Deal 6 damage.
+Deals 3 additional damage for each card in your Exhaust Pile.",[]
+Assassinate,silent,Attack,Rare,0,"Deal 10 damage.
+Apply 1 Vulnerable.","[""Exhaust"", ""Innate""]"
+Astral Pulse,regent,Attack,Common,0,Deal 14 damage to ALL enemies.,[]
+Automation,colorless,Power,Uncommon,1,"Every 10 cards you draw, gain [E].",[]
+Backflip,silent,Skill,Common,1,"Gain 5 Block.
+Draw 2 cards.",[]
+Backstab,silent,Attack,Uncommon,0,Deal 11 damage.,"[""Exhaust"", ""Innate""]"
+Bad Luck,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, lose 13 HP.","[""Eternal"", ""Unplayable""]"
+Ball Lightning,defect,Attack,Common,1,"Deal 7 damage.
+Channel 1 Lightning.",[]
+Banshee's Cry,necrobinder,Attack,Rare,9,"Deal 33 damage to ALL enemies.
+Costs [E][E] less for each Ethereal card played this combat.",[]
+Barrage,defect,Attack,Common,1,Deal 5 damage for each Channeled Orb.,[]
+Barricade,ironclad,Power,Rare,3,Block is not removed at the start of your turn.,[]
+Bash,ironclad,Attack,Basic,2,"Deal 8 damage.
+Apply 2 Vulnerable.",[]
+Battle Trance,ironclad,Skill,Uncommon,0,"Draw 3 cards.
+You cannot draw additional cards this turn.",[]
+Beacon of Hope,colorless,Power,Rare,1,"Whenever you gain Block on your turn, other players gain half that much Block.",[]
+Beam Cell,defect,Attack,Common,0,"Deal 3 damage.
+Apply 1 Vulnerable.",[]
+Beat Down,colorless,Skill,Rare,3,Play 3 random Attacks from your Discard Pile.,[]
+Beat into Shape,regent,Attack,Rare,1,"Deal 5 damage.
+Forge 5.
+Forges an additional 5 for every other time you've hit the enemy this turn.",[]
+Beckon,status,Status,Status,1,"At the end of your turn, if this is in your Hand,
+ lose 6 HP.",[]
+BEGONE!,regent,Skill,Common,1,Choose a card in your Hand to Transform into Minion Strike.,[]
+Believe in You,colorless,Skill,Uncommon,0,Another player gains [E][E].,[]
+Biased Cognition,defect,Power,Ancient,1,"Gain 4 Focus.
+At the start of your turn, lose 1 Focus.",[]
+Big Bang,regent,Skill,Rare,0,"Draw 1 card.
+Gain [E].
+Gain [S].
+Forge 5.","[""Exhaust""]"
+Black Hole,regent,Power,Uncommon,1,"Whenever you spend or gain [S], deal 3 damage to ALL enemies.",[]
+Blade Dance,silent,Skill,Common,1,Add 3 Shivs into your Hand.,"[""Exhaust""]"
+Blade of Ink,silent,Skill,Rare,1,Add 2 Inky Shivs into your Hand.,[]
+Blight Strike,necrobinder,Attack,Common,1,"Deal 8 damage.
+Apply Doom equal to damage dealt.",[]
+Blood Wall,ironclad,Skill,Common,2,"Lose 2 HP.
+Gain 16 Block.",[]
+Bloodletting,ironclad,Skill,Common,0,"Lose 3 HP.
+Gain [E][E].",[]
+Bludgeon,ironclad,Attack,Uncommon,3,Deal 32 damage.,[]
+Blur,silent,Skill,Uncommon,1,"Gain 5 Block.
+Block is not removed at the start of your next turn.",[]
+Body Slam,ironclad,Attack,Common,1,Deal damage equal to your Block.,[]
+Bodyguard,necrobinder,Skill,Basic,1,Summon 5.,[]
+Bolas,colorless,Attack,Rare,0,"Deal 3 damage.
+At the start of your next turn, return this to your Hand.",[]
+Bombardment,regent,Attack,Rare,3,"Deal 18 damage.
+At the start of your turn, if this is in your Exhaust Pile, play it.","[""Exhaust""]"
+Bone Shards,necrobinder,Attack,Uncommon,1,"If Osty is alive, he deals 9 damage to ALL enemies and you gain 9 Block.
+Osty dies.",[]
+Boost Away,defect,Skill,Common,0,"Gain 6 Block.
+Add a Dazed into your Discard Pile.",[]
+Boot Sequence,defect,Skill,Uncommon,0,Gain 10 Block.,"[""Exhaust"", ""Innate""]"
+Borrowed Time,necrobinder,Skill,Uncommon,1,"Gain [E][E][E][E].
+Cards cost an additional [E] this turn.",[]
+Bouncing Flask,silent,Skill,Uncommon,2,Apply 3 Poison to a random enemy 3 times.,[]
+Brand,ironclad,Skill,Rare,0,"Lose 1 HP.
+Exhaust 1 card.
+Gain 1 Strength.",[]
+Break,ironclad,Attack,Ancient,1,"Deal 20 damage.
+Apply 5 Vulnerable.",[]
+Breakthrough,ironclad,Attack,Common,1,"Lose 1 HP.
+Deal 9 damage to ALL enemies.",[]
+Brightest Flame,event,Skill,Ancient,0,"Gain [E][E].
+Draw 2 cards.
+Lose 1 Max HP.",[]
+Bubble Bubble,silent,Skill,Uncommon,1,"If the enemy has Poison, apply 9 Poison.",[]
+Buffer,defect,Power,Rare,2,Prevent the next time you would lose HP.,[]
+Bulk Up,defect,Power,Uncommon,2,"Lose 1 Orb Slot.
+Gain 2 Strength.
+Gain 2 Dexterity.",[]
+Bullet Time,silent,Skill,Rare,3,You cannot draw additional cards this turn. ALL cards in your Hand are free to play this turn.,[]
+Bully,ironclad,Attack,Uncommon,0,"Deal 4 damage.
+Deals 2 additional damage for each Vulnerable on the enemy.",[]
+Bulwark,regent,Skill,Uncommon,2,"Gain 13 Block.
+Forge 10.",[]
+Bundle of Joy,regent,Skill,Rare,1,Add 3 random Colorless cards into your Hand.,"[""Exhaust""]"
+Burn,status,Status,Status,,"At the end of your turn, if this is in your Hand, take 2 damage.","[""Unplayable""]"
+Burning Pact,ironclad,Skill,Uncommon,1,"Exhaust 1 card.
+Draw 2 cards.",[]
+Burst,silent,Skill,Rare,1,"This turn, your next Skill is played an extra time.",[]
+Bury,necrobinder,Attack,Uncommon,4,Deal 52 damage.,[]
+Byrd Swoop,event,Attack,Event,0,Deal 14 damage.,[]
+Byrdonis Egg,quest,Quest,Quest,,Can be hatched at a Rest Site.,"[""Unplayable""]"
+Calamity,colorless,Power,Rare,3,"Whenever you play an Attack, add a random Attack into your Hand.",[]
+Calcify,necrobinder,Power,Uncommon,1,Osty's attacks deal 4 additional damage.,[]
+Calculated Gamble,silent,Skill,Uncommon,0,"Discard your Hand,
+then draw that many cards.","[""Exhaust""]"
+Call of the Void,necrobinder,Power,Rare,1,"At the start of your turn, add 1 random card into your Hand. It gains Ethereal.",[]
+Caltrops,event,Power,Event,1,"Whenever you are attacked, deal 3 damage back.",[]
+Capacitor,defect,Power,Uncommon,1,Gain 2 Orb Slots.,[]
+Capture Spirit,necrobinder,Skill,Uncommon,1,"Enemy loses 3 HP.
+Add 3 Souls into your Draw Pile.",[]
+Cascade,ironclad,Skill,Rare,-1,Play the top X cards of your Draw Pile.,[]
+Catastrophe,colorless,Skill,Uncommon,2,Play 2 random cards from your Draw Pile.,[]
+Celestial Might,regent,Attack,Common,2,Deal 6 damage 3 times.,[]
+Chaos,defect,Skill,Uncommon,1,Channel 1 random Orb.,[]
+CHARGE!!,regent,Skill,Uncommon,1,"Choose 2 cards in your Draw Pile to Transform into
+Minion Dive Bomb}.",[]
+Charge Battery,defect,Skill,Common,1,"Gain 7 Block.
+Next turn, gain [E].",[]
+Child of the Stars,regent,Power,Uncommon,1,"Whenever you spend [S], gain 2 Block for each [S] spent.",[]
+Chill,defect,Skill,Uncommon,0,Channel 1 Frost for each enemy.,"[""Exhaust""]"
+Cinder,ironclad,Attack,Common,2,"Deal 18 damage.
+Exhaust 1 card at random.",[]
+Clash,event,Attack,Event,0,"Can only be played if every card in your Hand is an Attack.
+Deal 14 damage.",[]
+Claw,defect,Attack,Common,0,"Deal 3 damage.
+Increase the damage of ALL Claw cards by 2 this combat.",[]
+Cleanse,necrobinder,Skill,Uncommon,1,"Summon 3.
+Exhaust 1 card from your Draw Pile.",[]
+Cloak and Dagger,silent,Skill,Common,1,"Gain 6 Block.
+Add 1 Shiv into your Hand.",[]
+Cloak of Stars,regent,Skill,Common,0,Gain 7 Block.,[]
+Clumsy,curse,Curse,Curse,,,"[""Ethereal"", ""Unplayable""]"
+Cold Snap,defect,Attack,Common,1,"Deal 6 damage.
+Channel 1 Frost.",[]
+Collision Course,regent,Attack,Common,0,"Deal 11 damage.
+Add a Debris into your Hand.",[]
+Colossus,ironclad,Skill,Uncommon,1,"Gain 5 Block.
+You receive 50% less damage from Vulnerable enemies this turn.",[]
+Comet,regent,Attack,Rare,0,"Deal 33 damage.
+Apply 3 Weak.
+Apply 3 Vulnerable.",[]
+Compact,defect,Skill,Uncommon,1,"Gain 6 Block.
+Transform all Status cards in your Hand into Fuel.",[]
+Compile Driver,defect,Attack,Common,1,"Deal 7 damage.
+Draw 1 card for each unique Orb you have.",[]
+Conflagration,ironclad,Attack,Rare,1,"Deal 8 damage to ALL enemies.
+Deals 2 additional damage for each other Attack you've played this turn.",[]
+Conqueror,regent,Skill,Uncommon,1,"Forge 3.
+Sovereign Blade deals double damage to the enemy this turn.",[]
+Consuming Shadow,defect,Power,Rare,2,"Channel 2 Dark.
+At the end of your turn, Evoke your leftmost Orb.",[]
+Convergence,regent,Skill,Uncommon,1,"Next turn,
+gain [E] and [S].
+Retain your Hand this turn.",[]
+Coolant,defect,Power,Rare,1,"At the start of your turn, gain 2 Block for each unique Orb you have.",[]
+Coolheaded,defect,Skill,Common,1,"Channel 1 Frost.
+Draw 1 card.",[]
+Coordinate,colorless,Skill,Uncommon,1,Give another player 5 Strength this turn.,[]
+Corrosive Wave,silent,Skill,Rare,1,"Whenever you draw a card this turn, apply 2 Poison to ALL enemies.",[]
+Corruption,ironclad,Power,Ancient,3,"Skills cost 0 [E].
+Whenever you play a Skill, Exhaust it.",[]
+Cosmic Indifference,regent,Skill,Common,1,"Gain 6 Block.
+Put a card from your Discard Pile on top of your Draw Pile.",[]
+Countdown,necrobinder,Power,Uncommon,1,"At the start of your turn, apply 6 Doom to a random enemy.",[]
+Crash Landing,regent,Attack,Rare,1,"Deal 21 damage to ALL enemies.
+Fill your Hand with Debris.",[]
+Creative AI,defect,Power,Rare,3,"At the start of your turn, add a random Power into your Hand.",[]
+Crescent Spear,regent,Attack,Common,1,"Deal 6 damage.
+Deals 2 additional damage for ALL your cards that have a [S] cost.",[]
+Crimson Mantle,ironclad,Power,Rare,1,"At the start of your turn, lose 1 HP and gain 8 Block.",[]
+Cruelty,ironclad,Power,Rare,1,Vulnerable enemies take an additional 25% damage.,[]
+Crush Under,regent,Attack,Common,1,Deal 7 damage to ALL enemies. All enemies lose 1 Strength this turn.,[]
+Curse of the Bell,curse,Curse,Curse,,,"[""Eternal"", ""Unplayable""]"
+Dagger Spray,silent,Attack,Common,1,Deal 4 damage to ALL enemies twice.,[]
+Dagger Throw,silent,Attack,Common,1,"Deal 9 damage.
+Draw 1 card.
+Discard 1 card.",[]
+Danse Macabre,necrobinder,Power,Uncommon,1,"Whenever you play a card that costs [E][E] or more, gain 4 Block.",[]
+Dark Embrace,ironclad,Power,Rare,2,"Whenever a card is Exhausted,
+draw 1 card.",[]
+Dark Shackles,colorless,Skill,Uncommon,0,Enemy loses 9 Strength this turn.,"[""Exhaust""]"
+Darkness,defect,Skill,Uncommon,1,"Channel 1 Dark.
+Trigger the passive ability of all Dark Orbs.",[]
+Dash,silent,Attack,Uncommon,2,"Gain 10 Block.
+Deal 10 damage.",[]
+Dazed,status,Status,Status,,,"[""Ethereal"", ""Unplayable""]"
+Deadly Poison,silent,Skill,Common,1,Apply 5 Poison.,[]
+Death March,necrobinder,Attack,Uncommon,1,"Deal 8 damage.
+Deals 3 additional damage for each card drawn during your turn.",[]
+Deathbringer,necrobinder,Skill,Uncommon,2,Apply 21 Doom and 1 Weak to ALL enemies.,[]
+Death's Door,necrobinder,Skill,Uncommon,1,"Gain 6 Block.
+If you applied Doom this turn, gain Block 2 additional times.",[]
+Debilitate,necrobinder,Attack,Uncommon,1,"Deal 10 damage.
+Vulnerable and Weak are twice as effective against the enemy for the next 3 turns.",[]
+Debris,status,Status,Status,1,,"[""Exhaust""]"
+Debt,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, lose 10 Gold.","[""Unplayable""]"
+Decay,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, take 2 damage.","[""Unplayable""]"
+"Decisions, Decisions",regent,Skill,Rare,0,"Draw 3 cards.
+Choose a Skill in your Hand and play it 3 times.","[""Exhaust""]"
+Defend,defect,Skill,Basic,1,Gain 5 Block.,[]
+Defend,ironclad,Skill,Basic,1,Gain 5 Block.,[]
+Defend,necrobinder,Skill,Basic,1,Gain 5 Block.,[]
+Defend,regent,Skill,Basic,1,Gain 5 Block.,[]
+Defend,silent,Skill,Basic,1,Gain 5 Block.,[]
+Defile,necrobinder,Attack,Common,1,Deal 13 damage.,"[""Ethereal""]"
+Deflect,silent,Skill,Common,0,Gain 4 Block.,[]
+Defragment,defect,Power,Rare,1,Gain 1 Focus.,[]
+Defy,necrobinder,Skill,Common,1,"Gain 6 Block.
+Apply 1 Weak.","[""Ethereal""]"
+Delay,necrobinder,Skill,Uncommon,2,"Gain 11 Block.
+Next turn,
+gain [E].",[]
+Demesne,necrobinder,Power,Rare,3,"At the start of your turn, gain [E] and draw 1 additional card.","[""Ethereal""]"
+Demon Form,ironclad,Power,Rare,3,"At the start of your turn, gain 2 Strength.",[]
+Demonic Shield,ironclad,Skill,Uncommon,0,"Lose 1 HP.
+Give another player Block equal to your Block.","[""Exhaust""]"
+Devastate,regent,Attack,Uncommon,1,Deal 30 damage.,[]
+Devour Life,necrobinder,Power,Rare,1,"Whenever you play a Soul, Summon 1.",[]
+Dirge,necrobinder,Skill,Uncommon,-1,"Summon 3 X times.
+Add X Souls into your Draw Pile.","[""Exhaust""]"
+Discovery,colorless,Skill,Uncommon,1,Choose 1 of 3 random cards to add into your Hand. It's free to play this turn.,"[""Exhaust""]"
+Disintegration,token,Status,Status,,"At the end of your turn, take 6 damage.",[]
+Dismantle,ironclad,Attack,Uncommon,1,"Deal 8 damage.
+If the enemy is Vulnerable, hits twice.",[]
+Distraction,event,Skill,Event,1,Add a random Skill into your Hand. It's free to play this turn.,"[""Exhaust""]"
+Dodge and Roll,silent,Skill,Common,1,"Gain 4 Block.
+Next turn, gain 4 Block.",[]
+Dominate,ironclad,Skill,Uncommon,1,"Apply 1 Vulnerable.
+Gain 1 Strength for each Vulnerable on the enemy.","[""Exhaust""]"
+Double Energy,defect,Skill,Uncommon,1,Double your Energy.,"[""Exhaust""]"
+Doubt,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, gain 1 Weak.","[""Unplayable""]"
+Drain Power,necrobinder,Attack,Common,1,"Deal 10 damage.
+Upgrade 2 random cards in your Discard Pile.",[]
+Dramatic Entrance,colorless,Attack,Uncommon,0,Deal 11 damage to ALL enemies.,"[""Exhaust"", ""Innate""]"
+Dredge,necrobinder,Skill,Uncommon,1,Put 3 cards from your Discard Pile into your Hand.,"[""Exhaust""]"
+Drum of Battle,ironclad,Power,Uncommon,0,"Draw 2 cards.
+At the start of your turn, Exhaust the top card of your Draw Pile.",[]
+Dual Wield,event,Skill,Event,1,Choose an Attack or Power card. Add a copy of that card into your Hand.,[]
+Dualcast,defect,Skill,Basic,1,Evoke your rightmost Orb twice.,[]
+Dying Star,regent,Attack,Rare,1,Deal 9 damage to ALL enemies. ALL enemies lose 9 Strength this turn.,"[""Ethereal""]"
+Echo Form,defect,Power,Rare,3,The first card you play each turn is played an extra time.,"[""Ethereal""]"
+Echoing Slash,silent,Attack,Rare,1,"Deal 10 damage to ALL enemies.
+Repeat this effect for each enemy killed.",[]
+Eidolon,necrobinder,Skill,Rare,2,"Exhaust your Hand.
+If 9 cards were Exhausted this way, gain 1 Intangible.",[]
+End of Days,necrobinder,Skill,Rare,3,"Apply 29 Doom to ALL enemies.
+Kill enemies with at least as much Doom as HP.",[]
+Energy Surge,defect,Skill,Uncommon,1,ALL players gain [E][E].,"[""Exhaust""]"
+Enfeebling Touch,necrobinder,Skill,Uncommon,1,Enemy loses 8 Strength this turn.,"[""Ethereal""]"
+Enlightenment,event,Skill,Event,0,Reduce the cost of ALL cards in your Hand to 1 this turn.,"[""Exhaust""]"
+Enthralled,curse,Curse,Curse,2,"If this is in your Hand, it must be played before other cards.","[""Eternal""]"
+Entrench,event,Skill,Event,2,Double your Block.,[]
+Entropy,colorless,Power,Rare,1,"At the start of your turn, Transform 1 card in your Hand.",[]
+Envenom,silent,Power,Rare,2,"Whenever an Attack deals unblocked damage, apply 1 Poison.",[]
+Equilibrium,colorless,Skill,Uncommon,2,"Gain 13 Block.
+Retain your Hand this turn.",[]
+Eradicate,necrobinder,Attack,Rare,-1,Deal 11 damage X times.,"[""Retain""]"
+Escape Plan,silent,Skill,Uncommon,0,"Draw 1 card.
+If you draw a Skill, gain 3 Block.",[]
+Eternal Armor,colorless,Power,Rare,3,Gain 9 Plating.,[]
+Evil Eye,ironclad,Skill,Uncommon,1,"Gain 8 Block.
+Gain another 8 Block if you have Exhausted a card this turn.",[]
+Expect a Fight,ironclad,Skill,Uncommon,2,"Gain [E] for each Attack in your Hand.
+You cannot gain
+additional [E] this turn.",[]
+Expertise,silent,Skill,Uncommon,1,Draw cards until you have 6 in your Hand.,[]
+Expose,silent,Skill,Uncommon,0,"Remove all Artifact and Block from the enemy.
+Apply 2 Vulnerable.","[""Exhaust""]"
+Exterminate,event,Attack,Event,1,Deal 3 damage 4 times to ALL enemies.,[]
+Falling Star,regent,Attack,Basic,0,"Deal 8 damage.
+Apply 1 Weak.
+Apply 1 Vulnerable.",[]
+Fan of Knives,silent,Power,Rare,2,"Shivs now hit ALL enemies.
+Add 4 Shivs into your Hand.",[]
+Fasten,colorless,Power,Uncommon,1,Gain an additional 5 Block from Defend cards.,[]
+Fear,necrobinder,Attack,Common,1,"Deal 7 damage.
+Apply 1 Vulnerable.","[""Ethereal""]"
+Feed,ironclad,Attack,Rare,1,"Deal 10 damage.
+If Fatal, raise your Max HP by 3.","[""Exhaust""]"
+Feeding Frenzy,event,Skill,Event,0,Gain 5 Strength this turn.,[]
+Feel No Pain,ironclad,Power,Uncommon,1,"Whenever a card is Exhausted, gain 3 Block.",[]
+Feral,defect,Power,Uncommon,2,"The first time you play a
+0[E] Attack each turn,
+return it to your Hand.",[]
+Fetch,necrobinder,Attack,Uncommon,0,"Osty deals 3 damage.
+If this is the first time this card has been played this turn, draw 1 card.",[]
+Fiend Fire,ironclad,Attack,Rare,2,"Exhaust your Hand.
+Deal 7 damage for each card Exhausted.","[""Exhaust""]"
+Fight Me!,ironclad,Attack,Uncommon,2,"Deal 5 damage twice.
+Gain 3 Strength.
+The enemy gains 1 Strength.",[]
+Fight Through,defect,Skill,Uncommon,1,"Gain 13 Block.
+Add 2 Wounds into your Discard Pile.",[]
+Finesse,colorless,Skill,Uncommon,0,"Gain 4 Block.
+Draw 1 card.",[]
+Finisher,silent,Attack,Uncommon,1,Deal 6 damage for each Attack already played this turn.,[]
+Fisticuffs,colorless,Attack,Uncommon,1,"Deal 7 damage.
+Gain Block equal to damage dealt.",[]
+Flak Cannon,defect,Attack,Rare,2,"Exhaust ALL your Status cards.
+Deal 8 damage to a random enemy for each card Exhausted.",[]
+Flame Barrier,ironclad,Skill,Uncommon,2,"Gain 12 Block.
+Whenever you are attacked this turn, deal 4 damage back.",[]
+Flanking,silent,Skill,Uncommon,2,The enemy takes double attack damage from other players this turn.,[]
+Flash of Steel,colorless,Attack,Uncommon,0,"Deal 5 damage.
+Draw 1 card.",[]
+Flatten,necrobinder,Attack,Common,2,"Osty deals 12 damage.
+This card costs 0 [E] if Osty has attacked this turn.",[]
+Flechettes,silent,Attack,Uncommon,1,Deal 5 damage for each Skill in your Hand.,[]
+Flick-Flack,silent,Attack,Common,1,Deal 6 damage to ALL enemies.,"[""Sly""]"
+Focused Strike,defect,Attack,Common,1,"Deal 9 damage.
+Gain 1 Focus this turn.",[]
+Follow Through,silent,Attack,Common,1,"Deal 7 damage.
+If you have 5 or more other cards in your Hand, hits an additional time.",[]
+Folly,curse,Curse,Curse,,,"[""Eternal"", ""Ethereal"", ""Innate"", ""Unplayable""]"
+Footwork,silent,Power,Uncommon,1,Gain 2 Dexterity.,[]
+Forbidden Grimoire,necrobinder,Power,Ancient,2,"At the end of combat, you may remove a card from your Deck.","[""Eternal""]"
+Foregone Conclusion,regent,Skill,Rare,1,"Next turn, put 2 cards from your Draw Pile into your Hand.",[]
+Forgotten Ritual,ironclad,Skill,Uncommon,1,"If you Exhausted a card this turn, gain [E][E][E].","[""Exhaust""]"
+Frantic Escape,status,Status,Status,1,"Get farther away.
+Increase Sandpit by 1.
+Increase the cost of this card by 1.",[]
+Friendship,necrobinder,Power,Uncommon,1,"Lose 2 Strength.
+Gain [E] at the start of each turn.",[]
+FTL,defect,Attack,Uncommon,0,"Deal 5 damage.
+If you have played fewer than 3 cards this turn, draw 1 card.",[]
+Fuel,token,Skill,Token,0,"Gain [E].
+Draw 1 card.","[""Exhaust""]"
+Furnace,regent,Power,Uncommon,1,"At the start of your turn, Forge 4.",[]
+Fusion,defect,Skill,Uncommon,2,Channel 1 Plasma.,[]
+Gamma Blast,regent,Attack,Uncommon,0,"Deal 13 damage.
+Apply 2 Weak.
+Apply 2 Vulnerable.",[]
+Gang Up,colorless,Attack,Uncommon,1,"Deal 5 damage.
+Deals 5 additional damage for each time another player has attacked the enemy this turn.",[]
+Gather Light,regent,Skill,Common,1,"Gain 8 Block.
+Gain [S].",[]
+Genesis,regent,Power,Rare,2,"At the start of your turn, gain [S][S].",[]
+Genetic Algorithm,defect,Skill,Rare,1,"Gain 1 Block.
+Permanently increase this card's Block by 3.","[""Exhaust""]"
+Giant Rock,token,Attack,Token,1,Deal 16 damage.,[]
+Glacier,defect,Skill,Uncommon,2,"Gain 6 Block.
+Channel 2 Frost.",[]
+Glasswork,defect,Skill,Uncommon,1,"Gain 5 Block.
+Channel 1 Glass.",[]
+Glimmer,regent,Skill,Uncommon,1,"Draw 3 cards.
+Put 1 card from your Hand on top of your Draw Pile.",[]
+Glimpse Beyond,necrobinder,Skill,Rare,1,ALL players add 3 Souls into their Draw Pile.,"[""Exhaust""]"
+Glitterstream,regent,Skill,Common,2,"Gain 11 Block.
+Next turn, gain 5 Block.",[]
+Glow,regent,Skill,Common,1,"Gain [S].
+Draw 1 card.
+Next turn, draw 1 card.",[]
+Go for the Eyes,defect,Attack,Common,0,"Deal 3 damage.
+If the enemy intends to attack, apply 1 Weak.",[]
+Gold Axe,colorless,Attack,Rare,1,Deal damage equal to the number of cards played this combat.,[]
+Grand Finale,silent,Attack,Rare,0,Can only be played if there are no cards in your Draw Pile. Deal 60 damage to ALL enemies.,[]
+Grave Warden,necrobinder,Skill,Common,1,"Gain 8 Block.
+Add a Soul into your Draw Pile.",[]
+Graveblast,necrobinder,Attack,Common,1,"Deal 4 damage.
+Put a card from your Discard Pile into your Hand.","[""Exhaust""]"
+Greed,curse,Curse,Curse,,,"[""Eternal"", ""Unplayable""]"
+GUARDS!!!,regent,Skill,Rare,2,Transform any number of cards in your Hand into Minion Sacrifice.,"[""Exhaust""]"
+Guiding Star,regent,Attack,Common,1,"Deal 12 damage.
+Draw 2 cards.",[]
+Guilty,curse,Curse,Curse,,Removed from your Deck after 5 combats.,"[""Unplayable""]"
+Gunk Up,defect,Attack,Common,1,"Deal 4 damage 3 times.
+Add a Slimed into your Discard Pile.",[]
+Hailstorm,defect,Power,Uncommon,1,"At the end of your turn, if you have Frost, deal 6 damage to ALL enemies.",[]
+Hammer Time,regent,Power,Rare,2,"Whenever you Forge, all allies Forge as well.",[]
+Hand of Greed,colorless,Attack,Rare,2,"Deal 20 damage.
+If Fatal, gain 20 Gold.",[]
+Hand Trick,silent,Skill,Uncommon,1,"Gain 7 Block.
+Add Sly to a Skill in your Hand this turn.",[]
+Hang,necrobinder,Attack,Rare,1,"Deal 10 damage.
+Double the damage ALL Hang cards deal to this enemy.",[]
+Haunt,necrobinder,Power,Uncommon,1,"Whenever you play a Soul, a random enemy loses 6 HP.",[]
+Havoc,ironclad,Skill,Common,1,Play the top card of your Draw Pile and Exhaust it.,[]
+Haze,silent,Skill,Uncommon,3,Apply 4 Poison to ALL enemies.,"[""Sly""]"
+Headbutt,ironclad,Attack,Common,1,"Deal 9 damage.
+Put a card from your Discard Pile on top of your Draw Pile.",[]
+Heavenly Drill,regent,Attack,Rare,-1,"Deal 8 damage X times.
+Double X if it's 4 or more.",[]
+Hegemony,regent,Attack,Uncommon,2,"Deal 15 damage.
+Next turn, gain [E][E].",[]
+Heirloom Hammer,regent,Attack,Rare,2,"Deal 20 damage.
+Choose a Colorless card in your Hand. Add a copy of that card into your Hand.",[]
+Helix Drill,defect,Attack,Rare,0,Deal 3 damage for each [E] previously spent this turn.,[]
+Hello World,event,Power,Event,1,"At the start of your turn, add a random Common card into your Hand.",[]
+Hellraiser,ironclad,Power,Rare,2,"Whenever you draw a card containing “Strike”, it is played against a random enemy.",[]
+Hemokinesis,ironclad,Attack,Uncommon,1,"Lose 2 HP.
+Deal 15 damage.",[]
+Hidden Cache,regent,Skill,Common,1,"Gain [S].
+Next turn, gain [S][S][S].",[]
+Hidden Daggers,silent,Skill,Uncommon,0,"Discard 2 cards.
+Add 2 Shiv} into your Hand.",[]
+Hidden Gem,colorless,Skill,Rare,1,A random card without Replay in your Draw Pile gains Replay 2.,[]
+High Five,necrobinder,Attack,Uncommon,2,"Osty deals 11 damage
+and applies 2 Vulnerable
+to ALL enemies.",[]
+Hologram,defect,Skill,Common,1,"Gain 3 Block.
+Put a card from your Discard Pile into your Hand.","[""Exhaust""]"
+Hotfix,defect,Skill,Common,0,Gain 2 Focus this turn.,"[""Exhaust""]"
+Howl from Beyond,ironclad,Attack,Uncommon,3,"Deal 16 damage to ALL enemies.
+At the start of your turn, if this is in your Exhaust Pile, play it.",[]
+Huddle Up,colorless,Skill,Uncommon,1,ALL players draw 2 cards.,"[""Exhaust""]"
+Hyperbeam,defect,Attack,Rare,2,"Deal 26 damage to ALL enemies.
+Lose 3 Focus.",[]
+I Am Invincible,regent,Skill,Rare,1,"Gain 10 Block.
+At the end of your turn, if this is on top of your Draw Pile, play it.",[]
+Ice Lance,defect,Attack,Rare,3,"Deal 19 damage.
+Channel 3 Frost.",[]
+Ignition,defect,Skill,Rare,1,Another player Channels Plasma.,"[""Exhaust""]"
+Impatience,colorless,Skill,Uncommon,0,"If you have no Attacks in your Hand, draw 2 cards.",[]
+Impervious,ironclad,Skill,Rare,2,Gain 30 Block.,"[""Exhaust""]"
+Infection,status,Status,Status,,"At the end of your turn, if this is in your Hand, take 3 damage.","[""Unplayable""]"
+Infernal Blade,ironclad,Skill,Uncommon,1,Add a random Attack into your Hand. It's free to play this turn.,"[""Exhaust""]"
+Inferno,ironclad,Power,Uncommon,1,"At the start of your turn, lose 1 HP.
+Whenever you lose HP on your turn, deal 6 damage to ALL enemies.",[]
+Infinite Blades,silent,Power,Uncommon,1,"At the start of your turn, add 1 Shiv into your Hand.",[]
+Inflame,ironclad,Power,Uncommon,1,Gain 2 Strength.,[]
+Injury,curse,Curse,Curse,,,"[""Unplayable""]"
+Intercept,colorless,Skill,Uncommon,1,"Gain 9 Block.
+Redirect all incoming attacks that would be dealt to another player this turn to you.",[]
+Invoke,necrobinder,Skill,Common,1,"Next turn, Summon 2 and gain [E][E].",[]
+Iron Wave,ironclad,Attack,Common,1,"Gain 5 Block.
+Deal 5 damage.",[]
+Iteration,defect,Power,Uncommon,1,"The first time you draw a Status each turn, draw 2 cards.",[]
+Jack of All Trades,colorless,Skill,Uncommon,0,Add 1 random Colorless card into your Hand.,"[""Exhaust""]"
+Jackpot,colorless,Attack,Rare,3,"Deal 25 damage.
+Add 3 random 0[E] cards into your Hand.",[]
+Juggernaut,ironclad,Power,Rare,2,"Whenever you gain Block, deal 5 damage to a random enemy.",[]
+Juggling,ironclad,Power,Uncommon,1,Add a copy of the third Attack you play each turn into your Hand.,[]
+Kingly Kick,regent,Attack,Uncommon,4,"Deal 27 damage.
+Whenever you draw this card, reduce its cost by 1.",[]
+Kingly Punch,regent,Attack,Uncommon,1,"Deal 8 damage.
+Whenever you draw this card, increase its damage by 4 this combat.",[]
+Knife Trap,silent,Skill,Rare,2,Play every Shiv in your Exhaust Pile on the enemy.,[]
+Knockdown,colorless,Attack,Rare,3,"Deal 10 damage.
+The enemy takes double damage from other players this turn.",[]
+Knockout Blow,regent,Attack,Uncommon,3,"Deal 30 damage.
+If this kills an enemy, gain [S][S][S][S][S].",[]
+Know Thy Place,regent,Skill,Common,0,"Apply 1 Weak.
+Apply 1 Vulnerable.","[""Exhaust""]"
+Lantern Key,quest,Quest,Quest,,Unlocks a special event in the next Act.,"[""Unplayable""]"
+Largesse,regent,Skill,Uncommon,0,Another player adds 1 random Colorless card to their Hand.,[]
+Leading Strike,silent,Attack,Common,1,"Deal 3 damage.
+Add 2 Shivs into your Hand.",[]
+Leap,defect,Skill,Common,1,Gain 9 Block.,[]
+Leg Sweep,silent,Skill,Uncommon,2,"Apply 2 Weak.
+Gain 11 Block.",[]
+Legion of Bone,necrobinder,Skill,Uncommon,2,ALL players Summon 6.,"[""Exhaust""]"
+Lethality,necrobinder,Power,Uncommon,1,The first Attack each turn deals 50% additional damage.,"[""Ethereal""]"
+Lift,colorless,Skill,Uncommon,1,Give another player 11 Block.,[]
+Lightning Rod,defect,Skill,Common,1,"Gain 4 Block.
+At the start of the next 2 turns, Channel 1 Lightning.",[]
+Loop,defect,Power,Uncommon,1,"At the start of your turn, trigger the passive ability of your rightmost Orb.",[]
+Luminesce,token,Skill,Token,0,Gain [E][E].,"[""Exhaust"", ""Retain""]"
+Lunar Blast,regent,Attack,Uncommon,0,Deal 4 damage for each Skill already played this turn.,[]
+Machine Learning,defect,Power,Rare,1,"At the start of your turn, draw 1 additional card.",[]
+Mad Science,event,Attack,Event,1,"A custom card created during the Tinker Time event. You choose a card type (Attack, Skill, or Power) and a rider effect.",[]
+Make It So,regent,Attack,Rare,0,"Deal 6 damage.
+Every 3 Skills you play in a turn, put this into your Hand.",[]
+Malaise,silent,Skill,Rare,-1,Enemy loses X Strength. Apply X Weak.,"[""Exhaust""]"
+Mangle,ironclad,Attack,Rare,3,"Deal 15 damage.
+Enemy loses 10 Strength this turn.",[]
+Manifest Authority,regent,Skill,Uncommon,1,"Gain 7 Block.
+Add 1 random Colorless card into your Hand.",[]
+Master of Strategy,colorless,Skill,Rare,0,Draw 3 cards.,"[""Exhaust""]"
+Master Planner,silent,Power,Rare,2,"When you play a Skill, it gains Sly.",[]
+Maul,event,Attack,Ancient,1,"Deal 5 damage twice.
+Increase the damage of ALL Maul cards by 1 this combat.",[]
+Mayhem,colorless,Power,Rare,2,"At the start of your turn, play the top card of your Draw Pile.",[]
+Melancholy,necrobinder,Skill,Uncommon,3,"Gain 13 Block.
+Reduce this card's cost by [E] whenever ANYONE dies.",[]
+Memento Mori,silent,Attack,Uncommon,1,"Deal 9 damage.
+Deals 4 additional damage for each card discarded this turn.",[]
+Metamorphosis,event,Skill,Event,2,Add 3 random Attacks into your Draw Pile. They're free to play this combat.,"[""Exhaust""]"
+Meteor Shower,regent,Attack,Ancient,0,"Deal 14 damage to ALL enemies.
+Apply 2 Weak and Vulnerable to ALL enemies.",[]
+Meteor Strike,defect,Attack,Rare,5,"Deal 24 damage.
+Channel 3 Plasma.",[]
+Mimic,colorless,Skill,Rare,1,Gain Block equal to the Block on another player.,"[""Exhaust""]"
+Mind Blast,colorless,Attack,Uncommon,1,Deal damage equal to the number of cards in your Draw Pile.,"[""Innate""]"
+Mind Rot,token,Status,Status,,Draw 1 fewer card each turn.,[]
+Minion Dive Bomb,token,Attack,Token,0,Deal 13 damage.,"[""Exhaust""]"
+Minion Sacrifice,token,Skill,Token,0,Gain 9 Block.,"[""Exhaust""]"
+Minion Strike,token,Attack,Token,0,"Deal 6 damage.
+Draw 1 card.","[""Exhaust""]"
+Mirage,silent,Skill,Uncommon,1,Gain Block equal to Poison on ALL enemies.,"[""Exhaust""]"
+Misery,necrobinder,Attack,Rare,0,"Deal 7 damage.
+Apply any debuffs on the enemy to ALL other enemies.",[]
+Modded,defect,Skill,Rare,0,"Gain 1 Orb Slot.
+Draw 1 card. Increase this card's cost by 1.",[]
+Molten Fist,ironclad,Attack,Common,1,"Deal 10 damage.
+Double the enemy's Vulnerable.","[""Exhaust""]"
+Momentum Strike,defect,Attack,Common,1,"Deal 10 damage.
+Reduce this card's cost to 0 [E].",[]
+Monarch's Gaze,regent,Power,Rare,3,"Whenever you attack an enemy, it loses 1 Strength this turn.",[]
+Monologue,regent,Skill,Uncommon,0,"Whenever you play a card this turn, gain 1 Strength this turn.",[]
+Multi-Cast,defect,Skill,Rare,-1,Evoke your rightmost Orb X times.,[]
+Murder,silent,Attack,Rare,3,"Deal 1 damage.
+Deals 1 additional damage for each card drawn this combat.",[]
+Necro Mastery,necrobinder,Power,Rare,2,"Summon 5.
+Whenever Osty loses HP,
+ALL enemies lose that much HP as well.",[]
+Negative Pulse,necrobinder,Skill,Common,1,"Gain 5 Block.
+Apply 7 Doom to ALL enemies.",[]
+Neow's Fury,event,Attack,Ancient,1,"Deal 10 damage.
+Put 2 random cards from your Discard Pile into your Hand.","[""Exhaust""]"
+Neurosurge,necrobinder,Power,Rare,0,"Gain [E][E][E].
+Draw 2 cards.
+At the start of your turn, apply 3 Doom to yourself.",[]
+Neutralize,silent,Attack,Basic,0,"Deal 3 damage.
+Apply 1 Weak.",[]
+Neutron Aegis,regent,Power,Rare,1,Gain 8 Plating.,[]
+Nightmare,silent,Skill,Rare,3,"Choose a card.
+Next turn, add 3 copies of that card into your Hand.","[""Exhaust""]"
+No Escape,necrobinder,Skill,Uncommon,1,"Apply 10 Doom, plus an additional 5 Doom for every 10 Doom already on this enemy.
+(Apply 10 Doom)",[]
+Normality,curse,Curse,Curse,,You cannot play more than 3 cards this turn.,"[""Unplayable""]"
+Nostalgia,colorless,Power,Rare,1,The first Attack or Skill you play each turn is placed on top of your Draw Pile.,[]
+Not Yet,ironclad,Skill,Rare,2,Heal 10 HP.,"[""Exhaust""]"
+Noxious Fumes,silent,Power,Uncommon,1,"At the start of your turn, apply 2 Poison to ALL enemies.",[]
+Null,defect,Attack,Uncommon,2,"Deal 10 damage.
+Apply 2 Weak.
+Channel 1 Dark.",[]
+Oblivion,necrobinder,Skill,Rare,0,"Whenever you play a card this turn, apply 3 Doom to the enemy.",[]
+Offering,ironclad,Skill,Rare,0,"Lose 6 HP.
+Gain [E][E].
+Draw 3 cards.","[""Exhaust""]"
+Omnislice,colorless,Attack,Uncommon,0,"Deal 8 damage.
+Damage ALL other enemies equal to the damage dealt.",[]
+One-Two Punch,ironclad,Skill,Rare,1,"This turn, your next Attack is played an extra time.",[]
+Orbit,regent,Power,Uncommon,2,"Every [E][E][E][E] you spend,
+gain [E].",[]
+Outbreak,silent,Power,Uncommon,1,"Every 3 times you apply Poison, deal 11 damage to ALL enemies.",[]
+Outmaneuver,event,Skill,Event,1,"Next turn, gain [E][E].",[]
+Overclock,defect,Skill,Uncommon,0,"Draw 2 cards.
+Add a Burn into your Discard Pile.",[]
+Pact's End,ironclad,Attack,Rare,0,"Can only be played if you have 3 or more cards in your Exhaust Pile.
+Deal 17 damage to ALL enemies.",[]
+Pagestorm,necrobinder,Power,Uncommon,1,"Whenever you draw an Ethereal card, draw 1 card.",[]
+Pale Blue Dot,regent,Power,Uncommon,1,"If you play 5 or more cards in a turn, draw 1 card at the start of your next turn.",[]
+Panache,colorless,Power,Uncommon,0,"Every time you play 5 cards in a single turn, deal 10 damage to ALL enemies.",[]
+Panic Button,colorless,Skill,Uncommon,0,"Gain 30 Block.
+You cannot gain Block from cards for 2 turns.","[""Exhaust""]"
+Parry,regent,Power,Uncommon,1,"Whenever you play Sovereign Blade, gain 10 Block.",[]
+Parse,necrobinder,Skill,Uncommon,1,Draw 3 cards.,"[""Ethereal""]"
+Particle Wall,regent,Skill,Uncommon,0,"Gain 9 Block.
+Return this card to your Hand.",[]
+Patter,regent,Skill,Common,1,"Gain 9 Block.
+Gain 2 Vigor.",[]
+Peck,event,Attack,Event,1,Deal 2 damage 3 times.,[]
+Perfected Strike,ironclad,Attack,Common,2,"Deal 6 damage.
+Deals 2 additional damage for ALL your cards containing “Strike”.",[]
+Phantom Blades,silent,Power,Uncommon,1,"Shivs gain Retain.
+The first Shiv you play each turn deals 9 additional damage.",[]
+Photon Cut,regent,Attack,Common,1,"Deal 10 damage.
+Draw 1 card.
+Put 1 card from your Hand on top of your Draw Pile.",[]
+Piercing Wail,silent,Skill,Common,1,ALL enemies lose 6 Strength this turn.,"[""Exhaust""]"
+Pillage,ironclad,Attack,Uncommon,1,"Deal 6 damage.
+Draw cards until you draw a non-Attack card.",[]
+Pillar of Creation,regent,Power,Uncommon,1,"Whenever you create a card, gain 3 Block.",[]
+Pinpoint,silent,Attack,Uncommon,3,"Deal 15 damage.
+Costs 1 less [E] for each Skill played this turn.",[]
+Poisoned Stab,silent,Attack,Common,1,"Deal 6 damage.
+Apply 3 Poison.",[]
+Poke,necrobinder,Attack,Common,0,Osty deals 6 damage.,[]
+Pommel Strike,ironclad,Attack,Common,1,"Deal 9 damage.
+Draw 1 card.",[]
+Poor Sleep,curse,Curse,Curse,,,"[""Retain"", ""Unplayable""]"
+Pounce,silent,Attack,Uncommon,2,"Deal 12 damage.
+The next Skill you play costs 0 [E].",[]
+Precise Cut,silent,Attack,Uncommon,0,"Deal 13 damage.
+Deals 2 less damage for each other card in your Hand.",[]
+Predator,silent,Attack,Uncommon,2,"Deal 15 damage.
+Next turn, draw 2 cards.",[]
+Prep Time,colorless,Power,Uncommon,1,"At the start of your turn, gain 4 Vigor.",[]
+Prepared,silent,Skill,Common,0,"Draw 1 card.
+Discard 1 card.",[]
+Primal Force,ironclad,Skill,Rare,0,Transform all Attacks in your Hand into Giant Rock.,[]
+Production,colorless,Skill,Uncommon,0,Gain [E][E].,"[""Exhaust""]"
+Prolong,colorless,Skill,Uncommon,0,"Next turn, gain Block equal to your current Block.","[""Exhaust""]"
+Prophesize,regent,Skill,Uncommon,2,Draw 6 cards.,[]
+Protector,necrobinder,Attack,Ancient,1,"Osty deals 10 damage.
+Deals additional damage equal to Osty's Max HP.",[]
+Prowess,colorless,Power,Uncommon,1,"Gain 1 Strength.
+Gain 1 Dexterity.",[]
+Pull Aggro,necrobinder,Skill,Common,2,"Summon 4.
+Gain 7 Block.",[]
+Pull from Below,necrobinder,Attack,Uncommon,1,Deal 5 damage for each Ethereal card played this combat.,[]
+Purity,colorless,Skill,Uncommon,0,Exhaust up to 3 cards in your Hand.,"[""Exhaust"", ""Retain""]"
+Putrefy,necrobinder,Skill,Uncommon,1,"Apply 2 Weak.
+Apply 2 Vulnerable.","[""Exhaust""]"
+Pyre,ironclad,Power,Rare,2,Gain [E] at the start of each turn.,[]
+Quadcast,defect,Skill,Ancient,1,Evoke your rightmost Orb 4 times.,[]
+Quasar,regent,Skill,Uncommon,0,Choose 1 of 3 random Colorless cards to add into your Hand.,[]
+Radiate,regent,Attack,Uncommon,0,Deal 3 damage to ALL enemies for each [S] gained this turn.,[]
+Rage,ironclad,Skill,Uncommon,0,"Whenever you play an Attack this turn, gain 3 Block.",[]
+Rainbow,defect,Skill,Rare,2,"Channel 1 Lightning.
+Channel 1 Frost.
+Channel 1 Dark.","[""Exhaust""]"
+Rally,colorless,Skill,Rare,2,ALL players gain 12 Block.,[]
+Rampage,ironclad,Attack,Uncommon,1,"Deal 9 damage.
+Increase this card's damage by 5 this combat.",[]
+Rattle,necrobinder,Attack,Uncommon,1,"Osty deals 7 damage.
+Hits an additional time for each other time he has attacked this turn.",[]
+Reanimate,necrobinder,Skill,Rare,3,Summon 20.,"[""Exhaust""]"
+Reap,necrobinder,Attack,Common,3,Deal 27 damage.,"[""Retain""]"
+Reaper Form,necrobinder,Power,Rare,3,"Whenever Attacks deal damage, they also apply that much Doom.",[]
+Reave,necrobinder,Attack,Common,1,"Deal 9 damage.
+Add a Soul into your Draw Pile.",[]
+Reboot,defect,Skill,Rare,0,"Shuffle ALL your cards into your Draw Pile.
+Draw 4 cards.","[""Exhaust""]"
+Rebound,event,Attack,Event,1,"Deal 9 damage.
+Put the next card you play this turn on top of your Draw Pile.",[]
+Refine Blade,regent,Skill,Common,1,"Forge 9.
+Next turn, gain [E].",[]
+Reflect,regent,Skill,Uncommon,1,"Gain 17 Block.
+Blocked attack damage is reflected to your attacker this turn.",[]
+Reflex,silent,Skill,Uncommon,3,Draw 2 cards.,"[""Sly""]"
+Refract,defect,Attack,Uncommon,3,"Deal 9 damage twice.
+Channel 2 Glass.",[]
+Regret,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, lose 1 HP for each card in your Hand.","[""Unplayable""]"
+Relax,event,Skill,Ancient,3,"Gain 15 Block.
+Next turn, draw 2 cards and gain [E][E].","[""Exhaust""]"
+Rend,colorless,Attack,Rare,2,"Deal 15 damage.
+Deals 5 additional damage for each unique debuff on the enemy.",[]
+Resonance,regent,Skill,Uncommon,1,Gain 1 Strength. ALL enemies lose 1 Strength.,[]
+Restlessness,colorless,Skill,Uncommon,0,"If your Hand is empty, draw 2 cards and gain [E][E].","[""Retain""]"
+Ricochet,silent,Attack,Common,2,Deal 3 damage to a random enemy 4 times.,"[""Sly""]"
+Right Hand Hand,necrobinder,Attack,Uncommon,0,"Osty deals 4 damage.
+Whenever you play a card that costs [E][E] or more, return this to your Hand from the Discard Pile.",[]
+Rip and Tear,event,Attack,Event,1,Deal 7 damage to a random enemy twice.,[]
+Rocket Punch,defect,Attack,Uncommon,2,"Deal 13 damage.
+Draw 1 card.
+Whenever you create a Status, reduce this card's cost to 0 [E] until played.",[]
+Rolling Boulder,colorless,Power,Rare,3,"At the start of your turn, deal 5 damage to ALL enemies and increase this damage by 5.",[]
+Royal Gamble,regent,Skill,Uncommon,0,Gain 9 [S].,"[""Exhaust""]"
+Royalties,regent,Power,Rare,1,"At the end of combat, gain 30 Gold.",[]
+Rupture,ironclad,Power,Uncommon,1,"Whenever you lose HP on your turn, gain 1 Strength.",[]
+Sacrifice,necrobinder,Skill,Rare,1,"If Osty is alive, he dies and you gain Block equal to double his Max HP.","[""Retain""]"
+Salvo,colorless,Attack,Rare,1,"Deal 12 damage.
+Retain your Hand this turn.",[]
+Scavenge,defect,Skill,Uncommon,1,"Exhaust a card.
+Next turn, gain [E][E].",[]
+Scourge,necrobinder,Skill,Common,1,"Apply 13 Doom.
+Draw 1 card.",[]
+Scrape,defect,Attack,Uncommon,1,"Deal 7 damage.
+Draw 4 cards.
+Discard all cards drawn this way that do not cost 0 [E].",[]
+Scrawl,colorless,Skill,Rare,1,Draw cards until your Hand is full.,"[""Exhaust""]"
+Sculpting Strike,necrobinder,Attack,Common,1,"Deal 9 damage.
+Add Ethereal to a card in your Hand.",[]
+Seance,necrobinder,Skill,Rare,1,Transform a card in your Draw Pile into Soul.,"[""Ethereal""]"
+Second Wind,ironclad,Skill,Uncommon,1,Exhaust all non-Attack cards in your Hand. Gain 5 Block for each card Exhausted.,[]
+Secret Technique,colorless,Skill,Rare,0,Put a Skill from your Draw Pile into your Hand.,"[""Exhaust""]"
+Secret Weapon,colorless,Skill,Rare,0,Put an Attack from your Draw Pile into your Hand.,"[""Exhaust""]"
+Seeker Strike,colorless,Attack,Uncommon,1,"Deal 9 damage.
+Choose 1 of 3 cards in your Draw Pile to add into your Hand.",[]
+Seeking Edge,regent,Power,Rare,1,"Forge 7.
+Sovereign Blade now deals damage to ALL enemies.",[]
+Sentry Mode,necrobinder,Power,Rare,2,"At the start of your turn, add 1 Sweeping Gaze into your Hand.",[]
+Serpent Form,silent,Power,Rare,3,"Whenever you play a card, deal 4 damage to a random enemy.",[]
+Setup Strike,ironclad,Attack,Common,1,"Deal 7 damage.
+Gain 2 Strength this turn.",[]
+Seven Stars,regent,Attack,Rare,2,Deal 7 damage to ALL enemies 7 times.,[]
+Severance,necrobinder,Attack,Uncommon,2,"Deal 13 damage.
+Add a Soul into your Draw Pile, Hand, and Discard Pile.",[]
+Shadow Shield,defect,Skill,Uncommon,2,"Gain 11 Block.
+Channel 1 Dark.",[]
+Shadow Step,silent,Skill,Rare,1,"Discard your Hand.
+Next turn, Attacks deal double damage.",[]
+Shadowmeld,silent,Skill,Rare,1,Double your Block gain this turn.,[]
+Shame,curse,Curse,Curse,,"At the end of your turn, if this is in your Hand, gain 1 Frail.","[""Unplayable""]"
+Shared Fate,necrobinder,Skill,Rare,0,"Lose 2 Strength.
+Enemy loses 2 Strength.","[""Exhaust""]"
+Shatter,defect,Attack,Rare,1,"Deal 11 damage to ALL enemies.
+Evoke all of your Orbs.",[]
+Shining Strike,regent,Attack,Uncommon,1,"Deal 8 damage.
+Gain [S][S].
+Put this card on top of your Draw Pile.",[]
+Shiv,token,Attack,Token,0,Deal 4 damage.,"[""Exhaust""]"
+Shockwave,colorless,Skill,Uncommon,2,Apply 3 Weak and Vulnerable to ALL enemies.,"[""Exhaust""]"
+Shroud,necrobinder,Power,Uncommon,1,"Whenever you apply Doom, gain 2 Block.",[]
+Shrug It Off,ironclad,Skill,Common,1,"Gain 8 Block.
+Draw 1 card.",[]
+Sic 'Em,necrobinder,Attack,Uncommon,1,"Osty deals 5 damage.
+Whenever Osty hits this enemy this turn, Summon 2.",[]
+Signal Boost,defect,Skill,Rare,1,The next Power you play is played an additional time.,"[""Exhaust""]"
+Skewer,silent,Attack,Uncommon,-1,Deal 8 damage X times.,[]
+Skim,defect,Skill,Uncommon,1,Draw 3 cards.,[]
+Sleight of Flesh,necrobinder,Power,Uncommon,2,"Whenever you apply a debuff to an enemy, they take 9 damage.",[]
+Slice,silent,Attack,Common,0,Deal 6 damage.,[]
+Slimed,status,Status,Status,1,Draw 1 card.,"[""Exhaust""]"
+Sloth,token,Status,Status,,You cannot play more than 3 cards each turn.,[]
+Smokestack,defect,Power,Uncommon,1,"Whenever you create a Status, deal 5 damage to ALL enemies.",[]
+Snakebite,silent,Skill,Common,2,Apply 7 Poison.,"[""Retain""]"
+Snap,necrobinder,Attack,Common,1,"Osty deals 7 damage.
+Add Retain to a card in your Hand.",[]
+Sneaky,silent,Power,Rare,2,"Whenever another player attacks an enemy, gain 1 Block.","[""Sly""]"
+Solar Strike,regent,Attack,Common,1,"Deal 9 damage.
+Gain [S].",[]
+Soot,status,Status,Status,,,"[""Unplayable""]"
+Soul,token,Skill,Token,0,Draw 2 cards.,"[""Exhaust""]"
+Soul Storm,necrobinder,Attack,Rare,1,"Deal 9 damage.
+Deals 2 additional damage for each Soul in your Exhaust Pile.",[]
+Sovereign Blade,token,Attack,Token,2,Deal 10 damage.,"[""Retain""]"
+Sow,necrobinder,Attack,Common,1,Deal 8 damage to ALL enemies.,"[""Retain""]"
+Spectrum Shift,regent,Power,Uncommon,2,"At the start of your turn, add 1 random Colorless card into your Hand.",[]
+Speedster,silent,Power,Uncommon,2,"Whenever you draw a card during your turn, deal 2 damage to ALL enemies.",[]
+Spinner,defect,Power,Rare,1,"At the start of your turn, Channel 1 Glass.",[]
+Spirit of Ash,necrobinder,Power,Rare,1,"Whenever you play an Ethereal card, gain 4 Block.",[]
+Spite,ironclad,Attack,Uncommon,0,"Deal 5 damage.
+If you lost HP this turn,
+hits 2 times.",[]
+Splash,colorless,Skill,Uncommon,1,Choose 1 of 3 random Attacks from another character to add into your Hand. It's free to play this turn.,[]
+Spoils Map,quest,Quest,Quest,,Marks a site of 600 extra Gold in the next Act.,"[""Unplayable""]"
+Spoils of Battle,regent,Skill,Common,1,"Forge 5.
+Draw 2 cards.",[]
+Spore Mind,curse,Curse,Curse,1,,"[""Exhaust""]"
+Spur,necrobinder,Skill,Uncommon,1,"Summon 3.
+Osty heals 5 HP.","[""Retain""]"
+Squash,event,Attack,Event,1,"Deal 10 damage.
+Apply 2 Vulnerable.",[]
+Squeeze,necrobinder,Attack,Rare,3,"Osty deals 25 damage.
+Deals 5 additional damage for ALL your other Osty Attacks.",[]
+Stack,event,Skill,Event,1,Gain Block equal to the number of cards in your Discard Pile.,[]
+Stampede,ironclad,Power,Uncommon,2,"At the end of your turn, 1 random Attack in your Hand is played against a random enemy.",[]
+Stardust,regent,Attack,Uncommon,0,Deal 5 damage to a random enemy X times.,[]
+Stoke,ironclad,Skill,Rare,1,"Exhaust your Hand.
+Add 1 random card into your Hand for each card Exhausted.",[]
+Stomp,ironclad,Attack,Uncommon,3,"Deal 12 damage to ALL enemies.
+Costs 1 less [E] for each Attack played this turn.",[]
+Stone Armor,ironclad,Power,Uncommon,1,Gain 4 Plating.,[]
+Storm,defect,Power,Uncommon,1,"Whenever you play a Power, Channel 1 Lightning.",[]
+Storm of Steel,silent,Skill,Rare,1,"Discard your Hand.
+Add 1 Shiv into your Hand for each card discarded.",[]
+Strangle,silent,Attack,Uncommon,1,"Deal 8 damage.
+Whenever you play a card this turn, the enemy loses 2 HP.",[]
+Stratagem,colorless,Power,Uncommon,1,"Whenever you shuffle your Draw Pile, choose a card from it to put into your Hand.",[]
+Strike,defect,Attack,Basic,1,Deal 6 damage.,[]
+Strike,ironclad,Attack,Basic,1,Deal 6 damage.,[]
+Strike,necrobinder,Attack,Basic,1,Deal 6 damage.,[]
+Strike,regent,Attack,Basic,1,Deal 6 damage.,[]
+Strike,silent,Attack,Basic,1,Deal 6 damage.,[]
+Subroutine,defect,Power,Uncommon,1,"Whenever you play a Power, gain [E].",[]
+Sucker Punch,silent,Attack,Common,1,"Deal 8 damage.
+Apply 1 Weak.",[]
+Summon Forth,regent,Skill,Uncommon,1,"Forge 8.
+Put Sovereign Blade into your Hand from anywhere.",[]
+Sunder,defect,Attack,Uncommon,3,"Deal 24 damage.
+If this kills an enemy, gain [E][E][E].",[]
+Supercritical,defect,Skill,Rare,0,Gain [E][E][E][E].,"[""Exhaust""]"
+Supermassive,regent,Attack,Uncommon,1,"Deal 5 damage.
+Deals 3 additional damage for each card you created this combat.",[]
+Suppress,silent,Attack,Ancient,0,"Deal 11 damage.
+Apply 3 Weak.","[""Innate""]"
+Survivor,silent,Skill,Basic,1,"Gain 8 Block.
+Discard 1 card.",[]
+Sweeping Beam,defect,Attack,Common,1,"Deal 6 damage to ALL enemies.
+Draw 1 card.",[]
+Sweeping Gaze,token,Attack,Token,0,Osty deals 10 damage to a random enemy.,"[""Ethereal"", ""Exhaust""]"
+Sword Boomerang,ironclad,Attack,Common,1,Deal 3 damage to a random enemy 3 times.,[]
+Sword Sage,regent,Power,Rare,2,Sovereign Blade now hits an additional time.,[]
+Synchronize,defect,Skill,Uncommon,1,Gain 2 Focus this turn for each unique Orb you have.,"[""Exhaust""]"
+Synthesis,defect,Attack,Uncommon,2,"Deal 12 damage.
+The next Power you play costs 0 [E].",[]
+Tactician,silent,Skill,Uncommon,3,Gain [E].,"[""Sly""]"
+Tag Team,colorless,Attack,Uncommon,2,"Deal 11 damage.
+The next Attack another player plays on the enemy is played an extra time.",[]
+Tank,ironclad,Power,Rare,1,"Take double damage from enemies.
+Allies take half damage from enemies.",[]
+Taunt,ironclad,Skill,Uncommon,1,"Gain 7 Block.
+Apply 1 Vulnerable.",[]
+Tear Asunder,ironclad,Attack,Rare,2,"Deal 5 damage.
+Hits an additional time for each time you lost HP this combat.",[]
+Tempest,defect,Skill,Uncommon,-1,Channel X Lightning.,[]
+Terraforming,regent,Skill,Uncommon,1,Gain 6 Vigor.,[]
+Tesla Coil,defect,Attack,Uncommon,0,"Deal 3 damage.
+Trigger all Lightning against the enemy.",[]
+The Bomb,colorless,Skill,Uncommon,2,"At the end of 3 turns, deal 40 damage to ALL enemies.",[]
+The Gambit,colorless,Skill,Rare,0,"Gain 50 Block.
+If you take unblocked attack damage this combat, die.",[]
+The Hunt,silent,Attack,Rare,1,"Deal 10 damage.
+If Fatal, gain an additional card reward.","[""Exhaust""]"
+The Scythe,necrobinder,Attack,Rare,2,"Deal 13 damage.
+Permanently increase this card's damage by 3.","[""Exhaust""]"
+The Sealed Throne,regent,Power,Ancient,1,"Whenever you play a card, gain [S].",[]
+The Smith,regent,Skill,Rare,1,Forge 30.,[]
+Thinking Ahead,colorless,Skill,Uncommon,0,"Draw 2 cards.
+Put 1 card from your Hand on top of your Draw Pile.","[""Exhaust""]"
+Thrash,ironclad,Attack,Rare,1,"Deal 4 damage twice.
+Exhaust a random Attack in your Hand and add its damage to this card.",[]
+Thrumming Hatchet,colorless,Attack,Uncommon,1,"Deal 11 damage.
+At the start of your next turn, return this to your Hand.",[]
+Thunder,defect,Power,Uncommon,1,"Whenever you Evoke Lightning, deal 6 damage to each enemy hit.",[]
+Thunderclap,ironclad,Attack,Common,1,Deal 4 damage and apply 1 Vulnerable to ALL enemies.,[]
+Time's Up,necrobinder,Attack,Rare,2,"Deal damage equal to the enemy's Doom.
+(Deals 0 damage)","[""Exhaust""]"
+Tools of the Trade,silent,Power,Rare,1,"At the start of your turn, draw 1 card and discard 1 card.",[]
+Toric Toughness,event,Skill,Event,2,"Gain 5 Block.
+Gain 5 Block at the start of the next 2 turns.",[]
+Toxic,status,Status,Status,1,"At the end of your turn, if this is in your Hand, take 5 damage.","[""Exhaust""]"
+Tracking,silent,Power,Rare,2,Weak enemies take double damage from Attacks.,[]
+Transfigure,necrobinder,Skill,Rare,1,"Add Replay to a card in your Hand.
+It costs an extra [E].","[""Exhaust""]"
+Trash to Treasure,defect,Power,Rare,1,"Whenever you create a Status, Channel 1 random Orb.",[]
+Tremble,ironclad,Skill,Common,1,Apply 3 Vulnerable.,"[""Exhaust""]"
+True Grit,ironclad,Skill,Common,1,"Gain 7 Block.
+Exhaust 1 card at random.",[]
+TURBO,defect,Skill,Common,0,"Gain [E][E].
+Add a Void into your Discard Pile.",[]
+Twin Strike,ironclad,Attack,Common,1,Deal 5 damage twice.,[]
+Tyranny,regent,Power,Rare,1,"At the start of your turn, draw 1 card and Exhaust 1 card from your Hand.",[]
+Ultimate Defend,colorless,Skill,Uncommon,1,Gain 11 Block.,[]
+Ultimate Strike,colorless,Attack,Uncommon,1,Deal 14 damage.,[]
+Undeath,necrobinder,Skill,Rare,0,"Gain 7 Block.
+Add a copy of this card into your Discard Pile.",[]
+Unleash,necrobinder,Attack,Basic,1,"Osty deals 6 damage.
+Deals additional damage equal to Osty's current HP.",[]
+Unmovable,ironclad,Power,Rare,2,"The first time you gain Block from a card each turn, double the amount gained.",[]
+Unrelenting,ironclad,Attack,Uncommon,2,"Deal 12 damage.
+The next Attack you play costs 0 [E].",[]
+Untouchable,silent,Skill,Common,2,Gain 6 Block.,"[""Sly""]"
+Up My Sleeve,silent,Skill,Uncommon,2,"Add 3 Shivs into your Hand.
+Reduce this card's cost by 1.",[]
+Uppercut,ironclad,Attack,Uncommon,2,"Deal 13 damage.
+Apply 1 Weak.
+Apply 1 Vulnerable.",[]
+Uproar,defect,Attack,Common,2,"Deal 5 damage twice.
+Play a random Attack from your Draw Pile.",[]
+Veilpiercer,necrobinder,Attack,Uncommon,1,"Deal 10 damage.
+The next Ethereal card you play costs 0 [E].",[]
+Venerate,regent,Skill,Basic,1,Gain [S][S].,[]
+Vicious,ironclad,Power,Uncommon,1,"Whenever you apply Vulnerable, draw 1 card.",[]
+Void,status,Status,Status,,"Whenever you draw this card, lose [E].","[""Ethereal"", ""Unplayable""]"
+Void Form,regent,Power,Rare,3,"End your turn.
+The first 2 cards you play each turn are free to play.","[""Ethereal""]"
+Volley,colorless,Attack,Uncommon,-1,Deal 10 damage to a random enemy X times.,[]
+Voltaic,defect,Skill,Rare,3,Channel Lightning equal to the Lightning already Channeled this combat.,"[""Exhaust""]"
+Waste Away,token,Status,Status,,Gain 1 less [E] per turn.,[]
+Well-Laid Plans,silent,Power,Uncommon,1,"At the end of your turn, Retain up to 1 card.",[]
+Whirlwind,ironclad,Attack,Uncommon,-1,Deal 5 damage to ALL enemies X times.,[]
+Whistle,event,Attack,Ancient,3,"Deal 33 damage.
+Stun the enemy.","[""Exhaust""]"
+White Noise,defect,Skill,Uncommon,1,Add a random Power into your Hand. It's free to play this turn.,"[""Exhaust""]"
+Wish,event,Skill,Ancient,0,Put a card from your Draw Pile into your Hand.,"[""Exhaust""]"
+Wisp,necrobinder,Skill,Common,0,Gain [E].,"[""Exhaust""]"
+Wound,status,Status,Status,,,"[""Unplayable""]"
+Wraith Form,silent,Power,Ancient,3,"Gain 2 Intangible.
+At the start of your turn, lose 1 Dexterity.",[]
+Writhe,curse,Curse,Curse,,,"[""Innate"", ""Unplayable""]"
+Wrought in War,regent,Attack,Common,1,"Deal 7 damage.
+Forge 7.",[]
+Zap,defect,Skill,Basic,1,Channel 1 Lightning.,[]
