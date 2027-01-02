@@ -45,6 +45,20 @@ Marc asked: wrists that don't break, arms that don't bend in non-human ways, no 
 - viewer.js: the animation player skips joints whose recorded value did not change, so corrections piled up on them. `f.clean` puts them back first. Any page that plays clips and then corrects joints needs this.
 - gear.js `human`: puts a hand on its grip with a real arm (elbow folds one way, the forearm carries the turn, the wrist stays in range) and stays near the recording. `G.solve` solves a whole move as one motion, once, on first use, because frame by frame the elbow jumped between two good answers.
 - Guns: the barrel is level in the recorded aim (`G.level`), the hands follow. `RELOAD` is the path of the left hand over the gun, with a small energy cell as the magazine.
-- Hammer: `G.ATTACKS` lists Yola's bat swing (Home run), chop (Overhead) and low slash (Side slash). The path is read from the normal-sized figure, where both hands really hold the handle, and fitted to Dave's short arms and belly by `node rig-tools/swings.js`, which writes `rig-viewer/gear/swings.json`. Run it again after changing an attack or Dave's hold.
+- Hammer: `G.ATTACKS` lists the attacks (see the next part). The path is read from the normal-sized figure, where both hands really hold the handle, and fitted to Dave's short arms and belly by `node rig-tools/swings.js`, which writes `rig-viewer/gear/swings.json`. Run it again after changing an attack or Dave's hold.
 - Marc punches with Yola's boxing moves (already left-handed) and swings the blade with two mirrored Mixamo axe moves. The Quaternius sword and punch moves jump and twist the forearm too far, so they are no longer on the buttons.
 - hold.py: gun grips lean forward (`GUN.up`), the trigger finger is searched for, Aaron's left hand has its own hold for aiming, and his forehead has no painted goggles left under the real ones.
+
+## January 2, every swing, a robot to hit, and robots that move
+
+Marc said: the walk looked sassy, Dave still went through himself, the hammer hit nothing, his body bent too low, "let me pick which looks best".
+
+- Walk `Quaternius|q_Walk_Loop`, run `Mixamo|m_run_plain` for everybody. The old ones tipped the hips 10 to 17 degrees, these 5 to 6. Aiming on the move = those legs with the aiming arms on top (`G.layer`).
+- **Dave has 21 numbered hammer attacks** (`SWINGS`, `G.ATTACKS`) until Marc picks. 1 Ground slam, 2 360 jump slam, 10 Power slash, 11 Slash combo and 13 Wide swing are his own clips from Wedding Quest's Rig Lab (`riglab/drafts.glb`), brought over by `moves-add.py`. Clips where the right hand is on top are mirrored, because Dave holds his left on top.
+- `G.tall`: his belly is too big to fold over. Hips and back stay near upright, and he looks at the target instead of the floor.
+- `G.bake`, run by `node rig-tools/swings.js [names]` (about 5 minutes for all, 40 seconds for up to four): the whole swing from ready to ready, kept out of his real body (`G.makeShell`, 300 balls made from the skin). `BLOW` says how high the blow lands; without it the solver quietly tipped the hammer upright to spare the wrists and it swung over everything. The handle may lie slanted across the palm, 28 degrees, like a real grip.
+- `node rig-tools/clipping.js 'dave|0|Dave|Overhead;...'` or `'aaron|0|*'`: centimetres of weapon and arms inside the real skin. Use this, not an egg shape: the egg missed 20 cm.
+- `node rig-tools/shells.js`: the same balls for all other figures (`gear/shells.json`), so their weapons and arms stay out too (`outOf`, `keepOut`).
+- viewer.js: a Sentinel stands where the blow lands (`blowsOf`), is knocked back, and the picture holds still for 0.07 seconds on contact.
+- `python3 -I rig-tools/robots.py <PC weapons> <his robots' Blender folder> <work folder> rig-viewer/models/marc.glb`: puts Marc's seven robots on the heroes' skeleton, so every clip fits them. Only in the viewer so far; the street game still shows them standing still.
+- Nothing by other people goes in this public repository: `moves.glb` and `mixamo.glb` stay out.

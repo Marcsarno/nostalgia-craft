@@ -33,12 +33,13 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 ## Maple Street (street-test, January 1)
 - Goal: five levels in about an hour, won with about 25% health left. This is level one: 64 by 44 hexes, fog, sleeping guards, three towers, wreck any two. Each hero has his own move. Knocked down once: a friend helps him up for 1 point; twice: 2 points, back at 25%; third time he is out.
 - Bots on the current numbers: regular won 20 of 22, usually 9 to 20 rounds, about half health left; sharp won 6 of 6, about 55% left. So it is still easier than the 25% goal. Knobs in engine.js: hitX (1.35 in town), fitHigh, fitLow.
-- Robots are Marc's seven. They carry his modular weapons (see rig-tools/README.md), the simpler set on phones. Robots are not animated.
+- Robots are Marc's seven. They carry his modular weapons (see rig-tools/README.md), the simpler set on phones. In the rig viewer they have skeletons and moves (rig-tools/robots.py); in the street game they still stand still.
 
 ## Class kits (class-kits, January 1): proposed, not locked in, not in the game
 - cards.js holds all four kits, the cut cards and team-up ideas. Marc marks each Keep, Change or Cut on the private page and pastes his picks.
 - His rules: every kit fun on its own, no "marking a target", Chris easiest, others can be more complex, a mix of basics and interesting cards, deck not too big or small. Recipe: 12 cards, 6 basic, 4 special, 1 heal, 1 big, plus one own move every round and the save rule.
 - Heroes get their own weapons, made by Marc. Never put the robots' weapons on them.
+- His level kit (January 2): Levels-Complete.zip in his Dropbox, 122 models in a light and a full version (homes, roads, cars, pool, bowling alley, factory, warehouse, server room), 28 with a breaking version. He said it is fine to fill gaps, match colors and fix sizes. Not used in a map yet.
 - His hero weapons are in the street game and the rig viewer since January 2 (see rig-tools/README.md). In the street game they only change the look; Dave always holds the hammer and Marc the fist. The kits page was changed to fit them: Dave's shield cards became Brace and Boomstick, Marc got Hot Blade and Full Charge. All untested, waiting for his picks.
 - He wants breakable environments; another AI makes levels from level-kit/.
 

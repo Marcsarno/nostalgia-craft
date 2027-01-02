@@ -13,6 +13,7 @@ button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#fff
 [hidden]{display:none!important}button[aria-pressed=true]{background:#e8622c;color:#fff;font-weight:600}
 :focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 .row{display:flex;gap:6px;flex-wrap:wrap}.row>button{flex:1 1 auto}
+header select{width:auto;max-width:130px;background:#55425f;border:0;color:#fff}header select.on{background:#e8622c}
 header .row{flex:1 1 260px}header button{background:#55425f}
 #view{position:relative;overflow:hidden;touch-action:none}#view canvas{display:block;position:absolute;inset:0}
 #tag{position:absolute;left:12px;right:12px;bottom:10px;font-size:14px;pointer-events:none}
@@ -27,11 +28,11 @@ dl{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;margin:0;font-s
 @media(max-width:760px){body{grid-template:auto minmax(0,1fr) 42%/minmax(0,1fr)}header{padding:6px 10px}h1{display:none}header button{padding:0 8px}aside{padding:10px 12px 24px;gap:12px}}
 @media(max-height:500px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 270px}h1{display:none}header{padding:4px 10px}}
 </style></head><body>
-<header><h1>Uprising rig viewer</h1><div class="row" id="who" role="group" aria-label="Hero"></div></header>
+<header><h1>Uprising rig viewer</h1><div class="row" id="who" role="group" aria-label="Hero"></div><select id="bot" aria-label="Robots"></select></header>
 <div id="view"><div id="wait" role="status">Loading the heroes…</div><div id="tag"></div></div>
 <aside>
 <section><h2>Weapon</h2><div class="row" id="gear"></div><div class="row" id="suits" style="margin-top:6px"></div><div class="row" style="margin-top:6px"><button id="goggles" hidden>Put goggles down</button></div></section>
-<section><h2>Move</h2><div class="row" id="quick"></div><p style="height:8px"></p><label class="small" for="move">All moves</label><select id="move"></select></section>
+<section><h2>Move</h2><div class="row"><button id="target" aria-pressed="true">Robot to hit</button></div><p style="height:8px"></p><div class="row" id="quick"></div><p style="height:8px"></p><label class="small" for="move">All moves</label><select id="move"></select></section>
 <section><h2>Show</h2><div class="row" id="show"></div><div class="row" style="margin-top:6px"><button id="mate" aria-pressed="false">Mixamo figure alongside</button></div></section>
 <section id="wb"><h2><label for="joint">Weights of one joint</label></h2><select id="joint"></select><p class="small">Red follows the joint fully, blue not at all.</p></section>
 <section><h2>Look from</h2><div class="row" id="cam"></div></section>
