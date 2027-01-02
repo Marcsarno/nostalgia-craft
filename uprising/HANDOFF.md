@@ -36,6 +36,7 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 - Boards are drawn fresh from a seed, graded for cover, sightlines and routes, then improved (maps.js). tools/maps.js prints the grades.
 - Tests: tools/check.js (rules), tools/smart.js (robots in staged situations), tools/balance.js 16 average (whole runs), tools/trial.sh (one level at a time).
 - Computer-played runs: average won 11 of 16 with 38% health left; sloppy 1 of 12, level one 62% left; sharp 12 of 12 with 60%. People have not played it yet.
+- First play by Marc (January 2): hard, controls clunky, and he couldn't tell that attacks run up. Since then: tap a robot first and the cards that can hit it lift up with the real damage; a card shows every run-up; an attack can take a walk first by itself (2 actions); the camera frames the robots that matter; the computer friends play sharp. One sloppy player with three sharp friends: 14 of 16, 47% left (was 12 of 16, 33%, with average friends).
 - Animations are with another AI. New clips go in the MOVES table of tools/bake.js. The baked .moves files and source clips are not in this public repo.
 - Not built: playing from four devices. The screen is ready for it (every plan is a shared list of actions); it needs a small relay.
 
