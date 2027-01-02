@@ -1,0 +1,815 @@
+{
+ "heroes": {
+  "dave": {
+   "name": "Dave",
+   "cls": "Bulwark",
+   "hp": 52,
+   "color": "#f0a030",
+   "own": "throw",
+   "meter": "Rage",
+   "about": "The wall that hits back. Every hit he takes makes his next attack stronger."
+  },
+  "aaron": {
+   "name": "Aaron",
+   "cls": "Override",
+   "hp": 38,
+   "color": "#35c4ae",
+   "own": "drone",
+   "meter": "Drones",
+   "about": "Keeps drones in the air, then spends them to shoot, shield or blow things up."
+  },
+  "chris": {
+   "name": "Chris",
+   "cls": "Tracker",
+   "hp": 40,
+   "color": "#a5c84a",
+   "own": "snap",
+   "meter": "",
+   "about": "The sniper. Point at a robot, bigger bang. A free shot every round."
+  },
+  "marc": {
+   "name": "Marc",
+   "cls": "Anchor",
+   "hp": 46,
+   "color": "#5b9df0",
+   "own": "grab",
+   "meter": "Spirit",
+   "about": "One arm, three weapons: a fist that grabs, a blade that heats up, a cannon that charges."
+  }
+ },
+ "cards": {
+  "throw": {
+   "hero": "dave",
+   "own": 1,
+   "name": "Throw",
+   "pts": 1,
+   "kind": "hit",
+   "v": 3,
+   "slam": 8,
+   "push": 4,
+   "gear": "Hammer",
+   "text": "Throw a robot 4 hexes. {v} damage, and {slam} more to it and whatever it hits.",
+   "id": "throw"
+  },
+  "drone": {
+   "hero": "aaron",
+   "own": 1,
+   "name": "Drone",
+   "pts": 0,
+   "kind": "spot",
+   "v": 4,
+   "gear": "Drone",
+   "text": "Put up a drone, two at most. Each round it shoots the nearest robot for {v}.",
+   "id": "drone",
+   "range": 6
+  },
+  "snap": {
+   "hero": "chris",
+   "own": 1,
+   "name": "Snap Shot",
+   "pts": 0,
+   "kind": "shot",
+   "v": 4,
+   "gear": "Rifle",
+   "text": "{v} damage. Wreck the robot and you get another shot.",
+   "id": "snap",
+   "range": 9
+  },
+  "grab": {
+   "hero": "marc",
+   "own": 1,
+   "name": "Grab",
+   "pts": 1,
+   "kind": "any",
+   "v": 4,
+   "gear": "Fist",
+   "text": "Pull a robot or a friend to your side. Robots take {v}, friends get {v} block.",
+   "id": "grab",
+   "range": 6
+  },
+  "swing": {
+   "hero": "dave",
+   "name": "Hammer Swing",
+   "pts": 1,
+   "kind": "hit",
+   "v": 9,
+   "gear": "Hammer",
+   "text": "{v} damage.",
+   "id": "swing",
+   "n": 2,
+   "sort": "hit",
+   "plus": {
+    "v": 11,
+    "push": 2,
+    "text": "{v} damage, and it flies back 2."
+   }
+  },
+  "brace": {
+   "hero": "dave",
+   "name": "Brace",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Leg braces",
+   "text": "Block {block}.",
+   "id": "brace",
+   "n": 2,
+   "sort": "safe",
+   "plus": {
+    "block": 9,
+    "share": 5,
+    "text": "Block {block}. Friends beside you block {share}."
+   },
+   "block": 8
+  },
+  "come": {
+   "hero": "dave",
+   "name": "Come Get Me",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Hammer",
+   "text": "Block {block}. Robots within 8 come after you instead of your friends.",
+   "id": "come",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "block": 15
+   },
+   "block": 10,
+   "taunt": 8
+  },
+  "pay": {
+   "hero": "dave",
+   "name": "Payback",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Hammer",
+   "text": "Block {block}. Any robot that hits you up close this round takes {thorn} back.",
+   "id": "pay",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "block": 7,
+    "thorn": 10
+   },
+   "block": 5,
+   "thorn": 6
+  },
+  "stick": {
+   "hero": "dave",
+   "name": "Boomstick",
+   "pts": 1,
+   "kind": "shot",
+   "v": 10,
+   "push": 2,
+   "gear": "Shotgun",
+   "text": "{v} damage up close, and it flies back {push}.",
+   "id": "stick",
+   "range": 4,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 13,
+    "push": 4
+   }
+  },
+  "pound": {
+   "hero": "dave",
+   "name": "Ground Pound",
+   "pts": 1,
+   "kind": "area",
+   "v": 8,
+   "gear": "Hammer",
+   "text": "{v} damage to every robot and all cover within {r}.",
+   "id": "pound",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 9,
+    "r": 3
+   },
+   "r": 2
+  },
+  "doze": {
+   "hero": "dave",
+   "name": "Bulldoze",
+   "pts": 1,
+   "kind": "line",
+   "v": 8,
+   "gear": "Shoulder",
+   "text": "Charge up to 6 in a straight line, through low cover. {v} damage to robots in the way, knocked aside.",
+   "id": "doze",
+   "range": 6,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 8,
+    "block": 8,
+    "text": "Charge up to 6 in a straight line, through low cover. {v} damage to robots in the way. Block {block}."
+   }
+  },
+  "arm": {
+   "hero": "dave",
+   "name": "Borrowed Arm",
+   "pts": 1,
+   "kind": "hit",
+   "v": 6,
+   "gear": "Bare hands",
+   "text": "{v} damage and its arm comes off. Throw the arm at the next robot for {toss}.",
+   "id": "arm",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 8,
+    "toss": 14
+   },
+   "lose": "arm",
+   "toss": 8
+  },
+  "fired": {
+   "hero": "dave",
+   "name": "Fired Up",
+   "pts": 0,
+   "kind": "self",
+   "text": "Get {rage} Rage. Your next attack hits for 2 more each.",
+   "id": "fired",
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "rage": 5
+   },
+   "rage": 3
+  },
+  "walkoff": {
+   "hero": "dave",
+   "name": "Walk It Off",
+   "pts": 1,
+   "kind": "self",
+   "text": "Heal {heal}. Once a level.",
+   "id": "walkoff",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "heal": 9,
+    "pts": 0,
+    "text": "Heal {heal}, for free. Once a level."
+   },
+   "heal": 9,
+   "once": 1
+  },
+  "homer": {
+   "hero": "dave",
+   "name": "Home Run",
+   "pts": 2,
+   "kind": "hit",
+   "v": 18,
+   "slam": 8,
+   "push": 4,
+   "gear": "Hammer",
+   "text": "{v} damage and it flies back {push}, {slam} more if it hits something. Kept a round: +{saved}.",
+   "id": "homer",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 20,
+    "push": 7,
+    "slam": 14
+   },
+   "saved": 6
+  },
+  "rifle": {
+   "hero": "chris",
+   "name": "Rifle Shot",
+   "pts": 1,
+   "kind": "shot",
+   "v": 9,
+   "gear": "Rifle",
+   "text": "{v} damage.",
+   "id": "rifle",
+   "range": 9,
+   "n": 2,
+   "sort": "hit",
+   "plus": {
+    "v": 10,
+    "pierce": 1,
+    "text": "{v} damage. Cover doesn’t help them."
+   }
+  },
+  "duck": {
+   "hero": "chris",
+   "name": "Take Cover",
+   "pts": 1,
+   "kind": "self",
+   "text": "Block {block}.",
+   "id": "duck",
+   "n": 2,
+   "sort": "safe",
+   "plus": {
+    "block": 6,
+    "pts": 0,
+    "text": "Block {block}, for free."
+   },
+   "block": 8
+  },
+  "butt": {
+   "hero": "chris",
+   "name": "Back Off!",
+   "pts": 1,
+   "kind": "hit",
+   "v": 6,
+   "push": 3,
+   "gear": "Rifle butt",
+   "text": "{v} damage, and shove it back {push}.",
+   "id": "butt",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 7,
+    "push": 5,
+    "slam": 8,
+    "text": "{v} damage, and shove it back {push}. {slam} more if it hits something."
+   }
+  },
+  "knee": {
+   "hero": "chris",
+   "name": "Kneecap",
+   "pts": 1,
+   "kind": "shot",
+   "v": 5,
+   "gear": "Rifle",
+   "text": "{v} damage and its leg comes off. It can only crawl and swipe.",
+   "id": "knee",
+   "range": 9,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 11
+   },
+   "lose": "leg"
+  },
+  "long": {
+   "hero": "chris",
+   "name": "Long Shot",
+   "pts": 1,
+   "kind": "shot",
+   "v": 4,
+   "gear": "Rifle",
+   "text": "{v} damage, and 1 more for every hex between you.",
+   "id": "long",
+   "range": 11,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 7,
+    "range": 14
+   },
+   "far": 1
+  },
+  "thru": {
+   "hero": "chris",
+   "name": "Through and Through",
+   "pts": 1,
+   "kind": "line",
+   "v": 8,
+   "gear": "Rifle",
+   "text": "{v} damage to everything in a straight line. Goes through cover.",
+   "id": "thru",
+   "range": 9,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 12
+   },
+   "pierce": 1
+  },
+  "nade": {
+   "hero": "chris",
+   "name": "Grenade",
+   "pts": 1,
+   "kind": "spot",
+   "v": 7,
+   "text": "{v} damage to every robot within {r} of the spot. Wrecks cover.",
+   "id": "nade",
+   "range": 6,
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "v": 9,
+    "r": 2
+   },
+   "r": 1,
+   "boom": 1
+  },
+  "smoke": {
+   "hero": "chris",
+   "name": "Smoke Bomb",
+   "pts": 1,
+   "kind": "self",
+   "text": "Robots can’t aim at you or anyone beside you this round.",
+   "id": "smoke",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "pts": 0,
+    "text": "Robots can’t aim at you or anyone beside you this round. Free."
+   },
+   "smoke": 1
+  },
+  "watch": {
+   "hero": "chris",
+   "name": "Not So Fast",
+   "pts": 1,
+   "kind": "self",
+   "v": 7,
+   "gear": "Rifle",
+   "text": "The next {watch} robots to do anything in your sight get shot first, for {v}.",
+   "id": "watch",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "watch": 3,
+    "v": 9
+   },
+   "watch": 2
+  },
+  "rip": {
+   "hero": "chris",
+   "name": "Core Rip",
+   "pts": 1,
+   "kind": "hit",
+   "v": 12,
+   "gear": "Bare hands",
+   "text": "{v} damage, and heal as much. Once a level.",
+   "id": "rip",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 18
+   },
+   "once": 1,
+   "leech": 1
+  },
+  "head": {
+   "hero": "chris",
+   "name": "Headshot",
+   "pts": 2,
+   "kind": "shot",
+   "v": 20,
+   "gear": "Rifle",
+   "text": "{v} damage. Kept a round: +{saved}.",
+   "id": "head",
+   "range": 11,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 22,
+    "saved": 14
+   },
+   "saved": 6
+  },
+  "jab": {
+   "hero": "marc",
+   "name": "Metal Jab",
+   "pts": 1,
+   "kind": "hit",
+   "v": 9,
+   "gear": "Fist",
+   "text": "{v} damage.",
+   "id": "jab",
+   "n": 2,
+   "sort": "hit",
+   "plus": {
+    "v": 9,
+    "block": 5,
+    "text": "{v} damage. Block {block}."
+   }
+  },
+  "guard": {
+   "hero": "marc",
+   "name": "Guard Up",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Fist",
+   "text": "Block {block}.",
+   "id": "guard",
+   "n": 2,
+   "sort": "safe",
+   "plus": {
+    "block": 8,
+    "share": 6,
+    "text": "Block {block}. Friends beside you block {share}."
+   },
+   "block": 8
+  },
+  "turn": {
+   "hero": "marc",
+   "name": "Your Turn",
+   "pts": 0,
+   "kind": "friend",
+   "text": "You or a friend gets 1 more action this round.",
+   "id": "turn",
+   "range": 8,
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "heal": 5,
+    "text": "You or a friend gets 1 more action this round, and heals {heal}."
+   },
+   "extra": 1
+  },
+  "trade": {
+   "hero": "marc",
+   "name": "Trade Places",
+   "pts": 0,
+   "kind": "any",
+   "v": 0,
+   "gear": "Fist",
+   "text": "Swap places with a friend or a robot. A friend gets {guard} block. Free.",
+   "id": "trade",
+   "range": 8,
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "guard": 9,
+    "v": 6,
+    "text": "Swap places with a friend or a robot. A friend gets {guard} block, a robot takes {v}. Free."
+   },
+   "swap": 1,
+   "guard": 5
+  },
+  "upper": {
+   "hero": "marc",
+   "name": "Lights Out",
+   "pts": 2,
+   "kind": "hit",
+   "v": 10,
+   "gear": "Fist",
+   "text": "{v} damage, and it does nothing this round. Giants just get annoyed.",
+   "id": "upper",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 17
+   },
+   "stun": 1
+  },
+  "blade": {
+   "hero": "marc",
+   "name": "Hot Blade",
+   "pts": 1,
+   "kind": "hit",
+   "v": 8,
+   "gear": "Energy blade",
+   "text": "{v} damage, and {grow} more every time you use it this level.",
+   "id": "blade",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "grow": 8
+   },
+   "grow": 4
+  },
+  "slam": {
+   "hero": "marc",
+   "name": "Anchor Slam",
+   "pts": 1,
+   "kind": "area",
+   "v": 6,
+   "gear": "Fist",
+   "text": "{v} damage to every robot within 2. You and friends within 3 get {shield} block.",
+   "id": "slam",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 7,
+    "shield": 9
+   },
+   "r": 2,
+   "shield": 5
+  },
+  "wall": {
+   "hero": "marc",
+   "name": "Light Wall",
+   "pts": 1,
+   "kind": "spot",
+   "gear": "Energy blade",
+   "text": "Put up a glowing wall, 3 hexes wide. Real cover for everyone. Block {block}.",
+   "id": "wall",
+   "range": 5,
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "block": 10
+   },
+   "block": 4,
+   "wall": 3
+  },
+  "kit": {
+   "hero": "marc",
+   "name": "Trauma Kit",
+   "pts": 1,
+   "kind": "friend",
+   "text": "You or a friend heals {heal}. Once a level.",
+   "id": "kit",
+   "range": 6,
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "heal": 10,
+    "extra": 1,
+    "text": "You or a friend heals {heal} and gets 1 more action. Once a level."
+   },
+   "heal": 10,
+   "once": 1
+  },
+  "full": {
+   "hero": "marc",
+   "name": "Full Charge",
+   "pts": 2,
+   "kind": "shot",
+   "v": 15,
+   "gear": "Pulse cannon",
+   "text": "{v} damage. Every round you keep it: +{saved}, three times at most.",
+   "id": "full",
+   "range": 7,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 16,
+    "saved": 9
+   },
+   "saved": 5,
+   "savedMax": 3
+  },
+  "arc": {
+   "hero": "aaron",
+   "name": "Arc Shot",
+   "pts": 1,
+   "kind": "shot",
+   "v": 9,
+   "gear": "Arc pistol",
+   "text": "{v} damage.",
+   "id": "arc",
+   "range": 7,
+   "n": 2,
+   "sort": "hit",
+   "plus": {
+    "v": 9,
+    "jump": 1,
+    "text": "{v} damage, and it jumps to 1 more robot close by."
+   }
+  },
+  "field": {
+   "hero": "aaron",
+   "name": "Static Field",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Backpack",
+   "text": "Block {block}.",
+   "id": "field",
+   "n": 2,
+   "sort": "safe",
+   "plus": {
+    "block": 8,
+    "thorn": 6,
+    "text": "Block {block}. Any robot that hits you up close this round takes {thorn} back."
+   },
+   "block": 8
+  },
+  "chain": {
+   "hero": "aaron",
+   "name": "Chain Arc",
+   "pts": 1,
+   "kind": "shot",
+   "v": 6,
+   "gear": "Arc pistol",
+   "text": "{v} damage, and it jumps to {jump} more robots close by.",
+   "id": "chain",
+   "range": 7,
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 7,
+    "jump": 5
+   },
+   "jump": 2
+  },
+  "over": {
+   "hero": "aaron",
+   "name": "Overtime",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Drones",
+   "text": "Each drone shoots {drones} times, right now.",
+   "id": "over",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "drones": 3
+   },
+   "drones": 2
+  },
+  "bomb": {
+   "hero": "aaron",
+   "name": "Drone Bomb",
+   "pts": 1,
+   "kind": "self",
+   "v": 12,
+   "gear": "Drones",
+   "text": "Your drones blow up: {v} damage to every robot within 2 of each.",
+   "id": "bomb",
+   "n": 1,
+   "sort": "hit",
+   "plus": {
+    "v": 17
+   },
+   "bomb": 1
+  },
+  "magnet": {
+   "hero": "aaron",
+   "name": "Magnet",
+   "pts": 1,
+   "kind": "spot",
+   "v": 3,
+   "gear": "Drones",
+   "text": "Drag every robot within {r} of a spot {magnet} hexes towards it. {v} damage each.",
+   "id": "magnet",
+   "range": 7,
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "v": 6,
+    "r": 4,
+    "magnet": 3
+   },
+   "r": 3,
+   "magnet": 2
+  },
+  "junk": {
+   "hero": "aaron",
+   "name": "Mystery Crate",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Drones",
+   "text": "A drone brings a crate. It’s a bomb for the robots, or first aid, shields or extra actions for all of you.",
+   "id": "junk",
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "junk": 2,
+    "text": "A drone brings two crates. Each is a bomb for the robots, or first aid, shields or extra actions for all of you."
+   },
+   "junk": 1
+  },
+  "recall": {
+   "hero": "aaron",
+   "name": "Recall",
+   "pts": 1,
+   "kind": "self",
+   "gear": "Drones",
+   "text": "Your drones fly home. Block {block}, and {recall} more for each.",
+   "id": "recall",
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "block": 6,
+    "recall": 9
+   },
+   "block": 5,
+   "recall": 5
+  },
+  "patch": {
+   "hero": "aaron",
+   "name": "Patch Drone",
+   "pts": 1,
+   "kind": "friend",
+   "gear": "Drones",
+   "text": "You or a friend heals {regen} at the start of the next 3 rounds. Once a level.",
+   "id": "patch",
+   "range": 8,
+   "n": 1,
+   "sort": "safe",
+   "plus": {
+    "regen": 7
+   },
+   "once": 1,
+   "regen": 4
+  },
+  "take": {
+   "hero": "aaron",
+   "name": "Take Over",
+   "pts": 2,
+   "kind": "shot",
+   "gear": "Goggles",
+   "text": "A robot fights for you this round. Kept a round: for 2 rounds.",
+   "id": "take",
+   "range": 9,
+   "n": 1,
+   "sort": "trick",
+   "plus": {
+    "take": 2,
+    "text": "A robot fights for you for 2 rounds. Kept a round: for 3."
+   },
+   "take": 1
+  }
+ }
+}

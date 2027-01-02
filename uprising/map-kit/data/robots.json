@@ -1,0 +1,528 @@
+{
+ "robots": {
+  "sentinel": {
+   "name": "Sentinel",
+   "role": "Fighter",
+   "hp": 20,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Punch",
+     "k": "hit",
+     "v": 6,
+     "gang": 2
+    },
+    {
+     "n": "Shove",
+     "k": "hit",
+     "v": 4,
+     "push": 2,
+     "slam": 5,
+     "cd": 2
+    }
+   ],
+   "about": "Punches harder for every friend beside you. Shoves you out of cover, or into something hard."
+  },
+  "relay": {
+   "name": "Relay",
+   "role": "Medic",
+   "hp": 18,
+   "move": 5,
+   "acts": [
+    {
+     "n": "Zap",
+     "k": "shot",
+     "v": 6
+    },
+    {
+     "n": "Repair",
+     "k": "fix",
+     "v": 9,
+     "r": 6
+    }
+   ],
+   "about": "Stays behind the others and repairs them. Wreck it first.",
+   "range": 7
+  },
+  "ranger": {
+   "name": "Ranger",
+   "role": "Sniper",
+   "hp": 18,
+   "move": 5,
+   "acts": [
+    {
+     "n": "Take aim",
+     "k": "aim"
+    },
+    {
+     "n": "Snipe",
+     "k": "snipe",
+     "v": 15
+    },
+    {
+     "n": "Sidearm",
+     "k": "shot",
+     "v": 5,
+     "range": 3
+    }
+   ],
+   "about": "Aims for a whole round, then hits hard. Break the red line and the shot is wasted. Poor up close.",
+   "range": 14
+  },
+  "patrol": {
+   "name": "Patrol",
+   "role": "Flanker",
+   "hp": 30,
+   "move": 6,
+   "acts": [
+    {
+     "n": "Scattergun",
+     "k": "shot",
+     "v": 9
+    },
+    {
+     "n": "Breach",
+     "k": "breach",
+     "v": 5,
+     "cd": 1,
+     "cv": 20
+    }
+   ],
+   "about": "Walks around your cover and shoots from the side. If it can’t, it blows the cover away.",
+   "range": 4,
+   "flank": 1,
+   "cover": 2
+  },
+  "breaker": {
+   "name": "Breaker",
+   "role": "Smasher",
+   "hp": 42,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Crush",
+     "k": "hit",
+     "v": 11
+    },
+    {
+     "n": "Wrecking blow",
+     "k": "hit",
+     "v": 9,
+     "cd": 2,
+     "r": 1
+    },
+    {
+     "n": "Hurl",
+     "k": "hurl",
+     "v": 9,
+     "cd": 2,
+     "range": 6
+    }
+   ],
+   "about": "Walks straight through low cover. Out of reach? It picks something up and throws it. Cars too.",
+   "cover": 3,
+   "smash": 1
+  },
+  "barricade": {
+   "name": "Barricade",
+   "role": "Shield",
+   "hp": 38,
+   "move": 4,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Chainsaw",
+     "k": "hit",
+     "v": 5,
+     "x": 2
+    },
+    {
+     "n": "Shield wall",
+     "k": "guard",
+     "v": 8,
+     "cd": 1,
+     "r": 2
+    }
+   ],
+   "about": "Its shield halves everything from the front, for itself and for the robot behind it. Get around it.",
+   "shield": 1
+  },
+  "bulwark": {
+   "name": "Bulwark",
+   "role": "Giant",
+   "hp": 85,
+   "move": 3,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Lock on",
+     "k": "mark",
+     "cd": 2
+    },
+    {
+     "n": "Rocket",
+     "k": "rocket",
+     "v": 16,
+     "r": 1
+    },
+    {
+     "n": "Stomp",
+     "k": "hit",
+     "v": 12,
+     "r": 1
+    }
+   ],
+   "about": "Marks the ground red, and a round later a rocket lands there. Don’t be there.",
+   "cover": 3,
+   "smash": 1,
+   "big": 1
+  },
+  "warden": {
+   "name": "Warden",
+   "role": "Boss",
+   "hp": 230,
+   "move": 4,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Lock on",
+     "k": "mark",
+     "cd": 2,
+     "all": 1
+    },
+    {
+     "n": "Rocket rain",
+     "k": "rocket",
+     "v": 14,
+     "r": 1
+    },
+    {
+     "n": "Charge",
+     "k": "hit",
+     "v": 15,
+     "cd": 1,
+     "r": 1,
+     "run": 7
+    },
+    {
+     "n": "Call for help",
+     "k": "call",
+     "v": 0,
+     "cd": 4
+    }
+   ],
+   "about": "The AI, inside the biggest body it could build.",
+   "cover": 3,
+   "smash": 1,
+   "big": 1,
+   "boss": 1
+  },
+  "machine": {
+   "name": "Machine",
+   "role": "Target",
+   "hp": 40,
+   "move": 0,
+   "acts": [],
+   "about": "",
+   "still": 1
+  }
+ },
+ "afterLosingALimb": {
+  "sentinelarm": {
+   "name": "Sentinel",
+   "role": "Fighter",
+   "hp": 20,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Punch",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Punches harder for every friend beside you. Shoves you out of cover, or into something hard.",
+   "cover": 1
+  },
+  "relayarm": {
+   "name": "Relay",
+   "role": "Medic",
+   "hp": 18,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Punch",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Stays behind the others and repairs them. Wreck it first.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "rangerarm": {
+   "name": "Ranger",
+   "role": "Sniper",
+   "hp": 18,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Punch",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Aims for a whole round, then hits hard. Break the red line and the shot is wasted. Poor up close.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "patrolarm": {
+   "name": "Patrol",
+   "role": "Flanker",
+   "hp": 30,
+   "move": 6,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Punch",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Walks around your cover and shoots from the side. If it can’t, it blows the cover away.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "breakerarm": {
+   "name": "Breaker",
+   "role": "Smasher",
+   "hp": 42,
+   "move": 5,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Crush",
+     "k": "hit",
+     "v": 6
+    }
+   ],
+   "about": "Walks straight through low cover. Out of reach? It picks something up and throws it. Cars too.",
+   "cover": 1,
+   "smash": 1
+  },
+  "barricadearm": {
+   "name": "Barricade",
+   "role": "Shield",
+   "hp": 38,
+   "move": 4,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Chainsaw",
+     "k": "hit",
+     "v": 4,
+     "x": 2
+    }
+   ],
+   "about": "Its shield halves everything from the front, for itself and for the robot behind it. Get around it.",
+   "cover": 1,
+   "shield": 0
+  },
+  "bulwarkarm": {
+   "name": "Bulwark",
+   "role": "Giant",
+   "hp": 85,
+   "move": 3,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Lock on",
+     "k": "mark",
+     "cd": 2
+    },
+    {
+     "n": "Rocket",
+     "k": "rocket",
+     "v": 16,
+     "r": 1
+    },
+    {
+     "n": "Chest cannon",
+     "k": "shot",
+     "v": 8,
+     "range": 4
+    }
+   ],
+   "about": "Marks the ground red, and a round later a rocket lands there. Don’t be there.",
+   "range": 4,
+   "cover": 1,
+   "smash": 1,
+   "big": 1
+  },
+  "sentinelleg": {
+   "name": "Sentinel",
+   "role": "Fighter",
+   "hp": 20,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Punches harder for every friend beside you. Shoves you out of cover, or into something hard.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "relayleg": {
+   "name": "Relay",
+   "role": "Medic",
+   "hp": 18,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Stays behind the others and repairs them. Wreck it first.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "rangerleg": {
+   "name": "Ranger",
+   "role": "Sniper",
+   "hp": 18,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Aims for a whole round, then hits hard. Break the red line and the shot is wasted. Poor up close.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "patrolleg": {
+   "name": "Patrol",
+   "role": "Flanker",
+   "hp": 30,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 3
+    }
+   ],
+   "about": "Walks around your cover and shoots from the side. If it can’t, it blows the cover away.",
+   "range": 0,
+   "flank": 0,
+   "cover": 1
+  },
+  "breakerleg": {
+   "name": "Breaker",
+   "role": "Smasher",
+   "hp": 42,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 6
+    }
+   ],
+   "about": "Walks straight through low cover. Out of reach? It picks something up and throws it. Cars too.",
+   "cover": 1,
+   "smash": 0
+  },
+  "barricadeleg": {
+   "name": "Barricade",
+   "role": "Shield",
+   "hp": 38,
+   "move": 2,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Chainsaw",
+     "k": "hit",
+     "v": 4
+    }
+   ],
+   "about": "Its shield halves everything from the front, for itself and for the robot behind it. Get around it.",
+   "cover": 1,
+   "shield": 0
+  },
+  "bulwarkleg": {
+   "name": "Bulwark",
+   "role": "Giant",
+   "hp": 85,
+   "move": 1,
+   "near": 1,
+   "acts": [
+    {
+     "n": "Swipe",
+     "k": "hit",
+     "v": 8
+    }
+   ],
+   "about": "Marks the ground red, and a round later a rocket lands there. Don’t be there.",
+   "cover": 1,
+   "smash": 0,
+   "big": 1
+  }
+ },
+ "perLevel": {
+  "rest": 0.05,
+  "patch": 0.1,
+  "floor": 0.3,
+  "hard": [
+   1.25,
+   1.2,
+   1.4,
+   1.3,
+   1.35
+  ],
+  "hit": [
+   2.5,
+   2.2,
+   2.6,
+   2.4,
+   2.8
+  ],
+  "wit": [
+   0.7,
+   0.8,
+   0.9,
+   0.95,
+   1
+  ],
+  "cap": [
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  "retry": 0.25
+ }
+}

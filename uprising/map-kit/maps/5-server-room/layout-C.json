@@ -1,0 +1,4530 @@
+{
+ "level": "The Server Room",
+ "size": [
+  36,
+  26
+ ],
+ "hexMeters": 1.52,
+ "rowMeters": 1.316,
+ "shiftedRows": "odd rows sit half a hex to the right",
+ "heroes": {
+  "dave": [
+   18,
+   22
+  ],
+  "aaron": [
+   16,
+   23
+  ],
+  "chris": [
+   20,
+   22
+  ],
+  "marc": [
+   18,
+   23
+  ]
+ },
+ "targets": [
+  {
+   "name": "The Core",
+   "at": [
+    18,
+    7
+   ],
+   "health": 81
+  },
+  {
+   "name": "Battery bank",
+   "at": [
+    5,
+    20
+   ],
+   "health": 43
+  },
+  {
+   "name": "Battery bank",
+   "at": [
+    31,
+    20
+   ],
+   "health": 43
+  }
+ ],
+ "robots": [
+  {
+   "type": "sentinel",
+   "at": [
+    9,
+    16
+   ],
+   "group": 1,
+   "health": 27
+  },
+  {
+   "type": "patrol",
+   "at": [
+    10,
+    13
+   ],
+   "group": 1,
+   "health": 41
+  },
+  {
+   "type": "relay",
+   "at": [
+    9,
+    14
+   ],
+   "group": 1,
+   "health": 24
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    12,
+    14
+   ],
+   "group": 1,
+   "health": 27
+  },
+  {
+   "type": "barricade",
+   "at": [
+    2,
+    20
+   ],
+   "group": 2,
+   "health": 51
+  },
+  {
+   "type": "ranger",
+   "at": [
+    4,
+    17
+   ],
+   "group": 2,
+   "health": 24
+  },
+  {
+   "type": "relay",
+   "at": [
+    7,
+    18
+   ],
+   "group": 2,
+   "health": 24
+  },
+  {
+   "type": "breaker",
+   "at": [
+    28,
+    19
+   ],
+   "group": 3,
+   "health": 57
+  },
+  {
+   "type": "ranger",
+   "at": [
+    32,
+    22
+   ],
+   "group": 3,
+   "health": 24
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    33,
+    19
+   ],
+   "group": 3,
+   "health": 27
+  },
+  {
+   "type": "patrol",
+   "at": [
+    20,
+    6
+   ],
+   "group": 4,
+   "health": 41
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    19,
+    1
+   ],
+   "group": 4,
+   "health": 27
+  }
+ ],
+ "supplies": [
+  {
+   "kind": "first aid",
+   "at": [
+    26,
+    24
+   ]
+  },
+  {
+   "kind": "battery",
+   "at": [
+    12,
+    6
+   ]
+  },
+  {
+   "kind": "first aid",
+   "at": [
+    33,
+    1
+   ]
+  },
+  {
+   "kind": "battery",
+   "at": [
+    2,
+    1
+   ]
+  },
+  {
+   "kind": "first aid",
+   "at": [
+    2,
+    16
+   ]
+  }
+ ],
+ "measured": {
+  "linked": 1,
+  "size": 617,
+  "beside": 0.81,
+  "close": 1,
+  "seeing": 0.6,
+  "safe": 0.25,
+  "lanes": 0.78,
+  "second": 1.4
+ },
+ "grade": 91,
+ "floor": [
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile",
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile",
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile",
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark",
+  "tile tile tile tile tile tile tile tile tile dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark",
+  "dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark dark",
+  "tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile tile"
+ ],
+ "things": [
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "x": 0.25,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     0
+    ]
+   ],
+   "x": 1,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     0
+    ]
+   ],
+   "x": 2,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     0
+    ]
+   ],
+   "x": 3,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     0
+    ]
+   ],
+   "x": 4,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     0
+    ]
+   ],
+   "x": 5,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     0
+    ]
+   ],
+   "x": 6,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     0
+    ]
+   ],
+   "x": 7,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     0
+    ]
+   ],
+   "x": 8.25,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     9,
+     0
+    ]
+   ],
+   "x": 9,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     0
+    ]
+   ],
+   "x": 10,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     11,
+     0
+    ]
+   ],
+   "x": 11,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     12,
+     0
+    ]
+   ],
+   "x": 12,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     13,
+     0
+    ]
+   ],
+   "x": 13,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     14,
+     0
+    ]
+   ],
+   "x": 14,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     15,
+     0
+    ]
+   ],
+   "x": 15,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     16,
+     0
+    ]
+   ],
+   "x": 16,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     17,
+     0
+    ]
+   ],
+   "x": 17,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     18,
+     0
+    ]
+   ],
+   "x": 18,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     19,
+     0
+    ]
+   ],
+   "x": 19,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     20,
+     0
+    ]
+   ],
+   "x": 20,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     21,
+     0
+    ]
+   ],
+   "x": 21,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     22,
+     0
+    ]
+   ],
+   "x": 22,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     23,
+     0
+    ]
+   ],
+   "x": 23,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     24,
+     0
+    ]
+   ],
+   "x": 24,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     25,
+     0
+    ]
+   ],
+   "x": 25,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     26,
+     0
+    ]
+   ],
+   "x": 26,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     0
+    ]
+   ],
+   "x": 27.25,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     0
+    ]
+   ],
+   "x": 28,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     0
+    ]
+   ],
+   "x": 29,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     0
+    ]
+   ],
+   "x": 30,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     0
+    ]
+   ],
+   "x": 31,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     32,
+     0
+    ]
+   ],
+   "x": 32,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     33,
+     0
+    ]
+   ],
+   "x": 33,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     0
+    ]
+   ],
+   "x": 34,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     0
+    ]
+   ],
+   "x": 35.25,
+   "y": 0,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     1
+    ]
+   ],
+   "x": 0.25,
+   "y": 1,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     1
+    ]
+   ],
+   "x": 1.5,
+   "y": 1,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Open",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     1
+    ]
+   ],
+   "x": 3.5,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Server-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     1
+    ]
+   ],
+   "x": 5.5,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Cooling-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     1
+    ]
+   ],
+   "x": 7.5,
+   "y": 1,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     1
+    ]
+   ],
+   "x": 8.25,
+   "y": 1,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     1
+    ]
+   ],
+   "x": 27.25,
+   "y": 1,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     1
+    ]
+   ],
+   "x": 35.25,
+   "y": 1,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     2
+    ]
+   ],
+   "x": 0.25,
+   "y": 2,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     2
+    ]
+   ],
+   "x": 8.25,
+   "y": 2,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     2
+    ]
+   ],
+   "x": 27.25,
+   "y": 2,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     2
+    ],
+    [
+     28,
+     3
+    ]
+   ],
+   "x": 28.25,
+   "y": 2.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     2
+    ],
+    [
+     31,
+     3
+    ]
+   ],
+   "x": 31.25,
+   "y": 2.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ]
+   ],
+   "x": 34.25,
+   "y": 2.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     2
+    ]
+   ],
+   "x": 35.25,
+   "y": 2,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     3
+    ]
+   ],
+   "x": 0.25,
+   "y": 3,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Cooling-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     3
+    ]
+   ],
+   "x": 1.5,
+   "y": 3,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     3
+    ]
+   ],
+   "x": 3.5,
+   "y": 3,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Open",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     3
+    ]
+   ],
+   "x": 5.5,
+   "y": 3,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     3
+    ]
+   ],
+   "x": 7.5,
+   "y": 3,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     12,
+     3
+    ]
+   ],
+   "x": 12.5,
+   "y": 3,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     15,
+     3
+    ]
+   ],
+   "x": 15.5,
+   "y": 3,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     20,
+     3
+    ]
+   ],
+   "x": 20.5,
+   "y": 3,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     23,
+     3
+    ]
+   ],
+   "x": 23.5,
+   "y": 3,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     3
+    ]
+   ],
+   "x": 35.25,
+   "y": 3,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     4
+    ]
+   ],
+   "x": 0.25,
+   "y": 4,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     4
+    ]
+   ],
+   "x": 7,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     4
+    ]
+   ],
+   "x": 8.25,
+   "y": 4,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     15,
+     4
+    ]
+   ],
+   "x": 15,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     20,
+     4
+    ]
+   ],
+   "x": 20,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     4
+    ]
+   ],
+   "x": 27.25,
+   "y": 4,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     4
+    ]
+   ],
+   "x": 35.25,
+   "y": 4,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     5
+    ]
+   ],
+   "x": 0.25,
+   "y": 5,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Server-Open",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     5
+    ]
+   ],
+   "x": 3.5,
+   "y": 5,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Cooling-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     5
+    ]
+   ],
+   "x": 6.5,
+   "y": 5,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     5
+    ]
+   ],
+   "x": 8.25,
+   "y": 5,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Cable-Tray",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     5
+    ],
+    [
+     12,
+     5
+    ]
+   ],
+   "x": 12,
+   "y": 5,
+   "turn": 0,
+   "health": 12
+  },
+  {
+   "kind": "Cable-Tray",
+   "cover": "low",
+   "hexes": [
+    [
+     23,
+     5
+    ],
+    [
+     24,
+     5
+    ]
+   ],
+   "x": 24,
+   "y": 5,
+   "turn": 0,
+   "health": 12
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     5
+    ]
+   ],
+   "x": 27.25,
+   "y": 5,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     5
+    ],
+    [
+     30,
+     6
+    ]
+   ],
+   "x": 30.25,
+   "y": 5.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     33,
+     5
+    ],
+    [
+     33,
+     6
+    ]
+   ],
+   "x": 33.25,
+   "y": 5.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     5
+    ]
+   ],
+   "x": 35.25,
+   "y": 5,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     6
+    ]
+   ],
+   "x": 0.25,
+   "y": 6,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Cable-Storage-Reel",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     6
+    ]
+   ],
+   "x": 6,
+   "y": 6,
+   "turn": 20,
+   "health": 18
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     6
+    ]
+   ],
+   "x": 8.25,
+   "y": 6,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     6
+    ]
+   ],
+   "x": 14,
+   "y": 6,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     6
+    ]
+   ],
+   "x": 21,
+   "y": 6,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     6
+    ]
+   ],
+   "x": 27.25,
+   "y": 6,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     6
+    ]
+   ],
+   "x": 35.25,
+   "y": 6,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     7
+    ]
+   ],
+   "x": 0.25,
+   "y": 7,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Cooling-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     7
+    ]
+   ],
+   "x": 1.5,
+   "y": 7,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     7
+    ]
+   ],
+   "x": 4.5,
+   "y": 7,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     7
+    ]
+   ],
+   "x": 6.5,
+   "y": 7,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     7
+    ]
+   ],
+   "x": 8.25,
+   "y": 7,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     11,
+     7
+    ]
+   ],
+   "x": 11.5,
+   "y": 7,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     24,
+     7
+    ]
+   ],
+   "x": 24.5,
+   "y": 7,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     7
+    ]
+   ],
+   "x": 27.25,
+   "y": 7,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Cable-Tray",
+   "cover": "low",
+   "hexes": [
+    [
+     28,
+     7
+    ]
+   ],
+   "x": 28,
+   "y": 7,
+   "turn": 0,
+   "health": 12
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     7
+    ]
+   ],
+   "x": 35.25,
+   "y": 7,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     8
+    ]
+   ],
+   "x": 0.25,
+   "y": 8,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     8
+    ]
+   ],
+   "x": 4,
+   "y": 8,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Glass-Partition",
+   "cover": "low",
+   "hexes": [
+    [
+     13,
+     8
+    ],
+    [
+     14,
+     8
+    ]
+   ],
+   "x": 13.5,
+   "y": 8,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Glass-Partition",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     8
+    ],
+    [
+     22,
+     8
+    ]
+   ],
+   "x": 21.5,
+   "y": 8,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     9
+    ]
+   ],
+   "x": 31.25,
+   "y": 8.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     8
+    ],
+    [
+     34,
+     9
+    ]
+   ],
+   "x": 34.25,
+   "y": 8.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     8
+    ]
+   ],
+   "x": 35.25,
+   "y": 8,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     9
+    ]
+   ],
+   "x": 0.25,
+   "y": 9,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Server-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     9
+    ]
+   ],
+   "x": 1.5,
+   "y": 9,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Cooling-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     9
+    ]
+   ],
+   "x": 3.5,
+   "y": 9,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     9
+    ]
+   ],
+   "x": 6.5,
+   "y": 9,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     9
+    ]
+   ],
+   "x": 8.25,
+   "y": 9,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Battery-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     9
+    ],
+    [
+     12,
+     9
+    ]
+   ],
+   "x": 12,
+   "y": 9,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     23,
+     9
+    ],
+    [
+     24,
+     9
+    ]
+   ],
+   "x": 24,
+   "y": 9,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     9
+    ]
+   ],
+   "x": 27.25,
+   "y": 9,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Rack-Row",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     9
+    ],
+    [
+     28,
+     10
+    ]
+   ],
+   "x": 28.25,
+   "y": 9.5,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     9
+    ]
+   ],
+   "x": 35.25,
+   "y": 9,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     10
+    ]
+   ],
+   "x": 0.25,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     10
+    ]
+   ],
+   "x": 8.25,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Equipment-Screen",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     10
+    ],
+    [
+     16,
+     10
+    ]
+   ],
+   "x": 15.5,
+   "y": 10,
+   "turn": 0,
+   "health": 10
+  },
+  {
+   "kind": "Equipment-Screen",
+   "cover": "low",
+   "hexes": [
+    [
+     19,
+     10
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "x": 19.5,
+   "y": 10,
+   "turn": 0,
+   "health": 10
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     10
+    ]
+   ],
+   "x": 27.25,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     10
+    ]
+   ],
+   "x": 35.25,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     11
+    ]
+   ],
+   "x": 0.25,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     11
+    ]
+   ],
+   "x": 1.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     11
+    ]
+   ],
+   "x": 2.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     11
+    ]
+   ],
+   "x": 3.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     11
+    ]
+   ],
+   "x": 5.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     11
+    ]
+   ],
+   "x": 6.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     11
+    ]
+   ],
+   "x": 7.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     11
+    ]
+   ],
+   "x": 8.25,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     11
+    ]
+   ],
+   "x": 11.5,
+   "y": 11,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     23,
+     11
+    ]
+   ],
+   "x": 23.5,
+   "y": 11,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     11
+    ]
+   ],
+   "x": 27.25,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     11
+    ]
+   ],
+   "x": 28.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     11
+    ]
+   ],
+   "x": 29.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     11
+    ]
+   ],
+   "x": 30.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     11
+    ]
+   ],
+   "x": 31.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     33,
+     11
+    ]
+   ],
+   "x": 33.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     11
+    ]
+   ],
+   "x": 34.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     11
+    ]
+   ],
+   "x": 35.25,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     12
+    ]
+   ],
+   "x": 0.25,
+   "y": 12,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Guard-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     12
+    ]
+   ],
+   "x": 4.5,
+   "y": 12,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Battery-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     13,
+     12
+    ],
+    [
+     14,
+     12
+    ]
+   ],
+   "x": 13.5,
+   "y": 12,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Operator-Island",
+   "cover": "low",
+   "hexes": [
+    [
+     17,
+     12
+    ],
+    [
+     18,
+     12
+    ]
+   ],
+   "x": 17.5,
+   "y": 12,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Ring-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     12
+    ],
+    [
+     22,
+     12
+    ]
+   ],
+   "x": 21.5,
+   "y": 12,
+   "turn": 0,
+   "health": 30
+  },
+  {
+   "kind": "Guard-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     30,
+     12
+    ],
+    [
+     31,
+     12
+    ]
+   ],
+   "x": 30.5,
+   "y": 12,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     12
+    ]
+   ],
+   "x": 35.25,
+   "y": 12,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     13
+    ]
+   ],
+   "x": 0.25,
+   "y": 13,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Server-Open",
+   "cover": "tall",
+   "hexes": [
+    [
+     11,
+     13
+    ]
+   ],
+   "x": 11.5,
+   "y": 13,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     24,
+     13
+    ]
+   ],
+   "x": 24.5,
+   "y": 13,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     13
+    ]
+   ],
+   "x": 35.25,
+   "y": 13,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     14
+    ]
+   ],
+   "x": 0.25,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     14
+    ]
+   ],
+   "x": 1,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     14
+    ]
+   ],
+   "x": 2,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     14
+    ]
+   ],
+   "x": 3,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     14
+    ]
+   ],
+   "x": 4,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     14
+    ]
+   ],
+   "x": 5,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     14
+    ]
+   ],
+   "x": 6,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     14
+    ]
+   ],
+   "x": 7,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     14
+    ]
+   ],
+   "x": 8.25,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     14
+    ]
+   ],
+   "x": 27.25,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     14
+    ]
+   ],
+   "x": 28,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     14
+    ]
+   ],
+   "x": 29,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     14
+    ]
+   ],
+   "x": 30,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     14
+    ]
+   ],
+   "x": 31,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     32,
+     14
+    ]
+   ],
+   "x": 32,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     33,
+     14
+    ]
+   ],
+   "x": 33,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     14
+    ]
+   ],
+   "x": 34,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     14
+    ]
+   ],
+   "x": 35.25,
+   "y": 14,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     15
+    ]
+   ],
+   "x": 0.25,
+   "y": 15,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Console-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     15
+    ]
+   ],
+   "x": 2,
+   "y": 15,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Lockers",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     15
+    ]
+   ],
+   "x": 6.5,
+   "y": 15,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     15
+    ]
+   ],
+   "x": 8.25,
+   "y": 15,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Ring-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     15
+    ],
+    [
+     12,
+     15
+    ]
+   ],
+   "x": 12,
+   "y": 15,
+   "turn": 0,
+   "health": 30
+  },
+  {
+   "kind": "Ring-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     23,
+     15
+    ],
+    [
+     24,
+     15
+    ]
+   ],
+   "x": 24,
+   "y": 15,
+   "turn": 0,
+   "health": 30
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     15
+    ]
+   ],
+   "x": 27.25,
+   "y": 15,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     29,
+     15
+    ],
+    [
+     30,
+     15
+    ]
+   ],
+   "x": 30,
+   "y": 15,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     15
+    ]
+   ],
+   "x": 34.5,
+   "y": 15,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     15
+    ]
+   ],
+   "x": 35.25,
+   "y": 15,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     16
+    ]
+   ],
+   "x": 0.25,
+   "y": 16,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     16
+    ]
+   ],
+   "x": 5.25,
+   "y": 16,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     16
+    ]
+   ],
+   "x": 8.25,
+   "y": 16,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Server-Cabinet",
+   "cover": "tall",
+   "hexes": [
+    [
+     14,
+     16
+    ]
+   ],
+   "x": 14,
+   "y": 16,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Server-Bank",
+   "cover": "tall",
+   "hexes": [
+    [
+     21,
+     16
+    ]
+   ],
+   "x": 21,
+   "y": 16,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Chiller",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     16
+    ]
+   ],
+   "x": 31,
+   "y": 16,
+   "turn": 0,
+   "health": 26
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     16
+    ]
+   ],
+   "x": 35.25,
+   "y": 16,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     17
+    ]
+   ],
+   "x": 0.25,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Control-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     2,
+     17
+    ],
+    [
+     3,
+     17
+    ]
+   ],
+   "x": 3,
+   "y": 17,
+   "turn": 180,
+   "health": 16
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     17
+    ]
+   ],
+   "x": 5.25,
+   "y": 17,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Battery-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     17,
+     17
+    ],
+    [
+     18,
+     17
+    ]
+   ],
+   "x": 18,
+   "y": 17,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     17
+    ]
+   ],
+   "x": 27.25,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     32,
+     17
+    ],
+    [
+     33,
+     17
+    ]
+   ],
+   "x": 33,
+   "y": 17,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     17
+    ]
+   ],
+   "x": 35.25,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     18
+    ]
+   ],
+   "x": 0.25,
+   "y": 18,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     18
+    ]
+   ],
+   "x": 5.25,
+   "y": 18,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     18
+    ]
+   ],
+   "x": 8.25,
+   "y": 18,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     18
+    ]
+   ],
+   "x": 27.25,
+   "y": 18,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     18
+    ]
+   ],
+   "x": 29,
+   "y": 18,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     18
+    ]
+   ],
+   "x": 35.25,
+   "y": 18,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     19
+    ]
+   ],
+   "x": 0.25,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Maintenance-Drawer-Bank",
+   "cover": "low",
+   "hexes": [
+    [
+     1,
+     19
+    ]
+   ],
+   "x": 1.5,
+   "y": 19,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     19
+    ]
+   ],
+   "x": 8.25,
+   "y": 19,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     9,
+     19
+    ]
+   ],
+   "x": 9.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     19
+    ]
+   ],
+   "x": 10.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     11,
+     19
+    ]
+   ],
+   "x": 11.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     12,
+     19
+    ]
+   ],
+   "x": 12.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     13,
+     19
+    ]
+   ],
+   "x": 13.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     14,
+     19
+    ]
+   ],
+   "x": 14.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     15,
+     19
+    ]
+   ],
+   "x": 15.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     19,
+     19
+    ]
+   ],
+   "x": 19.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     20,
+     19
+    ]
+   ],
+   "x": 20.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     21,
+     19
+    ]
+   ],
+   "x": 21.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     22,
+     19
+    ]
+   ],
+   "x": 22.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     23,
+     19
+    ]
+   ],
+   "x": 23.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     24,
+     19
+    ]
+   ],
+   "x": 24.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     25,
+     19
+    ]
+   ],
+   "x": 25.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     26,
+     19
+    ]
+   ],
+   "x": 26.5,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     19
+    ]
+   ],
+   "x": 27.25,
+   "y": 19,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Chiller",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     19
+    ]
+   ],
+   "x": 34.5,
+   "y": 19,
+   "turn": 0,
+   "health": 26
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     19
+    ]
+   ],
+   "x": 35.25,
+   "y": 19,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     20
+    ]
+   ],
+   "x": 0.25,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     20
+    ]
+   ],
+   "x": 8.25,
+   "y": 20,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     20
+    ]
+   ],
+   "x": 27.25,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Generator",
+   "cover": "low",
+   "hexes": [
+    [
+     28,
+     20
+    ]
+   ],
+   "x": 28,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     20
+    ]
+   ],
+   "x": 35.25,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     21
+    ]
+   ],
+   "x": 0.25,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     1,
+     21
+    ]
+   ],
+   "x": 1.5,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     2,
+     21
+    ]
+   ],
+   "x": 2.5,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     4,
+     21
+    ]
+   ],
+   "x": 4.5,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     21
+    ]
+   ],
+   "x": 5.5,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     21
+    ]
+   ],
+   "x": 6.5,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     21
+    ]
+   ],
+   "x": 8.25,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Console-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     21
+    ],
+    [
+     12,
+     21
+    ]
+   ],
+   "x": 12,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Control-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     21
+    ],
+    [
+     22,
+     21
+    ]
+   ],
+   "x": 22,
+   "y": 21,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     21
+    ]
+   ],
+   "x": 27.25,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     21
+    ]
+   ],
+   "x": 35.25,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     22
+    ]
+   ],
+   "x": 0.25,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     22
+    ]
+   ],
+   "x": 30,
+   "y": 22,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     22
+    ]
+   ],
+   "x": 35.25,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     23
+    ]
+   ],
+   "x": 0.25,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Lockers",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     23
+    ]
+   ],
+   "x": 1.5,
+   "y": 23,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Console-Desk",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     23
+    ],
+    [
+     7,
+     23
+    ]
+   ],
+   "x": 7,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     23
+    ]
+   ],
+   "x": 8.25,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     23
+    ]
+   ],
+   "x": 11.5,
+   "y": 23,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Ring-Wall",
+   "cover": "low",
+   "hexes": [
+    [
+     24,
+     23
+    ]
+   ],
+   "x": 24.5,
+   "y": 23,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     23
+    ]
+   ],
+   "x": 27.25,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     28,
+     23
+    ],
+    [
+     29,
+     23
+    ]
+   ],
+   "x": 29,
+   "y": 23,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Crates",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     23
+    ]
+   ],
+   "x": 33.5,
+   "y": 23,
+   "turn": -10,
+   "health": 10
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     23
+    ]
+   ],
+   "x": 35.25,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     24
+    ]
+   ],
+   "x": 0.25,
+   "y": 24,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     24
+    ]
+   ],
+   "x": 8.25,
+   "y": 24,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     24
+    ]
+   ],
+   "x": 27.25,
+   "y": 24,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     24
+    ]
+   ],
+   "x": 35.25,
+   "y": 24,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     0,
+     25
+    ]
+   ],
+   "x": 0.25,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     25
+    ]
+   ],
+   "x": 1.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     25
+    ]
+   ],
+   "x": 2.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     25
+    ]
+   ],
+   "x": 3.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     25
+    ]
+   ],
+   "x": 4.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     25
+    ]
+   ],
+   "x": 5.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     6,
+     25
+    ]
+   ],
+   "x": 6.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     25
+    ]
+   ],
+   "x": 7.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     25
+    ]
+   ],
+   "x": 8.25,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     9,
+     25
+    ]
+   ],
+   "x": 9.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     25
+    ]
+   ],
+   "x": 10.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     11,
+     25
+    ]
+   ],
+   "x": 11.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     12,
+     25
+    ]
+   ],
+   "x": 12.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     13,
+     25
+    ]
+   ],
+   "x": 13.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     14,
+     25
+    ]
+   ],
+   "x": 14.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     15,
+     25
+    ]
+   ],
+   "x": 15.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     16,
+     25
+    ]
+   ],
+   "x": 16.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     17,
+     25
+    ]
+   ],
+   "x": 17.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     18,
+     25
+    ]
+   ],
+   "x": 18.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     19,
+     25
+    ]
+   ],
+   "x": 19.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     20,
+     25
+    ]
+   ],
+   "x": 20.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     21,
+     25
+    ]
+   ],
+   "x": 21.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     22,
+     25
+    ]
+   ],
+   "x": 22.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     23,
+     25
+    ]
+   ],
+   "x": 23.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     24,
+     25
+    ]
+   ],
+   "x": 24.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     25,
+     25
+    ]
+   ],
+   "x": 25.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     26,
+     25
+    ]
+   ],
+   "x": 26.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     25
+    ]
+   ],
+   "x": 27.25,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     25
+    ]
+   ],
+   "x": 28.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     25
+    ]
+   ],
+   "x": 29.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     25
+    ]
+   ],
+   "x": 30.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     25
+    ]
+   ],
+   "x": 31.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     32,
+     25
+    ]
+   ],
+   "x": 32.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     33,
+     25
+    ]
+   ],
+   "x": 33.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     25
+    ]
+   ],
+   "x": 34.5,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     35,
+     25
+    ]
+   ],
+   "x": 35.25,
+   "y": 25,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Maintenance-Drawer-Bank",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     22
+    ],
+    [
+     34,
+     22
+    ]
+   ],
+   "x": 33.5,
+   "y": 22,
+   "turn": 180,
+   "health": 16
+  }
+ ],
+ "noCover": [
+  {
+   "kind": "Doorway",
+   "x": 8.25,
+   "y": 3
+  },
+  {
+   "kind": "Doorway",
+   "x": 27.25,
+   "y": 3
+  },
+  {
+   "kind": "Doorway",
+   "x": 8.25,
+   "y": 8
+  },
+  {
+   "kind": "Doorway",
+   "x": 27.25,
+   "y": 8
+  },
+  {
+   "kind": "Doorway",
+   "x": 4.5,
+   "y": 11
+  },
+  {
+   "kind": "Doorway",
+   "x": 32.5,
+   "y": 11
+  },
+  {
+   "kind": "Doorway",
+   "x": 27.25,
+   "y": 16
+  },
+  {
+   "kind": "Doorway",
+   "x": 8.25,
+   "y": 17
+  },
+  {
+   "kind": "Doorway",
+   "x": 16.5,
+   "y": 19
+  },
+  {
+   "kind": "Doorway",
+   "x": 17.5,
+   "y": 19
+  },
+  {
+   "kind": "Doorway",
+   "x": 18.5,
+   "y": 19
+  },
+  {
+   "kind": "Doorway",
+   "x": 3.5,
+   "y": 21
+  },
+  {
+   "kind": "Doorway",
+   "x": 7.5,
+   "y": 21
+  },
+  {
+   "kind": "Doorway",
+   "x": 8.25,
+   "y": 22
+  },
+  {
+   "kind": "Doorway",
+   "x": 27.25,
+   "y": 22
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 21.5,
+   "y": 1
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 5.5,
+   "y": 9
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "kind": "Floor-Cables",
+   "x": 34.5,
+   "y": 7
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 9.5,
+   "y": 9
+  },
+  {
+   "kind": "Floor-Cables",
+   "x": 20.5,
+   "y": 13
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "kind": "Floor-Cables",
+   "x": 32.5,
+   "y": 7
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "kind": "Floor-Cables",
+   "x": 9.5,
+   "y": 9
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "kind": "Floor-Cables",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 25.5,
+   "y": 3
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "kind": "Floor-Grate",
+   "x": 15.5,
+   "y": 1
+  }
+ ]
+}

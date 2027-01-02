@@ -1,0 +1,2168 @@
+{
+ "level": "The Robot Factory",
+ "size": [
+  36,
+  24
+ ],
+ "hexMeters": 1.52,
+ "rowMeters": 1.316,
+ "shiftedRows": "odd rows sit half a hex to the right",
+ "heroes": {
+  "dave": [
+   17,
+   21
+  ],
+  "aaron": [
+   15,
+   22
+  ],
+  "chris": [
+   20,
+   21
+  ],
+  "marc": [
+   18,
+   22
+  ]
+ },
+ "targets": [
+  {
+   "name": "Assembly ring",
+   "at": [
+    18,
+    2
+   ],
+   "health": 104
+  },
+  {
+   "name": "Power box",
+   "at": [
+    6,
+    4
+   ],
+   "health": 34
+  },
+  {
+   "name": "Power box",
+   "at": [
+    29,
+    3
+   ],
+   "health": 34
+  }
+ ],
+ "robots": [
+  {
+   "type": "sentinel",
+   "at": [
+    16,
+    12
+   ],
+   "group": 1,
+   "health": 26
+  },
+  {
+   "type": "patrol",
+   "at": [
+    15,
+    10
+   ],
+   "group": 1,
+   "health": 39
+  },
+  {
+   "type": "relay",
+   "at": [
+    10,
+    9
+   ],
+   "group": 1,
+   "health": 23
+  },
+  {
+   "type": "barricade",
+   "at": [
+    7,
+    7
+   ],
+   "group": 2,
+   "health": 49
+  },
+  {
+   "type": "ranger",
+   "at": [
+    8,
+    2
+   ],
+   "group": 2,
+   "health": 23
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    3,
+    3
+   ],
+   "group": 2,
+   "health": 26
+  },
+  {
+   "type": "ranger",
+   "at": [
+    30,
+    6
+   ],
+   "group": 3,
+   "health": 23
+  },
+  {
+   "type": "patrol",
+   "at": [
+    32,
+    4
+   ],
+   "group": 3,
+   "health": 39
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    28,
+    4
+   ],
+   "group": 3,
+   "health": 26
+  },
+  {
+   "type": "bulwark",
+   "at": [
+    15,
+    3
+   ],
+   "group": 4,
+   "health": 111
+  },
+  {
+   "type": "relay",
+   "at": [
+    21,
+    4
+   ],
+   "group": 4,
+   "health": 23
+  },
+  {
+   "type": "sentinel",
+   "at": [
+    16,
+    1
+   ],
+   "group": 4,
+   "health": 26
+  }
+ ],
+ "supplies": [
+  {
+   "kind": "first aid",
+   "at": [
+    15,
+    12
+   ]
+  },
+  {
+   "kind": "battery",
+   "at": [
+    30,
+    12
+   ]
+  },
+  {
+   "kind": "first aid",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "first aid",
+   "at": [
+    22,
+    0
+   ]
+  }
+ ],
+ "measured": {
+  "linked": 1,
+  "size": 707,
+  "beside": 0.62,
+  "close": 0.97,
+  "seeing": 0.73,
+  "safe": 0.26,
+  "lanes": 0.91,
+  "second": 1.2
+ },
+ "grade": 79,
+ "floor": [
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt belt",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate office office office office office office office office office office plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate office office office office office office office office office office plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate office office office office office office office office office office plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate office office office office office office office office office office plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate",
+  "plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate plate"
+ ],
+ "things": [
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     0
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   "x": 14.25,
+   "y": 0.5,
+   "turn": -90,
+   "health": 24
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     1
+    ]
+   ],
+   "x": 21.25,
+   "y": 0.5,
+   "turn": -90,
+   "health": 8
+  },
+  {
+   "kind": "Quality-Check-Station",
+   "cover": "low",
+   "hexes": [
+    [
+     26,
+     0
+    ],
+    [
+     27,
+     0
+    ]
+   ],
+   "x": 26.5,
+   "y": 0,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Shelf-Pair-3",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "x": 2,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Shelf-Pair-2",
+   "cover": "tall",
+   "hexes": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "x": 4,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Display-Rack",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "x": 8,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Shelf-Pair",
+   "cover": "tall",
+   "hexes": [
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "x": 10,
+   "y": 1,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Control-Panel",
+   "cover": "low",
+   "hexes": [
+    [
+     13,
+     1
+    ]
+   ],
+   "x": 13.5,
+   "y": 1,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Parts-Bin",
+   "cover": "low",
+   "hexes": [
+    [
+     22,
+     1
+    ]
+   ],
+   "x": 22.5,
+   "y": 1,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Quality-Check-Station",
+   "cover": "low",
+   "hexes": [
+    [
+     31,
+     1
+    ],
+    [
+     32,
+     1
+    ]
+   ],
+   "x": 32,
+   "y": 1,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Hedge-Planter",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     2
+    ],
+    [
+     16,
+     2
+    ]
+   ],
+   "x": 15.5,
+   "y": 2,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     25,
+     2
+    ]
+   ],
+   "x": 25,
+   "y": 2,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Body-Shell-Crate",
+   "cover": "low",
+   "hexes": [
+    [
+     2,
+     3
+    ]
+   ],
+   "x": 2.5,
+   "y": 3,
+   "turn": 10,
+   "health": 14
+  },
+  {
+   "kind": "Body-Shell-Crate",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     3
+    ]
+   ],
+   "x": 8.5,
+   "y": 3,
+   "turn": 10,
+   "health": 14
+  },
+  {
+   "kind": "Mobile-Tool-Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     3
+    ]
+   ],
+   "x": 27.5,
+   "y": 3,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Mobile-Tool-Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     31,
+     3
+    ]
+   ],
+   "x": 31.5,
+   "y": 3,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     13,
+     4
+    ]
+   ],
+   "x": 13,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Robot-Arm",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     4
+    ]
+   ],
+   "x": 15,
+   "y": 4,
+   "turn": 0,
+   "health": 0
+  },
+  {
+   "kind": "Robot-Arm",
+   "cover": "low",
+   "hexes": [
+    [
+     18,
+     4
+    ]
+   ],
+   "x": 18,
+   "y": 4,
+   "turn": 0,
+   "health": 0
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     22,
+     4
+    ]
+   ],
+   "x": 22,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     34,
+     4
+    ]
+   ],
+   "x": 34,
+   "y": 4,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Shelf-Pair-3",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "x": 2,
+   "y": 5,
+   "turn": 0,
+   "health": 16
+  },
+  {
+   "kind": "Status-Kiosk",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     5
+    ]
+   ],
+   "x": 15.5,
+   "y": 5,
+   "turn": 0,
+   "health": 10
+  },
+  {
+   "kind": "Tool-Cabinet",
+   "cover": "low",
+   "hexes": [
+    [
+     20,
+     5
+    ]
+   ],
+   "x": 20.5,
+   "y": 5,
+   "turn": 0,
+   "health": 10
+  },
+  {
+   "kind": "Quality-Check-Station",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     5
+    ],
+    [
+     28,
+     5
+    ]
+   ],
+   "x": 28,
+   "y": 5,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     6
+    ],
+    [
+     15,
+     6
+    ]
+   ],
+   "x": 14.5,
+   "y": 6,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     20,
+     6
+    ],
+    [
+     21,
+     6
+    ]
+   ],
+   "x": 20.5,
+   "y": 6,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Parts-Cart",
+   "cover": "low",
+   "hexes": [
+    [
+     31,
+     6
+    ]
+   ],
+   "x": 31,
+   "y": 6,
+   "turn": 15,
+   "health": 8
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "x": 2.5,
+   "y": 8,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "x": 7.5,
+   "y": 8,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     11,
+     8
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "x": 11.5,
+   "y": 8,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     8
+    ]
+   ],
+   "x": 14.25,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     8
+    ]
+   ],
+   "x": 15,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     16,
+     8
+    ]
+   ],
+   "x": 16,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     17,
+     8
+    ]
+   ],
+   "x": 17,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     19,
+     8
+    ]
+   ],
+   "x": 19,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     20,
+     8
+    ]
+   ],
+   "x": 20,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     8
+    ]
+   ],
+   "x": 21.25,
+   "y": 8,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Tool-Cabinet",
+   "cover": "low",
+   "hexes": [
+    [
+     26,
+     8
+    ]
+   ],
+   "x": 26,
+   "y": 8,
+   "turn": 180,
+   "health": 10
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     29,
+     8
+    ],
+    [
+     30,
+     8
+    ]
+   ],
+   "x": 29.5,
+   "y": 8,
+   "turn": 180,
+   "health": 8
+  },
+  {
+   "kind": "Parts-Cart",
+   "cover": "low",
+   "hexes": [
+    [
+     32,
+     8
+    ]
+   ],
+   "x": 32,
+   "y": 8,
+   "turn": 195,
+   "health": 8
+  },
+  {
+   "kind": "Workbench",
+   "cover": "low",
+   "hexes": [
+    [
+     3,
+     9
+    ]
+   ],
+   "x": 3.5,
+   "y": 9,
+   "turn": 0,
+   "health": 12
+  },
+  {
+   "kind": "Control-Panel",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     9
+    ]
+   ],
+   "x": 8.5,
+   "y": 9,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     9
+    ]
+   ],
+   "x": 14.25,
+   "y": 9,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Drums",
+   "cover": "low",
+   "hexes": [
+    [
+     19,
+     9
+    ]
+   ],
+   "x": 19.5,
+   "y": 9,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     9
+    ]
+   ],
+   "x": 21.25,
+   "y": 9,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     10
+    ]
+   ],
+   "x": 1,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     10
+    ]
+   ],
+   "x": 2,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     3,
+     10
+    ]
+   ],
+   "x": 3,
+   "y": 10,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     10
+    ]
+   ],
+   "x": 5,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     10
+    ]
+   ],
+   "x": 6,
+   "y": 10,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     7,
+     10
+    ]
+   ],
+   "x": 7,
+   "y": 10,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     9,
+     10
+    ]
+   ],
+   "x": 9,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     10
+    ]
+   ],
+   "x": 10,
+   "y": 10,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     10
+    ]
+   ],
+   "x": 21.25,
+   "y": 10,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     11
+    ]
+   ],
+   "x": 14.25,
+   "y": 11,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Generator",
+   "cover": "low",
+   "hexes": [
+    [
+     17,
+     11
+    ]
+   ],
+   "x": 17.5,
+   "y": 11,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Belt-Line",
+   "cover": "low",
+   "hexes": [
+    [
+     25,
+     10
+    ],
+    [
+     25,
+     11
+    ]
+   ],
+   "x": 25.25,
+   "y": 10.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Belt-Line-2",
+   "cover": "low",
+   "hexes": [
+    [
+     29,
+     10
+    ],
+    [
+     29,
+     11
+    ]
+   ],
+   "x": 29.25,
+   "y": 10.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Belt-Line-2",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     10
+    ],
+    [
+     33,
+     11
+    ]
+   ],
+   "x": 33.25,
+   "y": 10.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Crates",
+   "cover": "low",
+   "hexes": [
+    [
+     2,
+     12
+    ]
+   ],
+   "x": 2,
+   "y": 12,
+   "turn": 12,
+   "health": 10
+  },
+  {
+   "kind": "Robot-Arm",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     12
+    ]
+   ],
+   "x": 6,
+   "y": 12,
+   "turn": 0,
+   "health": 0
+  },
+  {
+   "kind": "Parts-Bin",
+   "cover": "low",
+   "hexes": [
+    [
+     9,
+     12
+    ]
+   ],
+   "x": 9,
+   "y": 12,
+   "turn": 12,
+   "health": 14
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     12
+    ]
+   ],
+   "x": 14.25,
+   "y": 12,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     12
+    ]
+   ],
+   "x": 21.25,
+   "y": 12,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Robot-Arm",
+   "cover": "low",
+   "hexes": [
+    [
+     27,
+     12
+    ]
+   ],
+   "x": 27,
+   "y": 12,
+   "turn": 180,
+   "health": 0
+  },
+  {
+   "kind": "Robot-Arm",
+   "cover": "low",
+   "hexes": [
+    [
+     31,
+     12
+    ]
+   ],
+   "x": 31,
+   "y": 12,
+   "turn": 180,
+   "health": 0
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     13
+    ]
+   ],
+   "x": 14.25,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     15,
+     13
+    ]
+   ],
+   "x": 15.5,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     16,
+     13
+    ]
+   ],
+   "x": 16.5,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     18,
+     13
+    ]
+   ],
+   "x": 18.5,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     19,
+     13
+    ]
+   ],
+   "x": 19.5,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     20,
+     13
+    ]
+   ],
+   "x": 20.5,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     21,
+     13
+    ]
+   ],
+   "x": 21.25,
+   "y": 13,
+   "turn": 0,
+   "health": 6
+  },
+  {
+   "kind": "Belt-Line",
+   "cover": "low",
+   "hexes": [
+    [
+     25,
+     12
+    ],
+    [
+     25,
+     13
+    ]
+   ],
+   "x": 25.25,
+   "y": 12.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Belt-Line",
+   "cover": "low",
+   "hexes": [
+    [
+     29,
+     12
+    ],
+    [
+     29,
+     13
+    ]
+   ],
+   "x": 29.25,
+   "y": 12.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Belt-Line-2",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     13
+    ]
+   ],
+   "x": 33.25,
+   "y": 12.5,
+   "turn": 270,
+   "health": 18
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     4,
+     14
+    ],
+    [
+     5,
+     14
+    ]
+   ],
+   "x": 4.5,
+   "y": 14,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     14
+    ],
+    [
+     9,
+     14
+    ]
+   ],
+   "x": 8.5,
+   "y": 14,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     15
+    ]
+   ],
+   "x": 11,
+   "y": 15,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Safety-Fence",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     15
+    ]
+   ],
+   "x": 15,
+   "y": 15,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Guard-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     31,
+     15
+    ],
+    [
+     32,
+     15
+    ]
+   ],
+   "x": 32,
+   "y": 15,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     17
+    ]
+   ],
+   "x": 1.25,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     17
+    ]
+   ],
+   "x": 2.5,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     3,
+     17
+    ]
+   ],
+   "x": 3.5,
+   "y": 17,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     17
+    ]
+   ],
+   "x": 4.5,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     5,
+     17
+    ]
+   ],
+   "x": 5.5,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     17
+    ]
+   ],
+   "x": 7.5,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     8,
+     17
+    ]
+   ],
+   "x": 8.5,
+   "y": 17,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     9,
+     17
+    ]
+   ],
+   "x": 9.5,
+   "y": 17,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     17
+    ]
+   ],
+   "x": 10.25,
+   "y": 17,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     18
+    ]
+   ],
+   "x": 1.25,
+   "y": 18,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Status-Kiosk",
+   "cover": "low",
+   "hexes": [
+    [
+     7,
+     18
+    ]
+   ],
+   "x": 7,
+   "y": 18,
+   "turn": 0,
+   "health": 10
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     18
+    ]
+   ],
+   "x": 10.25,
+   "y": 18,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Guard-Rail",
+   "cover": "low",
+   "hexes": [
+    [
+     14,
+     18
+    ]
+   ],
+   "x": 14,
+   "y": 18,
+   "turn": 0,
+   "health": 24
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     17,
+     18
+    ]
+   ],
+   "x": 17,
+   "y": 18,
+   "turn": 0,
+   "health": 50
+  },
+  {
+   "kind": "Control-Panel",
+   "cover": "low",
+   "hexes": [
+    [
+     20,
+     18
+    ]
+   ],
+   "x": 20,
+   "y": 18,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Charge-Bay",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     18
+    ]
+   ],
+   "x": 28,
+   "y": 18,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     29,
+     18
+    ]
+   ],
+   "x": 29,
+   "y": 18,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Charging-Lockers",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     19
+    ],
+    [
+     5,
+     19
+    ]
+   ],
+   "x": 5,
+   "y": 19,
+   "turn": 0,
+   "health": 22
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     27,
+     19
+    ]
+   ],
+   "x": 27.5,
+   "y": 19,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Charge-Bay",
+   "cover": "tall",
+   "hexes": [
+    [
+     30,
+     19
+    ]
+   ],
+   "x": 30.5,
+   "y": 19,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Drums",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     19
+    ]
+   ],
+   "x": 33.5,
+   "y": 19,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     20
+    ]
+   ],
+   "x": 1.25,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     20
+    ]
+   ],
+   "x": 10.25,
+   "y": 20,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Box-Pallet",
+   "cover": "low",
+   "hexes": [
+    [
+     13,
+     20
+    ]
+   ],
+   "x": 13,
+   "y": 20,
+   "turn": 0,
+   "health": 8
+  },
+  {
+   "kind": "Charge-Bay",
+   "cover": "tall",
+   "hexes": [
+    [
+     28,
+     20
+    ]
+   ],
+   "x": 28,
+   "y": 20,
+   "turn": 0,
+   "health": 20
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     1,
+     21
+    ]
+   ],
+   "x": 1.25,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Parts-Bin",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     21
+    ]
+   ],
+   "x": 5.5,
+   "y": 21,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Charging-Lockers",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     21
+    ],
+    [
+     9,
+     21
+    ]
+   ],
+   "x": 9,
+   "y": 21,
+   "turn": 0,
+   "health": 22
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     10,
+     21
+    ]
+   ],
+   "x": 10.25,
+   "y": 21,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     26,
+     21
+    ],
+    [
+     27,
+     21
+    ]
+   ],
+   "x": 27,
+   "y": 21,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Pipe-Pair",
+   "cover": "low",
+   "hexes": [
+    [
+     31,
+     21
+    ],
+    [
+     32,
+     21
+    ]
+   ],
+   "x": 32,
+   "y": 21,
+   "turn": 0,
+   "health": 18
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     1,
+     22
+    ]
+   ],
+   "x": 1.25,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     22
+    ]
+   ],
+   "x": 2,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     4,
+     22
+    ]
+   ],
+   "x": 4,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     5,
+     22
+    ]
+   ],
+   "x": 5,
+   "y": 22,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Window",
+   "cover": "low",
+   "hexes": [
+    [
+     6,
+     22
+    ]
+   ],
+   "x": 6,
+   "y": 22,
+   "turn": 0,
+   "health": 5
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     22
+    ]
+   ],
+   "x": 7,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     8,
+     22
+    ]
+   ],
+   "x": 8,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Wall",
+   "cover": "tall",
+   "hexes": [
+    [
+     10,
+     22
+    ]
+   ],
+   "x": 10.25,
+   "y": 22,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Parts-Bin",
+   "cover": "low",
+   "hexes": [
+    [
+     25,
+     23
+    ]
+   ],
+   "x": 25.5,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Parts-Bin",
+   "cover": "low",
+   "hexes": [
+    [
+     33,
+     23
+    ]
+   ],
+   "x": 33.5,
+   "y": 23,
+   "turn": 0,
+   "health": 14
+  },
+  {
+   "kind": "Coolant-Tank",
+   "cover": "tall",
+   "hexes": [
+    [
+     2,
+     11
+    ]
+   ],
+   "x": 2.5,
+   "y": 11,
+   "turn": 180,
+   "health": 20
+  },
+  {
+   "kind": "Pillar",
+   "cover": "tall",
+   "hexes": [
+    [
+     7,
+     19
+    ]
+   ],
+   "x": 7.5,
+   "y": 19,
+   "turn": 0,
+   "health": 50
+  }
+ ],
+ "noCover": [
+  {
+   "kind": "Doorway",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "kind": "Doorway",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "kind": "Doorway",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "kind": "Doorway",
+   "x": 14.25,
+   "y": 10
+  },
+  {
+   "kind": "Doorway",
+   "x": 21.25,
+   "y": 11
+  },
+  {
+   "kind": "Doorway",
+   "x": 17.5,
+   "y": 13
+  },
+  {
+   "kind": "Doorway",
+   "x": 6.5,
+   "y": 17
+  },
+  {
+   "kind": "Doorway",
+   "x": 1.25,
+   "y": 19
+  },
+  {
+   "kind": "Doorway",
+   "x": 10.25,
+   "y": 19
+  },
+  {
+   "kind": "Doorway",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "kind": "Doorway",
+   "x": 9,
+   "y": 22
+  }
+ ]
+}

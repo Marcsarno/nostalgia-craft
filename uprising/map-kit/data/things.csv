@@ -1,0 +1,270 @@
+kind,name on screen,cover,width m,depth m,health (0 = unbreakable),what happens when it breaks,can be hopped,used in levels
+Arcade-Cabinet,Arcade game,tall,0.9,1,14,sparks (4),,2
+Pallet-Rack,Storage rack,tall,2.3,0.9,18,tips over (8),,
+Trophy-Cabinet,Trophy case,tall,2.2,0.8,14,tips over (8),,2
+Prize-Counter,Prize counter,tall,2.7,1.2,22,,,
+Photo-Booth,Photo booth,tall,2.2,1.4,20,,,2
+Giant-Pin-Display,Giant pins,tall,2.6,1,18,tips over (8),,2
+Party-Partition,Party wall,tall,2.6,0.6,12,,,
+Server-Cabinet,Server rack,tall,0.9,1,16,tips over (8); sparks (4),,5
+Cooling-Cabinet,Cooling unit,tall,1.8,1,20,,,5
+Roll-Cage,Roll cage,tall,0.9,0.8,12,,,3
+Mobile-Tool-Wall,Tool wall,tall,1.8,0.7,14,,,4
+Display-Rack,Robot rack,tall,2.9,0.9,16,,,4
+Inspection-Pod,Inspection pod,tall,1.8,1.3,22,sparks (4),,
+Charging-Lockers,Charging lockers,tall,2.4,1,22,sparks (4),,4
+Robot-Shipping-Case,Robot crate,tall,1.7,1.3,24,,,
+Parcel-Lockers,Parcel lockers,tall,3.9,1.1,30,,,
+Community-Notice-Board,Notice board,tall,3.4,0.9,14,,,
+Bus-Shelter,Bus stop,tall,3.4,1.4,18,,,1
+Service-Van,Van,tall,2.2,4.8,30,blows up (12),,1 3
+Waste-Truck,Garbage truck,tall,2.6,6.3,60,blows up (14),,1
+Forklift,Forklift,tall,1.4,2.4,26,blows up (10),,3
+Guest-Lockers,Lockers,tall,2.6,0.7,18,,,
+Towel-Kiosk,Towel stand,tall,2.5,1.2,14,,,
+Tube-Rack,Pool rings,tall,2.6,1.1,12,,,1
+Vinyl-Fence,Fence,tall,4,0.35,10,,,1
+Yard-Shed,Shed,tall,3,2.6,30,,,1
+Water-Feature-Wall,Fountain wall,tall,3,1,24,water (only looks),,
+Pool-Equipment-Enclosure,Pool pump house,tall,3,1.3,24,,,
+SUV,SUV,tall,2.1,4.7,28,blows up (12),,1
+Loading-Door,Loading door,tall,3.8,0.8,0,,,
+Display-Dock,Assembly ring,tall,2.9,2.9,0,,,
+AI-Hologram,The Core,tall,2.7,2.7,0,,,
+Coastal-Ranch,House,tall,12.6,7.8,0,,,1
+Mediterranean,House,tall,12.6,7.8,0,,,
+Duplex,House,tall,12.6,7.8,0,,,1
+Modern-Ranch,House,tall,12.6,7.8,0,,,
+Solar-Villa,House,tall,12.6,7.8,0,,,1
+AC-Unit,AC unit,low,1.1,1.1,14,sparks (4),yes,1
+Air-Handler,Air handler,low,1.9,1.1,20,,yes,
+Backup-Power-Cabinet,Battery bank,low,2.1,0.9,18,blows up (10),yes,
+Power-Cabinet,Power box,low,1.8,1,18,blows up (10),yes,
+Ball-Rack,Ball rack,low,1.2,0.5,8,balls roll out (6),yes,2
+Ball-Return,Ball return,low,0.7,1.5,12,balls roll out (6),yes,2
+Bench-Planter,Bench,low,2.5,1.1,14,,yes,1
+Body-Shell-Crate,Shell crate,low,1.9,0.7,14,,yes,4
+Bowling-Seats,Seats,low,1.8,0.8,10,,yes,
+Box-Pallet,Boxes,low,1.2,1,8,,yes,3 4
+Bulk-Cargo-Bin,Cargo bin,low,1.7,1.3,16,,yes,3
+Cable-Spools,Cable spools,low,1.9,1.3,20,,yes,1 3
+Cable-Storage-Reel,Cable reel,low,1.6,1.1,18,,yes,5
+Cargo-Totes,Totes,low,0.5,0.4,6,,yes,
+Clipped-Hedge,Hedge,low,2.7,0.9,10,,yes,1
+Console-Desk,Desk,low,3.2,1.4,14,,yes,5
+Corner-Booth,Booth,low,2.3,2,16,,yes,
+Decorative-Rocks,Rocks,low,2.3,1.4,36,,yes,1
+Dispatch-Partition,Partition,low,2.7,0.5,10,,yes,3
+Equipment-Screen,Screen,low,2.6,0.5,10,,no,5
+Electric-Pickup,Pickup,low,2.2,5.3,28,blows up (12),yes,1
+Sedan,Car,low,2.1,4.5,24,blows up (12),yes,1
+Golf-Cart,Golf cart,low,1.5,2.5,16,blows up (8),yes,1
+Glass-Partition,Glass wall,low,3.2,0.2,5,,no,5
+Hedge-Planter,Planter,low,2.9,1.3,16,,yes,2 4
+Hurricane-Shutters,Shutters,low,1.7,0.8,10,,yes,
+Hydrant,Hydrant,low,0.6,0.6,8,water (only looks),yes,1
+Lane-Divider-Bench,Bench,low,2.2,0.8,12,,yes,
+Lifeguard-Storage,Pool chest,low,1.3,0.8,10,,yes,1
+Maintenance-Drawer-Bank,Drawers,low,2,0.9,16,,yes,5
+Nested-Totes,Totes,low,1,0.8,8,,yes,
+Operator-Island,Control desk,low,3.2,1.2,16,sparks (4),yes,5
+Packing-Station,Packing bench,low,1.9,0.8,12,,yes,3
+Pallet-Jack,Pallet jack,low,1.5,0.7,10,,yes,3
+Pallet-Stack,Pallets,low,1.2,1,10,,yes,3
+Parts-Cart,Parts cart,low,1.5,0.6,8,,yes,4
+Parts-Conveyor,Conveyor,low,2.3,0.9,16,,yes,
+Tote-Conveyor,Conveyor,low,2.3,0.9,16,,yes,
+Patio-Set,Patio set,low,2.6,1.3,8,,yes,1
+Quality-Check-Station,Scanner,low,2.8,1.7,18,sparks (4),yes,4
+Road-Barrier,Barrier,low,2,0.6,6,,yes,1
+Safety-Fence,Mesh fence,low,2.2,0.4,8,,no,4
+Score-Console,Score screen,low,0.9,0.6,8,sparks (4),yes,
+Shoe-Rack,Shoe rack,low,1.8,0.6,10,,yes,2
+Tool-Cabinet,Tool box,low,0.9,0.6,10,,yes,4
+Trash-Bins,Trash cans,low,1.5,0.8,6,,yes,1
+Tropical-Planter-Wall,Planter wall,low,3.6,1.1,24,,yes,1
+Workbench,Workbench,low,1.9,0.9,12,,yes,4
+Wrapped-Furniture,Wrapped sofa,low,1.6,1.2,10,,yes,3
+Status-Kiosk,Kiosk,low,0.8,0.8,10,sparks (4),no,4
+Cabana,Cabana,low,2.8,2.2,12,,no,1
+Hand-Truck,Hand truck,low,0.7,0.7,6,,yes,
+Bicycle,Bike,low,1.6,0.5,4,,yes,1
+Pool-Lounger,Lounger,low,1.6,0.8,4,,yes,1
+Robot-Arm,Robot arm,low,1.1,0.9,0,,no,4
+Live-Oak,Oak,low,1,1,30,,no,1
+Gumbo-Limbo,Tree,low,1,1,30,,no,
+Coconut-Palm,Palm,low,0.6,0.6,20,,no,1
+Royal-Palm,Palm,low,0.6,0.6,20,,no,1
+Palm-Tree,Palm,low,0.6,0.6,20,,no,
+barrier,Light Wall,low,1.4,0.4,10,,yes,
+Mailbox,Mailbox,none,,,,,,1
+Stop-Sign,Stop Sign,none,,,,,,
+Streetlight,Streetlight,none,,,,,,1
+Traffic-Light,Traffic Light,none,,,,,,
+Basketball-Hoop,Basketball Hoop,none,,,,,,
+Croton,Croton,none,,,,,,
+Bougainvillea,Bougainvillea,none,,,,,,
+Sea-Grape,Sea Grape,none,,,,,,
+Lawn-Robot,Lawn Robot,none,,,,,,
+Ball-and-Pins,Ball and Pins,none,,,,,,
+Lane-Module,Lane Module,none,,,,,,
+Screened-Pool,Screened Pool,none,,,,,,
+Water-Slide,Water Slide,none,,,,,,
+Wall,Wall,tall,1.5,0.2,14,,,1 2 3 4 5
+Bookcase,Bookcase,tall,1.4,0.5,10,tips over (8),,1 2
+Wardrobe,Wardrobe,tall,1.4,0.7,14,tips over (8),,1
+Fridge,Fridge,tall,0.9,0.9,16,tips over (8),,2
+Vending,Vending machine,tall,1.1,0.9,16,tips over (8); sparks (4),,2
+Pillar,Pillar,tall,0.9,0.9,50,,,2 3 4 5
+Container,Container,tall,2.5,6.1,60,,,3
+Hedge-Wall,Tall hedge,tall,2.8,0.8,14,,,1
+Coolant-Tank,Coolant tank,tall,1.3,1.3,20,tips over (8); water (only looks),,4 5
+Rack-Row,Server row,tall,1.1,2.5,24,tips over (8); sparks (4),,5
+Laser-Wall,Laser tag wall,tall,2.8,0.3,12,,,2
+Window,Window,low,1.5,0.2,5,,yes,1 2 3 4 5
+Studs,Stud wall,low,1.5,0.2,5,,yes,1
+Rail,Railing,low,1.5,0.2,6,,yes,3 4
+Sofa,Sofa,low,2.6,0.9,10,,yes,1
+Armchair,Armchair,low,0.95,0.9,8,,yes,1 2 3
+Coffee-Table,Coffee table,low,1.2,0.7,4,,yes,1 2
+Dining-Table,Table,low,2.5,1,8,,yes,1
+Bed,Bed,low,1.6,2.2,12,,yes,1
+Counter,Counter,low,1.52,0.7,12,,yes,1
+Stove,Gas stove,low,0.76,0.7,12,blows up (9),yes,1
+TV,TV,low,1.5,0.5,6,sparks (4),yes,1
+Grill,Gas grill,low,1.1,0.7,8,blows up (9),yes,1
+Jersey,Concrete block,low,1.5,0.5,30,,yes,1
+Drums,Fuel drums,low,1.1,1,8,blows up (12),yes,1 2 4
+Generator,Generator,low,1.4,0.9,14,blows up (10); sparks (4),yes,1 3 4 5
+Pool-Table,Pool table,low,2.5,1.3,14,balls roll out (6),yes,2
+Air-Hockey,Air hockey,low,2.4,1.2,12,sparks (4),yes,2
+Bar,Bar,low,1.5,0.8,14,,yes,2
+Diner-Table,Table,low,1.1,1.1,6,,yes,2 3
+Crates,Crates,low,1.3,1.1,10,,yes,1 2 3 4 5
+Planter-Bed,Flower bed,low,2.6,0.9,14,,yes,1
+Cable-Tray,Cable box,low,2.5,0.7,12,sparks (4),yes,5
+Pipes,Pipes,low,2.6,0.7,18,,yes,
+Stage-Light,Spotlight,low,0.8,0.8,6,sparks (4),yes,2
+Doorway,Doorway,none,,,,,,1 2 3 4 5
+Rug,Rug,none,,,,,,
+Plant-Pot,Plant Pot,none,,,,,,
+Stool,Stool,none,,,,,,
+Cone,Cone,none,,,,,,
+Trailer-Tail,Trailer,tall,2.5,3.1,50,,,
+Garage-Door,Garage door,tall,3.04,0.25,16,,,
+Garage-Shelf,Garage shelf,tall,1.5,0.5,12,tips over (8),,1
+Dumpster,Dumpster,tall,3,1.75,40,,,
+Porta-Toilet,Porta-toilet,tall,1.2,1.2,14,tips over (8); water (only looks),,
+Pin-Deck,Pins,tall,3.04,1.5,18,balls roll out (6),,2
+Pinsetter,Pin machine,tall,2.9,1.1,20,sparks (4),,2
+Shoe-Wall,Shoe wall,tall,1.52,0.45,12,tips over (8),,2
+Racing-Game,Racing game,tall,0.95,1.8,16,sparks (4),,2
+Claw-Machine,Claw machine,tall,0.95,0.95,12,tips over (8); sparks (4),,2
+Dance-Machine,Dance machine,tall,1.75,1.8,18,sparks (4),,
+Skee-Ball,Skee-ball,tall,0.8,2.6,16,balls roll out (6),,2
+Toilet-Stall,Stall,tall,1.05,1.5,12,water (only looks),,2
+Cook-Line,Cook line,tall,1.52,0.85,18,blows up (9),,2
+Soda-Bar,Soda machine,tall,1.52,0.7,14,water (only looks),,2
+Rack-Boxes,Storage rack,tall,3.04,1,22,tips over (8),,2 3
+Rack-Wrapped,Storage rack,tall,3.04,1,22,tips over (8),,3
+Rack-Bins,Storage rack,tall,3.04,1,22,tips over (8),,3
+Dock-Closed,Loading door,tall,3.04,0.5,0,,,
+Dock-Open,Loading door,tall,3.04,0.5,0,,,
+Wrapped-Pallet,Wrapped pallet,tall,1.25,1.05,14,,,
+Baler,Cardboard press,tall,1.95,1.05,30,sparks (4),,
+Stretch-Wrapper,Wrapping machine,tall,2.35,1.55,20,sparks (4),,
+Shelf-Heads,Shelf of heads,tall,1.52,0.55,12,tips over (8),,
+Shelf-Limbs,Shelf of arms,tall,1.52,0.55,12,tips over (8),,
+Shelf-Bins,Parts shelf,tall,1.52,0.55,12,tips over (8),,
+Paint-Booth,Paint booth,tall,3.04,2.1,34,blows up (10),,
+Test-Stand,Test stand,tall,2,2,24,sparks (4),,
+Charge-Bay,Charging bay,tall,1.35,1.1,20,sparks (4),,4
+Screen-Wall,Screen wall,tall,3.04,0.5,16,sparks (4),,
+Stamping-Press,Press,tall,1.95,1.35,40,,,
+Server-Bank,Servers,tall,1.52,1.07,18,tips over (8); sparks (4),,5
+Server-Open,Servers,tall,1.52,1.1,16,tips over (8); sparks (4),,5
+Genset,Generator,tall,3,1.2,26,blows up (12),,
+Chiller,Chiller,tall,1.5,1.5,26,water (only looks),,5
+Lockers,Lockers,tall,1.52,0.55,16,tips over (8),,2 3 5
+Rubble,Rubble,low,2,0.9,30,,yes,2
+Broken-Wall,Broken wall,low,1.52,0.2,14,,yes,2
+Sink-Counter,Sink,low,1.52,0.7,12,water (only looks),yes,1
+Corner-Counter,Counter,low,1.52,1.4,14,,yes,
+Kitchen-Island,Kitchen island,low,2.05,1,14,,yes,1
+Bathtub,Bathtub,low,1.7,0.8,20,water (only looks),yes,
+Toilet,Toilet,low,0.5,0.75,6,water (only looks),yes,
+Vanity,Bathroom sink,low,1.25,0.6,8,water (only looks),yes,
+Corner-Sofa,Corner sofa,low,2.5,1.8,14,,yes,
+Nightstand,Nightstand,low,0.5,0.45,4,,yes,
+Washer-Dryer,Washer and dryer,low,1.42,0.7,16,water (only looks),yes,
+Picket-Fence,Picket fence,low,1.52,0.15,5,,yes,
+Lumber-Stack,Lumber,low,2.5,1,18,,yes,1
+Brick-Pallet,Bricks,low,1.2,1,30,,yes,1
+Saw-Table,Saw table,low,1.6,0.8,8,,yes,1
+Cement-Mixer,Cement mixer,low,1.5,0.9,18,,yes,1
+Scaffold,Scaffold,low,2.1,1,12,tips over (8),no,
+Pool-Screen,Pool screen,low,1.52,0.1,4,,no,
+Raised-Garden,Vegetable bed,low,2.2,1.1,14,,yes,1
+Dog-House,Dog house,low,1.1,1.1,10,,yes,1
+Trampoline,Trampoline,low,2.4,2.4,10,,yes,
+Wood-Pile,Firewood,low,1.7,0.55,18,,yes,
+Ball-Track,Ball track,low,2.6,0.56,16,balls roll out (6),yes,2
+Ball-Track-Start,Ball lift,low,1,0.6,16,balls roll out (6),yes,2
+Ball-Track-Middle,Ball track,low,2.6,0.6,12,balls roll out (6),yes,2
+Ball-Track-End,Ball track,low,1.3,0.6,12,balls roll out (6),yes,2
+Bowler-Booth,Booth,low,2.7,1.75,16,,yes,2
+Front-Counter,Front counter,low,1.52,0.8,16,,yes,2
+Till-Counter,Front counter,low,1.52,0.8,16,sparks (4),yes,2
+Counter-End,Front counter,low,1.2,1.2,16,,yes,2
+Pinball,Pinball,low,0.75,1.4,10,sparks (4),yes,2
+Sink-Row,Sinks,low,1.52,0.55,10,water (only looks),yes,2
+Fryer,Fryer,low,1,0.8,12,blows up (9),yes,2
+Prep-Table,Steel table,low,1.52,0.75,14,,yes,2
+Party-Table,Party table,low,2.9,1.8,12,,yes,2
+Snack-Case,Snack case,low,1.52,0.8,8,,yes,2
+High-Table,High table,low,1.3,0.8,6,,yes,2
+Office-Desk,Desk,low,1.6,1.3,10,sparks (4),yes,2 3
+File-Cabinets,File cabinets,low,0.95,0.65,14,tips over (8),yes,2 3
+Rack-Guard,Rack guard,low,1.2,0.25,20,,yes,
+Belt-Run,Conveyor,low,1.52,0.8,16,,yes,
+Belt-Load,Conveyor,low,1.52,0.8,16,,yes,
+Belt-End,Conveyor,low,1.52,0.9,16,sparks (4),yes,
+Belt-Corner,Conveyor,low,1.5,1.5,16,,yes,
+Box-Stack,Boxes,low,1.25,1.05,10,,yes,2 3
+Drum-Pallet,Fuel drums,low,1.2,1.05,10,blows up (12),yes,3
+Sack-Pallet,Sacks,low,1.2,1.05,20,,yes,3
+Gaylord,Big carton,low,1.2,1,8,,yes,3
+Cage-Panel,Mesh fence,low,1.52,0.12,8,,no,
+Charger,Charger,low,0.9,0.6,10,sparks (4),yes,
+Paper-Bale,Cardboard bale,low,1.2,0.8,26,,yes,3
+Guard-Rail,Guard rail,low,1.52,0.25,24,,yes,4
+Weld-Arm,Robot arm,low,1.15,1.2,20,sparks (4),no,
+Control-Panel,Control panel,low,0.8,0.55,8,sparks (4),yes,4
+Pipe-Run,Pipes,low,1.52,0.7,16,water (only looks),yes,
+Pipe-Valve,Valve,low,1.52,0.7,14,water (only looks),yes,
+Pipe-Corner,Pipes,low,1.5,1.5,16,water (only looks),yes,
+Control-Desk,Control desk,low,3.04,1.4,16,sparks (4),yes,5
+Parts-Bin,Parts bin,low,1.2,1,14,,yes,4
+Aisle-Door,Glass doors,low,1.52,0.15,5,,no,2
+Battery-Rack,Batteries,low,1.52,0.72,14,blows up (10),yes,
+Turnstile,Turnstile,low,1.52,1.1,14,sparks (4),yes,
+Guard-Desk,Guard desk,low,2.6,1.3,16,sparks (4),yes,5
+Ring-Wall,Blast wall,low,1.5,0.4,24,,yes,5
+Fence-Gate,Fence Gate,none,,,,,,
+Cage-Gate,Cage Gate,none,,,,,,
+Lane-Pair,Lane Pair,none,,,,,,
+Lane-Arrows,Lane Arrows,none,,,,,,
+Lane-Foul,Lane Foul,none,,,,,,
+Balloons,Balloons,none,,,,,,2
+Floor-Grate,Floor Grate,none,,,,,,5
+Floor-Cables,Floor Cables,none,,,,,,5
+Belt-Line,Conveyor,low,3.04,0.8,18,,yes,3 4
+Belt-Line-2,Conveyor,low,3.04,0.8,18,,yes,3 4
+Pipe-Pair,Pipes,low,3.04,0.7,18,water (only looks),yes,4 5
+Battery-Pair,Batteries,low,3.04,0.72,18,blows up (10),yes,5
+Ring-Pair,Blast wall,low,3.04,0.4,30,,yes,5
+Fence-Pair,Picket fence,low,3.04,0.15,8,,yes,1
+Guard-Pair,Guard rail,low,3.04,0.25,24,,yes,4
+Shelf-Pair,Shelf of robot parts,tall,3.04,0.55,16,tips over (8),,4
+Shelf-Pair-2,Parts shelf,tall,3.04,0.55,16,tips over (8),,4
+Shelf-Pair-3,Parts shelf,tall,3.04,0.55,16,tips over (8),,4
