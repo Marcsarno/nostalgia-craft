@@ -52,5 +52,5 @@ const MAKE = {
   'Stage-Light': () => make([o => { U(o, .3, .06, 0, .04, 0, '#3a3346', { n: 8 }); B(o, .07, .8, .07, 0, .42, 0, '#57446a', dark); }, o => { B(o, .46, .4, .4, 0, .98, 0, '#2a2236'); U(o, .17, .04, 0, .98, .22, '#ff5ab0', { n: 9, ax: 'z', glow: 1 }); }]),
   barrier: () => [] };
 MAKE.Shelf = MAKE.Bookcase;
-G.Build = { make: (k, level, shape) => { const f = MAKE[k]; if (!f) return null; const key = k + level + (shape || ''); return lib[key] || (lib[key] = f(SKIN[level] || SKIN.street, shape)); }, block, tube, piece, SKIN };
+G.Build = { make: (k, level, shape) => { const f = MAKE[k]; if (!f) return null; const key = k + level + (shape || ''); return lib[key] || (lib[key] = f(SKIN[level] || SKIN.street, shape)); }, block, tube, piece, SKIN, MAKE };
 })(window);
