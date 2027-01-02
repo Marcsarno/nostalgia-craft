@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Level check</title>
+<meta name="claude:search" content="A review of the five levels of Uprising: Rogue Operators, a tactics video game. Each level shows an overhead picture of the board today beside a redrawn target picture, with what is wrong and which pieces to build. Also called the level audit or layout review.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:dark;background:#2a1f33;color:#fff3df;font:17px/1.5 Barlow,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}h1{font-size:48px;font-weight:800}h2{font-size:40px;font-weight:800}h3{font-size:25px;font-weight:700;margin:0 0 6px}
+.in{max-width:1240px;margin:auto;padding:34px 16px}p{max-width:68ch;margin:10px 0 0}
+section{background:var(--b)}section .in{padding:40px 16px 46px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 24px}figure{margin:0}img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}figcaption{font-weight:600;padding:7px 2px 0}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.rows{display:grid;gap:9px;margin-top:20px;max-width:820px}.row{display:grid;grid-template-columns:150px 1fr 210px;gap:12px;align-items:center}.bar{height:22px;border-radius:5px;background:#4a3858;overflow:hidden;display:flex}.bar i{background:#e2452f}.bar u{background:#ffc53d}.row b{font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr auto}.row .bar{grid-column:1/3;grid-row:2}h1{font-size:40px}h2{font-size:34px}}
+</style></head><body>
+<header class="in"><h1>A third of the doors have something shoved against them</h1>
+<p>I built 12 boards of every level, 60 in all, and checked every door. Red is a door you can’t use at all. Yellow is a door you can squeeze through, with furniture or a plant right up against it.</p><div class="rows" id="rows"></div>
+<p>The cause is mine. After a board is drawn, the game adds loose objects wherever cover is thin. It looks at cover and sightlines only, so it will happily put a hedge in front of a door.</p></header>
+<div id="levels"></div>
+<section style="--b:#34263f"><div class="in"><h2>Rules every board will have to pass</h2><ul style="margin-top:12px">
+<li>Nothing within one hex of a door, on either side.</li><li>Every object has a list of places it may stand. Hedges stay outside, stoves stay in kitchens.</li><li>Beds, counters, fridges and shelves back onto a wall. Pillars stand on a grid.</li><li>Cover gets added as a group that makes sense, such as a staged row of pallets, never as one loose box.</li><li>A cap on how often one object may appear, with two or three looks for anything that has to repeat.</li><li>The fight still comes first: two or three ways through, cover within two steps, no dead ends. The target pictures are too neat for that, so I’ll use them for placement and proportions, and leave gaps, broken walls and wreckage to fight around.</li></ul></div></section>
+<script>{
+const D=[['Maple Street',277,121,18],['Tenpin Lanes',206,62,6],['The Warehouse',79,1,0],['Robot Factory',125,43,15],['Server Room',188,72,10]];
+rows.innerHTML=D.map(([n,d,a,s])=>`<div class="row"><b>${n}</b><div class="bar"><i style="width:${s/d*100}%"></i><u style="width:${(a-s)/d*100}%"></u></div><span>${a} of ${d} doors, ${s} unusable</span></div>`).join('');
+const L=[['street','Maple Street','#3f6b2f','The most believable of the five, but the houses don’t work as houses.',
+['A full-size oak stands in the middle of the road, and a car sits on a square of lawn.','Sofas face nothing. Most living rooms have no TV.','No house has a bathroom, a driveway or a garage.','Stoves and counters end up on living-room floors: 43 times in 12 boards.','About 12 of the same small hedge and 8 of the same tall hedge on each board.'],
+['Driveway with a carport or garage','Kitchen run: sink, corner, cabinets','Bathroom: tub, toilet, sink','Corner sofa, rug, nightstands','Backyard fence with a gate','Building site: dumpster, lumber stacks, saw table, portable toilet','Pool deck with a screen cage']],
+['bowl','Tenpin Lanes','#51246b','The one you called out, and the furthest off.',
+['The lane pieces are 8 meters long. A real lane is about 18 from the foul line to the pins.','Lanes stand about 4.6 meters apart with sofas between them. Real ones sit side by side in pairs.','The kitchen is stoves and counters scattered over the floor. Across the building, 15 of the 24 things that belong on a wall stand loose.','One arcade room can hold 19 copies of the same machine.','No front counter with shoes, and no restrooms.'],
+['Lane pair with gutters and pins, about 12 meters long so it fits the board','Pin machines and the corridor behind them','U-shaped seats with a score table','Long front counter with shoe cubbies','Arcade set: racer, claw machine, dance pads, two cabinets','Restroom stalls and sinks','Kitchen line: hood, fryers, prep table','Long party tables, office desk']],
+['ware','The Warehouse','#3d4652','Doors are fine. It just isn’t a warehouse yet.',
+['No loading doors. Vans are parked along a blank wall.','Shipping containers sit in the middle of the floor.','Racks come in short stubs, so there are no real aisles.','Pillars stand anywhere. A roof needs them in a grid.','Conveyors start and end at nothing.'],
+['Loading door with a trailer backed in','Long rack row, in sections that fall one by one','Conveyor: straight, corner, end','Wrapped pallets in three looks','Caged storage with a gate','Forklift charging bay, cardboard baler','Office desks, pillar with a guard rail']],
+['factory','The Robot Factory','#6b4023','The belts are good to play on. Nothing around them uses them.',
+['Both belts run empty.','Robot arms stand away from the belts, next to things they can’t reach.','Pipes and tanks aren’t connected to each other.','About 14 copies of the same short fence on each board.','On 12 boards, 15 doors couldn’t be used. Lockers and workbenches are in the way most often.'],
+['Robot bodies riding the belts','Arm station: two arms, fence, control panel','Parts shelves in three looks','Pipe set: corner, valve, tank base','Paint booth and test bay','Charging rack with finished robots','Control room with windows over the floor']],
+['core','The Server Room','#26307a','Best fight shape. Weakest at looking like a data center.',
+['About 20 single server cabinets dotted around. Real ones stand shoulder to shoulder in rows.','The same bench with the same plant 6 or more times.','Concrete road blocks and cardboard boxes in a clean room.','Pipes lead nowhere, and there’s no security entrance.'],
+['Server row in sections, with glass doors at the ends','Cable trays overhead, floor grates','Generators and battery rows','Screen wall with curved desks','Turnstiles, guard desk, lockers','Ring wall around the Core, in pieces that break','Big cooling units with real pipework']]];
+levels.innerHTML=L.map(([k,n,b,s,w,m])=>`<section style="--b:${b}"><div class="in"><h2>${n}</h2><p>${s}</p><div class="two"><figure><img src="${k}-now.webp" alt="${n} today, from above"><figcaption>In the game now</figcaption></figure><figure><img src="${k}-real.webp" alt="${n}, target layout from above"><figcaption>Target, from the image generator</figcaption></figure></div><div class="two" style="margin-bottom:0"><div><h3>What’s wrong</h3><ul>${w.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>What I’d build</h3><ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></section>`).join('');
+}</script></body></html>
