@@ -23,7 +23,7 @@ const choose = id => { plans[hero] = plan; hero = id; plan = plans[id] || []; ca
 const every = (id = hero) => locks.flatMap(h => h === hero ? plan : plans[h] || []).concat(locks.includes(id) ? [] : id === hero ? plan : plans[id] || []);
 const P = () => E.play(E.view(S), every(), 'shove').S;
 const heroOf = id => S.units.find(u => u.id === id);
-const UP = u => u.down ? .4 : u.kind === 'box' ? .85 : u.kind === 'person' ? 1.2 : u.type === 'tower' ? 4 : 1.42;
+const UP = u => u.down ? .4 : u.kind === 'box' ? .85 : u.kind === 'person' ? 1.2 : u.type === 'tower' ? 4 : u.kind === 'hero' ? 1.62 : 1.42;
 const place = (e, s) => { e.style.left = s[0] + 'px'; e.style.top = s[1] + 'px'; };
 const nameOf = u => u.name;
 const words = t => S && S.duo ? t.replace(/, next to you/g, ', run up to ' + E.RUN).replace(/\b1 energy/g, '1 point').replace(/energy/g, 'points') : t; // the two-point rules say points, and close-up cards run

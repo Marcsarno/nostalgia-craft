@@ -6,7 +6,7 @@ const HERO={dave:'Dave',aaron:'Aaron',chris:'Chris',marc:'Marc'};
 const SPACE={dave:26,aaron:8,chris:10,marc:3,mixamo:0};
 const QUICK=[['Walk','Mixamo|Walk'],['Run','Mixamo|Run'],['Stand','stand'],['T pose','tpose'],['Arms up','up'],['Squat','squat']];
 const CAM={Front:[0,1],'Three-quarter':[35,1],Side:[90,1],Back:[180,1],Face:[15,0],Hands:[20,2],Shoulders:[25,3],Feet:[40,4]};
-const S={hero:'marc',move:'Mixamo|Walk',show:'Skin',mate:true,play:true,speed:1,spot:true,joint:'',t:0,from:null,fade:0,blend:.3,with:'',amount:.5};
+const S={hero:'dave',move:'ready',show:'Skin',mate:false,play:true,speed:1,spot:true,joint:'',t:0,from:null,fade:0,blend:.3,with:'',amount:.5};
 
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.outputEncoding=THREE.sRGBEncoding; R.setPixelRatio(Math.min(devicePixelRatio||1,2)); $('view').prepend(R.domElement);
 const scene=new THREE.Scene(); scene.background=new THREE.Color('#cdbfc0');
@@ -14,7 +14,7 @@ scene.add(new THREE.HemisphereLight('#ffffff','#a89aa6',.85)); const sun=new THR
 const grid=new THREE.GridHelper(12,24,'#8f7f90','#b3a4ab'); scene.add(grid);
 const cam=new THREE.PerspectiveCamera(28,1,.05,60), eye={yaw:.5,pitch:.12,dist:6,at:new V3(0,.95,0)};
 const hue=(i,n)=>new THREE.Color().setHSL((i*.381966)%1,.75,.5);
-const figs={}; let moves=[], cur=[];
+const figs={}; let moves=[], cur=[], DT=0;
 
 // ---------- a figure: skin, skeleton lines, weight colours, moves fitted to his height
 function figure(g,key){
@@ -85,11 +85,11 @@ const POSE={ // test poses, in degrees round the hero's own axes: x = nod forwar
 function pose(f,t){
   f.o.position.y=0;
   if(S.move==='tpose'||POSE[S.move]){ f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].q); b.position.copy(f.rest[i].p); }); const P=POSE[S.move]; if(P){ f.o.updateMatrixWorld(true); const W={}, e=new THREE.Euler(), D=Math.PI/180; f.B.forEach((b,i)=>{ const n=f.name[i], par=f.name[f.B.indexOf(b.parent)], r=new Q4(); if(P[n]) r.setFromEuler(e.set(P[n][0]*D,P[n][1]*D,P[n][2]*D)); else if(par) r.copy(W[par].d); W[n]={d:r,w:r.clone().multiply(b.getWorldQuaternion(new Q4()))}; }); f.B.forEach((b,i)=>{ const par=f.name[f.B.indexOf(b.parent)]; b.quaternion.copy(par?W[par].w.clone().invert().multiply(W[f.name[i]].w):W[f.name[i]].w); }); f.o.updateMatrixWorld(true); f.o.position.y=-lowest(f,f.sole); } }
-  else if(S.move==='stand'&&f.rest[1].s) f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].s); b.position.copy(f.rest[i].p); });
-  else { const list=parts().map(([n,w])=>[fitClip(f,n==='stand'?'Mixamo|Stand':n),w]).filter(x=>x[0]&&x[1]>0); if(!list.length) return; const key=list.map(x=>x[0].name+x[0].uuid).join();
+  else if((S.move==='stand'||S.move==='ready')&&f.rest[1].s) f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].s); b.position.copy(f.rest[i].p); });
+  else { const list=parts().map(([n,w])=>[fitClip(f,n==='stand'||n==='ready'?'Mixamo|Stand':n),w]).filter(x=>x[0]&&x[1]>0); if(!list.length) return; const key=list.map(x=>x[0].name+x[0].uuid).join();
     if(f.on!==key){ f.mix.stopAllAction(); for(const[c]of list) f.mix.clipAction(c).reset().play(); f.on=key; } let l=0, sum=0; for(const[c,w]of list) sum+=w;
     for(const[c,w]of list){ const a=f.mix.clipAction(c); a.setEffectiveWeight(w/sum); a.time=Math.min(c===list[list.length-1][0]||!S.from?t:S.from.t,.99999)*c.duration; l+=c.lift*w/sum; } f.mix.update(0); arms(f); belly(f); f.o.updateMatrixWorld(true); const s=lowest(f,f.sole), y=Math.min(s,lowest(f,f.some)), m=S.move, air=loco(m)?(/run|sprint|jog/i.test(m)?.06:.004):9; f.o.position.y=Math.max(Math.min(l,-s+air),-y); }
-  f.o.updateMatrixWorld(true);
+  f.o.updateMatrixWorld(true); if(f===figs[S.hero]){ GEAR3D.wear(f,S,DT); DT=0; f.o.updateMatrixWorld(true); }
   if(f.lines.visible){ const Z=new V3(0,0,1), at=f.B.map(b=>new V3().setFromMatrixPosition(b.matrixWorld)), small=i=>/Hand\w+\d/.test(f.name[i])?.5:1;
     f.links.forEach(([a,b],i)=>{ const d=at[b].clone().sub(at[a]), l=d.length(), w=Math.min(.022,l*.16)*small(b); M.compose(at[a].clone().lerp(at[b],.5),new Q4().setFromUnitVectors(Z,l>1e-5?d.normalize():Z),new V3(w,w,l/2)); f.lines.setMatrixAt(i,M); });
     at.forEach((p,i)=>{ const r=.014*small(i); M.compose(p,new Q4(),new V3(r,r,r)); f.dots.setMatrixAt(i,M); }); f.lines.instanceMatrix.needsUpdate=f.dots.instanceMatrix.needsUpdate=true; }
@@ -99,7 +99,8 @@ function pose(f,t){
 function press(id,on){ $(id).setAttribute('aria-pressed',on); }
 function row(id,list,now,go){ $(id).replaceChildren(...list.map(([label,v])=>{ const b=document.createElement('button'); b.textContent=label; b.setAttribute('aria-pressed',v===now); b.onclick=()=>go(v); return b; })); }
 function draw(){
-  row('who',Object.entries(HERO).map(([k,n])=>[n,k]),S.hero,v=>{S.hero=v;draw();});
+  const K=GEAR3D.KIT[S.hero], form=GEAR3D.form(S.hero); GEAR3D.hide(); row('gear',K.forms.map((x,i)=>[x[0],i]),GEAR3D.now[S.hero],i=>{ GEAR3D.pick(S.hero,i,S.move); const k=K.moves[K.forms[i][1]]; if(!k&&S.move==='ready') S.move='stand'; else if(k&&!k.some(x=>x[1]===S.move)&&/^(stand|Mirror)/.test(S.move)) S.move='ready'; draw(); }); row('suits',K.moves[form[1]]||[],S.move,change); $('goggles').hidden=S.hero!=='aaron'; $('goggles').textContent=GEAR3D.up?'Put goggles down':'Lift goggles up';
+  row('who',Object.entries(HERO).map(([k,n])=>[n,k]),S.hero,v=>{ S.hero=v; if(!/^(stand|ready|tpose|up|squat)$/.test(S.move)&&!/Walk$|Run$/.test(S.move)) S.move='ready'; draw(); aim(); });
   row('quick',QUICK,S.move,change); row('show',['Skin','Skeleton','Bones only','Weights'].map(x=>[x,x]),S.show,v=>{S.show=v;draw();});
   row('cam',Object.keys(CAM).map(x=>[x,x]),S.cam,v=>{S.cam=v;aim();draw();});
   $('move').value=moves.some(m=>m.name===S.move)?S.move:''; $('wb').hidden=S.show!=='Weights'; press('mate',S.mate); press('play',S.play); $('play').textContent=S.play?'Playing':'Stopped'; press('spot',S.spot);
@@ -116,7 +117,7 @@ function aim(){ const[y,w]=CAM[S.cam]||CAM['Three-quarter'], f=figs[S.hero], p=n
   const asp=Math.min(1,cam.aspect); eye.dist=w===1?(S.mate?Math.max(4.9,5.1/cam.aspect):Math.max(4.7,3.1/asp)):[1.1,0,1.1,2.3,1.9][w]/Math.min(1,asp*1.1);
   eye.at=w===1?new V3(0,.95,0):w===0?q('Head').add(new V3(0,.1,0)):w===2?q('LeftHand').add(new V3(0,-.08,0)):w===3?q('Neck').add(new V3(0,-.1,0)):new V3(f.o.position.x,.35,0); }
 function size(){ const b=$('view').getBoundingClientRect(); R.setSize(b.width,b.height); cam.aspect=b.width/Math.max(1,b.height); cam.updateProjectionMatrix(); }
-let last=0; function frame(now){ const dt=Math.min(.1,(now-last)/1000||0); last=now; const c=moves.find(m=>m.name===S.move); if(c&&S.play&&!S.hold){ const two=moves.find(m=>m.name===S.with), d=two?c.duration*(1-S.amount)+two.duration*S.amount:c.duration; S.t=(S.t+dt*S.speed/d)%1; if(S.from){ S.from.t=(S.from.t+dt*S.speed/moves.find(m=>m.name===S.from.move).duration)%1; S.fade+=dt*S.speed; if(S.fade>=S.blend) S.from=null; } $('time').value=S.t*1000; } for(const f of cur) pose(f,S.t);
+let last=0; function frame(now){ const dt=Math.min(.1,(now-last)/1000||0); last=now; DT=dt; const c=moves.find(m=>m.name===S.move); if(c&&S.play&&!S.hold){ const two=moves.find(m=>m.name===S.with), d=two?c.duration*(1-S.amount)+two.duration*S.amount:c.duration; S.t=(S.t+dt*S.speed/d)%1; if(S.from){ S.from.t=(S.from.t+dt*S.speed/moves.find(m=>m.name===S.from.move).duration)%1; S.fade+=dt*S.speed; if(S.fade>=S.blend) S.from=null; } $('time').value=S.t*1000; } for(const f of cur) pose(f,S.t);
   cam.position.set(Math.sin(eye.yaw)*Math.cos(eye.pitch),Math.sin(eye.pitch),Math.cos(eye.yaw)*Math.cos(eye.pitch)).multiplyScalar(eye.dist).add(eye.at); cam.lookAt(eye.at); R.render(scene,cam); requestAnimationFrame(frame); }
 const fingers=new Map(); let gap=0; const v=$('view');
 v.onpointerdown=e=>{ fingers.set(e.pointerId,[e.clientX,e.clientY]); v.setPointerCapture(e.pointerId); gap=0; };
@@ -125,13 +126,13 @@ v.onpointermove=e=>{ const p=fingers.get(e.pointerId); if(!p) return; const dx=e
 v.onpointerup=v.onpointercancel=e=>{ fingers.delete(e.pointerId); gap=0; }; v.oncontextmenu=e=>e.preventDefault(); v.addEventListener('wheel',e=>{ e.preventDefault(); eye.dist=THREE.MathUtils.clamp(eye.dist*Math.exp(e.deltaY*.001),.4,14); },{passive:false});
 $('move').onchange=e=>{ change(e.target.value); }; $('with').onchange=e=>{ S.with=e.target.value; draw(); }; $('amount').oninput=e=>{ S.amount=e.target.value/100; $('am').textContent=e.target.value+'%'; }; $('blend').oninput=e=>{ S.blend=+e.target.value; $('bl').textContent=S.blend.toFixed(2)+' s'; };
 $('joint').onchange=e=>{ S.joint=e.target.value; draw(); }; $('speed').oninput=e=>{ S.speed=e.target.value/100; $('sp').textContent=e.target.value+'%'; };
-$('time').oninput=e=>{ S.play=false; S.from=null; S.t=e.target.value/1000; press('play',false); $('play').textContent='Stopped'; }; $('play').onclick=()=>{ S.play=!S.play; draw(); }; $('spot').onclick=()=>{ S.spot=!S.spot; draw(); }; $('mate').onclick=()=>{ S.mate=!S.mate; aim(); draw(); }; $('space').oninput=e=>{ figs[S.hero].space=+e.target.value; $('as').textContent=e.target.value+'°'; figs[S.hero].clips={}; figs[S.hero].on=null; };
+$('time').oninput=e=>{ S.play=false; S.from=null; S.t=e.target.value/1000; press('play',false); $('play').textContent='Stopped'; }; $('play').onclick=()=>{ S.play=!S.play; draw(); }; $('spot').onclick=()=>{ S.spot=!S.spot; draw(); }; $('goggles').onclick=()=>{ GEAR3D.up=1-GEAR3D.up; draw(); }; $('mate').onclick=()=>{ S.mate=!S.mate; aim(); draw(); }; $('space').oninput=e=>{ figs[S.hero].space=+e.target.value; $('as').textContent=e.target.value+'°'; figs[S.hero].clips={}; figs[S.hero].on=null; };
 addEventListener('resize',size); new ResizeObserver(size).observe(v);
 
-const L=new THREE.GLTFLoader(), got={}, files=['dave','aaron','chris','marc','mixamo','moves'];
-Promise.all(files.map(n=>new Promise((ok,no)=>L.load(`models/${n}.glb`,ok,e=>{ got[n]=e.loaded; $('wait').textContent='Loading the heroes… '+(Object.values(got).reduce((a,b)=>a+b,0)/1048576).toFixed(1)+' of about 10 MB'; },no)))).then(g=>{
-  files.forEach((n,i)=>{ if(n!=='moves') figs[n]=figure(g[i],n); }); moves=g[5].animations; const nice=n=>n.replace(/^(q|m|p|t|gs|sg)_/,'').replace(/_/g,' ');
-  const groups={Mixamo:'Mixamo',Yola:"Yola's moves",Quaternius:'Quaternius'}; for(const[id,first]of[['move','Choose a move'],['with','Nothing mixed in']]) $(id).replaceChildren(new Option(first,''),...Object.entries(groups).map(([k,t])=>{ const o=document.createElement('optgroup'); o.label=t; for(const m of moves) if(m.name.startsWith(k+'|')) o.append(new Option(nice(m.name.split('|')[1]),m.name)); return o; }));
+const L=new THREE.GLTFLoader(), got={}, files=['dave','aaron','chris','marc','mixamo','moves'], armed=GEAR3D.load(scene,L);
+Promise.all(files.map(n=>new Promise((ok,no)=>L.load(`models/${n}.glb`,ok,e=>{ got[n]=e.loaded; $('wait').textContent='Loading the heroes… '+(Object.values(got).reduce((a,b)=>a+b,0)/1048576).toFixed(1)+' of about 14 MB'; },no)))).then(async g=>{ await armed;
+  files.forEach((n,i)=>{ if(n!=='moves') figs[n]=figure(g[i],n); }); moves=g[5].animations; for(const n of['Quaternius|q_Melee_Hook','Quaternius|q_Sword_Regular_A','Quaternius|q_Sword_Heavy_Combo','Yola|pistol_idle','Yola|pistol_walk']) moves.push(GEAR3D.mirror(moves.find(m=>m.name===n))); const nice=n=>n.replace(/^(q|m|p|t|gs|sg)_/,'').replace(/_/g,' ');
+  const groups={Mixamo:'Mixamo',Yola:"Yola's moves",Quaternius:'Quaternius',Mirror:'Left-handed copies'}; for(const[id,first]of[['move','Choose a move'],['with','Nothing mixed in']]) $(id).replaceChildren(new Option(first,''),...Object.entries(groups).map(([k,t])=>{ const o=document.createElement('optgroup'); o.label=t; for(const m of moves) if(m.name.startsWith(k+'|')) o.append(new Option(nice(m.name.split('|')[1]),m.name)); return o; }));
   $('joint').replaceChildren(new Option('All joints',''),...figs.marc.name.filter(n=>!/(4|_End)$/.test(n)).map(n=>new Option(n,n)));
   const h=new URLSearchParams(window.VIEW||''); for(const[k,x]of h) S[k]=x==='0'?false:x==='1'?true:x; if(h.has('at')){ S.play=false; S.t=+h.get('at'); }
   size(); S.cam=S.cam||'Three-quarter'; draw(); aim(); $('wait').remove(); requestAnimationFrame(frame); window.VIEWER={S,figs,eye,draw,aim,pose,point,moves,cam}; window.READY=1;

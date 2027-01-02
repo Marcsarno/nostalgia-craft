@@ -39,6 +39,7 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 - cards.js holds all four kits, the cut cards and team-up ideas. Marc marks each Keep, Change or Cut on the private page and pastes his picks.
 - His rules: every kit fun on its own, no "marking a target", Chris easiest, others can be more complex, a mix of basics and interesting cards, deck not too big or small. Recipe: 12 cards, 6 basic, 4 special, 1 heal, 1 big, plus one own move every round and the save rule.
 - Heroes get their own weapons, made by Marc. Never put the robots' weapons on them.
+- His hero weapons are in the street game and the rig viewer since January 2 (see rig-tools/README.md). In the street game they only change the look; Dave always holds the hammer and Marc the fist. The kits page was changed to fit them: Dave's shield cards became Brace and Boomstick, Marc got Hot Blade and Full Charge. All untested, waiting for his picks.
 - He wants breakable environments; another AI makes levels from level-kit/.
 
 ## Still open

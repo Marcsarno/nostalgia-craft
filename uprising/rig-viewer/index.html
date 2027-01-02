@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Uprising rig viewer</title>
-<meta name="claude:search" content="A 3D rig viewer for the four Uprising heroes: Dave, Aaron, Chris and Marc. Pick one hero, play walk, run and over a hundred other moves, slow them down, and look at the skin, the skeleton or the joint weights from any side, with a Mixamo figure doing the same move alongside. Character inspector, animation viewer, skeleton checker.">
+<meta name="claude:search" content="A 3D rig viewer for the four Uprising heroes: Dave, Aaron, Chris and Marc. Pick one hero and a weapon, play walk, run and over a hundred other moves, slow them down, and look at the skin, the skeleton or the joint weights from any side, with a Mixamo figure doing the same move alongside. Character inspector, animation viewer, skeleton checker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -10,7 +10,7 @@ header{grid-column:1/-1;display:flex;gap:6px 18px;align-items:center;flex-wrap:w
 h1{font-size:20px;font-weight:800;margin:0}
 button,select,input{font:inherit;color:inherit}
 button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#fff;cursor:pointer}
-button[aria-pressed=true]{background:#e8622c;color:#fff;font-weight:600}
+[hidden]{display:none!important}button[aria-pressed=true]{background:#e8622c;color:#fff;font-weight:600}
 :focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 .row{display:flex;gap:6px;flex-wrap:wrap}.row>button{flex:1 1 auto}
 header .row{flex:1 1 260px}header button{background:#55425f}
@@ -30,8 +30,9 @@ dl{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;margin:0;font-s
 <header><h1>Uprising rig viewer</h1><div class="row" id="who" role="group" aria-label="Hero"></div></header>
 <div id="view"><div id="wait" role="status">Loading the heroes…</div><div id="tag"></div></div>
 <aside>
+<section><h2>Weapon</h2><div class="row" id="gear"></div><div class="row" id="suits" style="margin-top:6px"></div><div class="row" style="margin-top:6px"><button id="goggles" hidden>Put goggles down</button></div></section>
 <section><h2>Move</h2><div class="row" id="quick"></div><p style="height:8px"></p><label class="small" for="move">All moves</label><select id="move"></select></section>
-<section><h2>Show</h2><div class="row" id="show"></div><div class="row" style="margin-top:6px"><button id="mate" aria-pressed="true">Mixamo figure alongside</button></div></section>
+<section><h2>Show</h2><div class="row" id="show"></div><div class="row" style="margin-top:6px"><button id="mate" aria-pressed="false">Mixamo figure alongside</button></div></section>
 <section id="wb"><h2><label for="joint">Weights of one joint</label></h2><select id="joint"></select><p class="small">Red follows the joint fully, blue not at all.</p></section>
 <section><h2>Look from</h2><div class="row" id="cam"></div></section>
 <section><div class="row"><button id="play" aria-pressed="true">Playing</button><button id="spot" aria-pressed="true">On the spot</button></div><label class="small" for="speed">Speed <span id="sp">100%</span></label><input id="speed" type="range" min="5" max="150" step="5" value="100"><label class="small" for="time">Step through</label><input id="time" type="range" min="0" max="1000" value="0"></section>
@@ -42,5 +43,6 @@ dl{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;margin:0;font-s
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>self.createImageBitmap = undefined; /* makes the loader open pictures inside model files as plain images: the live page may block the other way */</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="gear.js"></script>
 <script src="viewer.js"></script>
 </body></html>
