@@ -22,7 +22,7 @@ function ideas(S, u, rnd) {
 // The next thing this hero should do, or null to stop.
 function next(S, id, skill, rnd) {
   const sk = SKILL[skill], u = K.get(S, id); if (!u || u.down || u.out) return null; const look = sk.fear > .3, N = () => sk.noise ? (rnd() + rnd() + rnd() - 1.5) * sk.noise : 0;
-  const base = value(S, sk, look ? K.forecast(S) : null); let all = ideas(S, u, rnd).map(a => { const D = K.clone(S), log = K.act(D, a); return log ? { a, D, v: value(D, sk, null) + N() } : null; }).filter(Boolean); if (!all.length) return null;
+  const base = value(S, sk, look ? K.forecast(S) : null); let all = ideas(S, u, rnd).map(a => { const D = K.clone(S), log = K.act(D, a); return log ? { a, D, log, v: value(D, sk, null) + N() } : null; }).filter(Boolean); if (!K.awake(S).some(r => !r.ours)) all = all.filter(x => x.a.t !== 'card' || x.a.u === 'own' && u.id === 'aaron' || x.log.some(l => l.t === 'hurt' || l.t === 'heal' && l.n > 3)); /* nobody there: no swinging at air */ if (!all.length) return null;
   if (sk.dumb && rnd() < sk.dumb) { const L = all.filter(x => x.a.t === 'card' || x.a.t === 'walk'); if (L.length) { const g = L.sort((a, b) => b.v - a.v).slice(0, Math.max(3, L.length / 2)); return g[rnd() * g.length | 0].a; } }
   all.sort((a, b) => b.v - a.v); if (look) { all = all.slice(0, 11).concat(all.slice(11).filter(x => x.a.t === 'walk' || x.a.self)); for (const x of all) x.v = value(x.D, sk, K.forecast(x.D)) + N(); all.sort((a, b) => b.v - a.v); } const b = all[0]; return b.v > base - (sk.noise ? 2 : .1) ? b.a : null;
 }
