@@ -13,12 +13,12 @@ def swing(a,b): a,b=unit(a),unit(b); v=np.cross(a,b); s=np.linalg.norm(v); retur
 SCALE={'Aaron':.9855,'Chris':.9864,'Marc-Fist':1.004} # his fitted bodies against ours
 def place(f,n,mv=(0,0,0)): m=C@np.array(json.load(open(f'{FIT}/{f}.json'))[n])@np.linalg.inv(C); m=m.copy(); m[:3,3]/=SCALE.get(f,1); m[:3,3]+=mv; return m
 # loadout: weapon, its place (from Marc's fitted scene), and what each hand holds: point and thumb direction in the weapon's own space, grip thickness, knuckle direction or None to let it turn freely
-GUN=dict(at=(0,-.005,0),up=(0,1,-.12),out=(0,0,1),r=.021,trig=1)
+GUN=dict(at=(0,-.004,-.012),up=(0,1,.33),out=(0,0,1),r=.021,trig=(0,.021,.040)) # the grips lean: their top is further forward than their foot; trig: where the finger pad rests
 SIZE={'Arc-Pistol':1.35,'Precision-Pulse':1.3} # Marc, January 2: the pistol a little bigger, the rifle bigger
 JOB={
 'dave':      [('dave',[('Hammer','Dave-Hammer','Hammer',(0,0,.035))],{'Right':dict(at=(0,0,0),up=(0,1,0),r=.027),'Left':dict(at=(0,.31,0),up=(0,1,0),r=.027)})
              ,('dave-shotgun',[('Energy-Shotgun','Dave-Energy-Shotgun','Energy-Shotgun',(0,0,.05))],{'Right':dict(GUN,r=.026),'Left':dict(at=(0,.02,.36),up=(0,0,1),r=.040,palm=(0,1,0))})],
-'aaron':     [('aaron',[('Arc-Pistol','Aaron','Arc-Pistol',(0,0,0)),('Drone-Backpack','Aaron','Drone-Backpack',(0,.01,-.005))],{'Right':dict(GUN,r=.022)})],
+'aaron':     [('aaron',[('Arc-Pistol','Aaron','Arc-Pistol',(0,0,0)),('Drone-Backpack','Aaron','Drone-Backpack',(0,.01,-.005))],{'Right':dict(GUN,r=.022),'Left':dict(at=(0,-.016,-.014),up=(0,1,.33),out=(0,0,1),r=.040,aim=1)})], # Left: wraps the right hand, only when he aims
 'chris':     [('chris',[('Precision-Pulse','Chris','Precision-Pulse',(0,.015,.02)),('Tracker','Chris','Tracker',(0,.01,0))],{'Right':dict(GUN,r=.021),'Left':dict(at=(0,.045,.31),up=(0,0,1),r=.028,palm=(0,1,0))})],
 'marc':      [('marc',[('Fist','Marc-Fist','Fist',(0,0,0))],{})]}
 def depth(bt,q,far=.25): # distance from the body, minus inside
@@ -72,7 +72,13 @@ def shape(h): # the hero, with what his new gear replaces taken away
         M=z['M']; UV=UV.copy(); nP=[];nN=[];nU=[];nI=[];drop=np.zeros(len(IX),bool); base=len(P); rng=np.random.default_rng(3)
         def flat(p,u): # a loose triangle of one color
             nonlocal base; n=np.cross(p[1]-p[0],p[2]-p[0]); nP.append(p); nN.append(np.tile(n/max(1e-12,np.linalg.norm(n)),(3,1))); nU.append(np.tile(u,(3,1))); nI.append([base,base+1,base+2]); base+=3
-        for t in np.where(ok&(M>0))[0]: drop[k[t]]=True; flat(back(Q[T[t]]),(brow if M[t]==1 else hair)[rng.integers(len(brow if M[t]==1 else hair))])
+        fc=P[IX].mean(1); skin=uvh[(hd[IX].min(1)>.9)&(abs(px-[240,162,104]).max(1)<12)&(fc[:,1]>1.5)&(fc[:,1]<1.6)]; grey=uvh[(hd[IX].min(1)>.9)&(abs(lum-140)<22)&(np.ptp(px,axis=1)<30)&(fc[:,1]>1.5)&(fc[:,1]<1.62)&(fc[:,2]<.03)]; print('  forehead colors',len(skin),len(grey)); mid=np.array([0,1.60,.02])
+        for t in np.where(ok&(M>0))[0]: # what the painted goggles covered: bare forehead in front, short grey hair at the temples; the rest is white hair
+            drop[k[t]]=True; q=back(Q[T[t]]); c=q.mean(0); front=abs(c[0])<.086 and c[2]>.055
+            flat(q,(hair[rng.integers(len(hair))] if M[t]!=1 else skin[0] if front else grey[0]))
+            if M[t]==1: nN[-1]=(lambda d:d/np.linalg.norm(d,axis=1,keepdims=True))((q-mid)*[1,.8,1])
+        crn=im[np.clip((UV[IX][...,1]*S[0]).astype(int),0,S[0]-1),np.clip((UV[IX][...,0]*S[1]).astype(int),0,S[1]-1)].mean(2).min(1); ed=np.where(~drop&(hd[IX].min(1)>.9)&(fc[:,1]>1.606)&(fc[:,1]<1.67)&(fc[:,2]>.05)&(abs(fc[:,0])<.10)&((crn<105)|(lum<105)))[0]; print('  dark rims',len(ed))
+        for t in ed: drop[t]=True; flat(P[IX[t]],skin[0]); nN[-1]=(lambda d:d/np.linalg.norm(d,axis=1,keepdims=True))((P[IX[t]]-mid)*[1,.8,1]) # slivers of the old goggle frame
         for p in json.load(open(f'{FIT}/Aaron-extra.json')): flat(back(np.array(p)[:,[0,2,1]]*[1,1,-1]),hair[rng.integers(len(hair))])
         n0=len(P); P=np.vstack([P]+nP); N=np.vstack([N]+nN); UV=np.vstack([UV]+nU); w=np.zeros((len(P)-n0,W.shape[1])); w[:,r['BN'].index('Head')]=1; W=np.vstack([W,w]); IX=np.vstack([IX[~drop],nI]); print('  recolored',drop.sum(),'hair colors',len(hair),'brow',len(brow))
     u=np.zeros(len(P),bool); u[IX]=1; re=np.cumsum(u)-1; r.update(P=P[u],N=N[u],UV=UV[u],W=W[u],IX=re[IX]); return r
@@ -117,8 +123,9 @@ for h,jobs in JOB.items():
                 fl=Rh.T@f; sw=math.degrees(abs(math.asin(np.clip(fl@hf,-1,1)))); c=bend*.5+max(0,bend-35)*3+max(0,sw-15)*1.5+pen*2500+abs(t)*.25+short*4000
                 if best is None or c<best[0]: best=(c,e,wp,Rh,d,bend,pen,t,short,DS,s0)
         return best,G,up,rr
+    LAST=[None,None]
     def grip(S,g,Mw): # returns turns of the joints of one arm
-        best,G,up,rr=reach(S,g,Mw); hd,hf,hn=handframe(S); side=1 if S=='Left' else -1; sh,el,wr=J[S+'Arm'],J[S+'ForeArm'],J[S+'Hand']
+        best,G,up,rr=reach(S,g,Mw); LAST[0],LAST[1]=best[3],best[2]; hd,hf,hn=handframe(S); side=1 if S=='Left' else -1; sh,el,wr=J[S+'Arm'],J[S+'ForeArm'],J[S+'Hand']
         c,e,wp,Rh,d,bend,pen,t,short,DS,s0=best; print(f'  {h} {S}: wrist bends {bend:.0f}, sideways ok, elbow turned {t}, too close to the body {pen*1e3:.0f} mm, out of reach {short*1e3:.0f} mm')
         D={S+'Shoulder':DS}; DA=swing(DS@(el-sh),e-s0)@DS; u=unit(e-s0); f=unit(wp-e); DF=swing(DA@(wr-el),f)@DA
         z=DF@hf; z=unit(z-f*(z@f)); y=Rh@hf; y=y-f*(y@f); tw=math.atan2(np.cross(z,y)@f,z@y) if np.linalg.norm(y)>.2 else 0; DA2=rot(u,tw*.28)@DA; DF=rot(f,tw*.68)@DF; print('    forearm roll',round(math.degrees(tw))); D.update({S+'Arm':DA2,S+'ForeArm':DF,S+'Hand':Rh})
@@ -127,11 +134,23 @@ for h,jobs in JOB.items():
         for fn in('Index','Middle','Ring','Pinky'):
             cur=Rh; base=M[S+'Hand']; tot=0
             for k in(1,2,3):
-                b=f'{S}Hand{fn}{k}'; nx=f'{S}Hand{fn}{k+1}'; pr=world(D)[PAR[b]]; jt=pr[0]@(J[b]-J[PAR[b]])+pr[1]; okd=None; th=.0095*(1.25 if h in('dave','chris') else 1); cap=lim[k-1]*(.42 if fn=='Index' and g.get('trig') and k<3 else 1)
+                b=f'{S}Hand{fn}{k}'; nx=f'{S}Hand{fn}{k+1}'; pr=world(D)[PAR[b]]; jt=pr[0]@(J[b]-J[PAR[b]])+pr[1]; okd=None; th=.0095*(1.25 if h in('dave','chris') else 1); cap=lim[k-1]
                 for a in range(0,int(cap)+1,3):
                     R=cur@rot(hinge(b),math.radians(a)); tip=jt+R@(J[nx]-J[b]); mid=(jt+tip)/2; dist=lambda p:np.linalg.norm(np.cross(p-G,axis)); okd=R
                     if a>8 and min(dist(mid),dist(tip))<rr+th: break
                 D[b]=okd; cur=okd
+        if g.get('trig'): # the trigger finger leaves the grip and lies on the trigger
+            goal=Mw[:3,:3]@np.array(g['trig'])+Mw[:3,3]; b=[f'{S}HandIndex{k}' for k in(1,2,3,4)]; j0=world(D)[PAR[b[0]]]; j0=j0[0]@(J[b[0]]-J[PAR[b[0]]])+j0[1]; fb=None
+            for sp in range(-18,19,6):
+                R0=rot(Rh@np.cross(hd,hf),math.radians(sp))@Rh
+                for a1 in range(0,71,7):
+                    R1=R0@rot(hinge(b[0]),math.radians(a1)); p1=j0+R1@(J[b[1]]-J[b[0]])
+                    for a2 in range(0,96,8):
+                        R2=R1@rot(hinge(b[1]),math.radians(a2)); p2=p1+R2@(J[b[2]]-J[b[1]])
+                        for a3 in(8,20,35,50):
+                            R3=R2@rot(hinge(b[2]),math.radians(a3)); pad=p2+R3@(J[b[3]]-J[b[2]])*.75; e_=np.linalg.norm(pad-goal)+abs(sp)*1e-4+abs(a3-a2*.5)*1e-5
+                            if fb is None or e_<fb[0]: fb=(e_,R1,R2,R3,a1,a2,a3,sp)
+            D[b[0]],D[b[1]],D[b[2]]=fb[1:4]; print('    trigger finger misses by %.0f mm'%(fb[0]*1e3),fb[4:])
         # thumb: closes over the other side
         bb=f'{S}HandThumb1'; best=None
         for a in range(-10,71,8):
@@ -158,7 +177,9 @@ for h,jobs in JOB.items():
         hands={S:dict(g,r=g['r']*SIZE.get(gear[0][0],1)**.6) for S,g in hands.items()}
         if h=='dave': Ms[gear[0][0]]=settle(gear[0][0],Ms[gear[0][0]],hands,form)
         main=Ms[gear[0][0]]
+        far={}
         for S,g in hands.items():
+            if g.get('aim'): far[S]=({**D,**grip(S,g,main)},LAST[0],LAST[1]); continue
             for b in BN:
                 if b.startswith(S) and ('Arm' in b or 'Hand' in b or 'Shoulder' in b): D.pop(b)
             D.update(grip(S,g,main))
@@ -170,9 +191,15 @@ for h,jobs in JOB.items():
         o={'gear':{},'bone':{},'fingers':{}}
         for w,m in Ms.items():
             b=at[w]; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]; mg=m.copy(); mg[1,3]+=lift; o['gear'][w]=[round(float(v),4) for v in mg.T.ravel()]; o['bone'][w]=[b]+[round(float(v),5) for v in (np.linalg.inv(X)@m).T.ravel()]
+        M0=M
         for S,g in hands.items():
+            M=world(far[S][0]) if S in far else M0
             o['fingers'][S]={b:[round(float(x),5) for x in((M[PAR[b]][0]@RB[PAR[b]]).T@M[b][0]@RB[b]).T.ravel()] for b in BN if b.startswith(S+'Hand') and b!=S+'Hand' and not b.endswith('4')}
-            b=S+'Hand'; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]; o.setdefault('hand',{})[S]=[round(float(v),5) for v in (np.linalg.inv(main)@X).T.ravel()] # the hand, seen from the weapon
+            o.setdefault('at',{})[S]=list(g['at']); b=S+'Hand'; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]
+            if S in far: X[:3,:3]=far[S][1]@RB[b]; X[:3,3]=far[S][2]
+            o.setdefault('hand',{})[S]=[round(float(v),5) for v in (np.linalg.inv(main)@X).T.ravel()] # the hand, seen from the weapon
+        M=M0; hd,hf,hn=handframe('Left'); vx=W[:,I['LeftHand']]>.95
+        if vx.any() and h!='marc': o['palm']=[round(float(v),5) for v in RB['LeftHand'].T@(hd*np.linalg.norm(J['LeftHandMiddle1']-J['LeftHand'])+hn*(np.quantile((P[vx]-J['LeftHand'])@hn,.04)-.022))] # the middle of something held in the left hand, seen from its joint
         o['pose']={b:[round(float(x),5) for x in((M[PAR[b]][0]@RB[PAR[b]]).T@M[b][0]@RB[b]).T.ravel()] for b in BN if any(k in b for k in('Shoulder','Arm','Hand')) and not b.endswith('4')}
         res[form]=o; print(form,'points',len(Q),'triangles',len(r['IX']))
 json.dump(res,open(OUT+'/hold.json','w'))
