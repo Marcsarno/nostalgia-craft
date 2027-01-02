@@ -36,7 +36,7 @@ L.push({ id: 'bowl', name: 'Tenpin Lanes', n: 2, mood: 'neon', w: 30, h: 22,
   walls: [[-.3, -.4, 30.3, -.4, 'tall'], [-.25, 0, -.25, 21, 'tall'], [30.25, 0, 30.25, 21, 'tall']],
   props: [
     ...[5.5, 8.5, 11.5, 14.5, 17.5, 20.5, 23.5].map(x => ['Lane-Module', x, 3.4]),
-    ['Ball-Return', 7, 8.2], ['Ball-Return', 13, 8.2], ['Ball-Return', 19, 8.2], ['Ball-Return', 24.8, 8.2], ['Score-Console', 10, 8], ['Score-Console', 16, 8], ['Score-Console', 22, 8],
+    ['Lane-Divider-Bench', 7, 5.2, 90], ['Ball-Rack', 10, 4, 90], ['Lane-Divider-Bench', 13, 5.2, 90], ['Ball-Rack', 16, 4, 90], ['Lane-Divider-Bench', 19, 5.2, 90], ['Ball-Rack', 22, 4, 90], ['Lane-Divider-Bench', 24.6, 5.2, 90], ['Ball-Return', 7, 8.2], ['Ball-Return', 13, 8.2], ['Ball-Return', 19, 8.2], ['Ball-Return', 24.8, 8.2], ['Score-Console', 10, 8], ['Score-Console', 16, 8], ['Score-Console', 22, 8],
     ['Bowling-Seats', 5, 10], ['Bowling-Seats', 8.5, 10], ['Bowling-Seats', 11.5, 10], ['Bowling-Seats', 17.5, 10], ['Bowling-Seats', 20.5, 10], ['Bowling-Seats', 24, 10],
     ['Ball-Rack', 14.5, 11], ['Ball-Rack', 6.8, 12], ['Ball-Rack', 22.5, 12],
     ['Corner-Booth', 1.6, 3.6, 90], ['Corner-Booth', 1.6, 7, 90], ['Corner-Booth', 27.9, 3.6, 270], ['Corner-Booth', 27.9, 7, 270],

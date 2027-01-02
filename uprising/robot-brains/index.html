@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Robot brains</title>
+<meta name="claude:search" content="A top-down test board for the enemy robots in a hex tactics game. Pick a situation or a whole level, play it round by round, re-roll the luck, and tap a robot to see what it weighed up. Plum and sand colours, flat hex map with speech bubbles over the robots.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:#2c2338;color:#f6ede2;color-scheme:dark;font:500 16px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;display:grid;grid-template:"top" auto "board" minmax(0,1fr) "side" auto/minmax(0,1fr);overflow:hidden}
+header{grid-area:top;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;padding:10px 16px}
+h1{font-size:24px;line-height:1.05;margin:0;font-weight:700}
+select,button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;min-height:44px;border:0;border-radius:8px;color:inherit;background:#4a3d5c;padding:8px 12px}
+select{width:100%;font-size:16px}button{cursor:pointer}button:disabled{opacity:.45}:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+main{grid-area:board;position:relative;overflow:hidden;background:#3a2f49}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#say{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.b{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#2c2338;font-weight:700;font-size:15px;line-height:1.15;padding:5px 9px;border-radius:9px;white-space:nowrap}
+.b:after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.n{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:21px;text-shadow:0 0 4px #2c2338,0 0 4px #2c2338,0 1px 2px #2c2338;animation:u 1s forwards}@keyframes u{to{margin-top:-30px;opacity:0}}
+#round{position:absolute;left:12px;top:10px;background:#2c2338;border-radius:7px;padding:3px 10px;font-weight:700}
+aside{grid-area:side;padding:12px 16px 14px;display:grid;gap:10px;align-content:start}
+#look{margin:0;max-width:62ch}#go{display:flex;gap:8px}#go button{flex:1}#play{background:#ffd24a;color:#2c2338}
+#why h2{font-size:18px;margin:0 0 2px}#why p{margin:0 0 6px;color:#d8cadf}#why ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+#why li{position:relative;padding:5px 10px;border-radius:6px;background:#3a2f49;overflow:hidden;display:flex;justify-content:space-between;gap:10px}#why li i{position:absolute;inset:0 auto 0 0;background:#6b4a5f}#why li:first-child i{background:#b5472f}#why li span{position:relative}
+@media(max-width:899px){aside{max-height:42vh;overflow-y:auto}#why li:nth-child(n+4){display:none}}
+@media(min-width:900px),(orientation:landscape){body{grid-template:"top board" auto "side board" minmax(0,1fr)/minmax(270px,360px) minmax(0,1fr)}header{grid-template-columns:minmax(0,1fr);padding-top:18px}h1{font-size:34px}aside{overflow-y:auto;max-height:none}#go{flex-wrap:wrap}#play{flex-basis:100%}}
+@media(orientation:landscape) and (max-height:500px){h1{display:none}header{padding:10px 12px 0}body{grid-template-columns:270px minmax(0,1fr)}aside{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.n{animation:none}}
+</style></head><body>
+<header><h1>Robot brains</h1><select id="pick" aria-label="Situation"></select></header>
+<main><canvas id="c"></canvas><div id="say"></div><div id="round"></div></main>
+<aside><p id="look"></p><div id="go"><button id="play">Play round</button><button id="luck">New luck</button><button id="auto">Play all</button></div><div id="why"></div></aside>
+<script src="props.js"></script><script src="cards.js"></script><script src="ai.js"></script><script src="rules.js"></script><script src="levels.js"></script><script src="run.js"></script><script src="bot.js"></script><script src="scenes.js"></script><script src="page.js"></script>
+</body></html>
