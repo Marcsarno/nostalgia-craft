@@ -1,0 +1,4663 @@
+{
+ "formatVersion": 1,
+ "id": "maple-street",
+ "name": "Maple Street",
+ "idea": "Wreck two of three signal towers: gas station, park, lumber yard.",
+ "grid": {
+  "type": "hex-rows",
+  "width": 64,
+  "height": 44,
+  "shiftedRows": "odd",
+  "hexWidth": 1,
+  "rowStep": 0.866,
+  "feetPerHex": 5
+ },
+ "goal": {
+  "type": "wreck-towers",
+  "need": 2
+ },
+ "groundLegend": {
+  ".": "grass",
+  "r": "road",
+  "w": "walk",
+  "p": "path",
+  "l": "lot",
+  "d": "dirt",
+  "v": "drive",
+  "k": "deck",
+  "s": "sand",
+  "~": "water"
+ },
+ "groundColors": {
+  "road": "#8a808a",
+  "walk": "#dccfbf",
+  "lot": "#a69ba1",
+  "grass": "#8fae56",
+  "path": "#d8cab8",
+  "dirt": "#bda27d",
+  "water": "#5f9fb8",
+  "drive": "#c9beb6",
+  "deck": "#b98f66",
+  "sand": "#e0c68e"
+ },
+ "ground": [
+  "..............................pp...........ddddddddddddddddddddd",
+  "..............................pp...........ddddddddddddddddddddd",
+  "llllllllllllllllll............pp....~~~~...ddddddddddddddddddddd",
+  "llllllllllllllllll...........pppp..~~~~~~..ddddddddddddddddddddd",
+  "llllllllllllllllll..........pppppp.~~~~~~..ddddddddddddddddddddd",
+  "llllllllllllllllll.........pppppppp~~~~~~..ddddddddddddddddddddd",
+  "llwwwwwwwwwwllllll.........pppppppp.~~~~...ddddddddddddddddddddd",
+  "llllllllllllllllll.........pppppppp........ddddddddddddddddddddd",
+  "llllllllllllllllll.ppppppppppppppppppppppppddddddddddddddddddddd",
+  "llllllllllllllllll.........pppppppp........ddddddddddddddddddddd",
+  "llllllllllllllllll..........pppppp.........ddddddddddddddddddddd",
+  "llllllllllllllllll...sssssss.pppp..........dddddddddddlllllddddd",
+  "llllllllllllllllll...sssssss..pp...........dddddddddddlllllddddd",
+  "llllllllllllllllll...sssssss..pp...........dddddddddddlllllddddd",
+  "llllllllllllllllll...sssssss..pp...........dddddddddddlllllddddd",
+  "....lllll....llll....sssssss..pp...........dddddddddddlllllddddd",
+  "....lllll....llll.............pp...........lllllllllllllllllllll",
+  "....lllll....llll.............pp...........lllllllllllllllllllll",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwrrrrrrwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "............................wrrrrrrwwwwwwwwwwwwwww..............",
+  "............................wrrrrrrwllllllllllllll..............",
+  "............................wrrrrrrwllllllllllllll..............",
+  "............................wrrrrrrwllllllllllllll..............",
+  "....kkkk..........kkkk......wrrrrrrwllllllllllllll......kkkk....",
+  "...........vv...............wrrrrrrwllllllllllllll.vv...........",
+  "...........vv............vv.wrrrrrrwllllllllllllll.vv...........",
+  "...........vv............vv.wrrrrrrwllllllllllllll.vv...........",
+  "...........vv............vv.wrrrrrrwllllllllllllll.vv...........",
+  "...........vv............vv.wrrrrrrwllllllllllllll.vv...........",
+  ".....pp....vv......pp....vv.wrrrrrrwllllllllllllll.vv....pp.....",
+  ".....pp....vv......pp....vv.wrrrrrrwllllllllllllll.vv....pp.....",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwrrrrrrwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+ ],
+ "props": [
+  {
+   "id": "p1",
+   "kind": "store",
+   "x": 2,
+   "y": 2,
+   "w": 9,
+   "d": 4,
+   "hexes": [
+    [2, 2],
+    [3, 2],
+    [4, 2],
+    [5, 2],
+    [6, 2],
+    [7, 2],
+    [8, 2],
+    [9, 2],
+    [10, 2],
+    [2, 3],
+    [3, 3],
+    [4, 3],
+    [5, 3],
+    [6, 3],
+    [7, 3],
+    [8, 3],
+    [9, 3],
+    [10, 3],
+    [2, 4],
+    [3, 4],
+    [4, 4],
+    [5, 4],
+    [6, 4],
+    [7, 4],
+    [8, 4],
+    [9, 4],
+    [10, 4],
+    [2, 5],
+    [3, 5],
+    [4, 5],
+    [5, 5],
+    [6, 5],
+    [7, 5],
+    [8, 5],
+    [9, 5],
+    [10, 5]
+   ],
+   "position": [-25.5, 0, -15.588],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#4f8ea8",
+   "label": "GAS",
+   "mesh": {
+    "whole": "store_9x4_4f8ea8_gas_whole.glb"
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "freezer",
+   "x": 11,
+   "y": 5,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [11, 5]
+   ],
+   "position": [-20.25, 0, -14.289],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "freezer_1x1_whole.glb",
+    "hurt": "freezer_1x1_hurt.glb",
+    "broken": "freezer_1x1_broken.glb",
+    "debris": "freezer_1x1_debris.glb"
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "dumpster",
+   "x": 13,
+   "y": 1,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [13, 1],
+    [14, 1]
+   ],
+   "position": [-17.75, 0, -17.753],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "dumpster_2x1_whole.glb",
+    "hurt": "dumpster_2x1_hurt.glb",
+    "broken": "dumpster_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p4",
+   "kind": "pump",
+   "x": 7,
+   "y": 11,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [7, 11]
+   ],
+   "position": [-24.25, 0, -9.093],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": true,
+   "mesh": {
+    "whole": "pump_1x1_whole.glb",
+    "hurt": "pump_1x1_hurt.glb",
+    "broken": "pump_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "pump",
+   "x": 12,
+   "y": 11,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [12, 11]
+   ],
+   "position": [-19.25, 0, -9.093],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": true,
+   "mesh": {
+    "whole": "pump_1x1_whole.glb",
+    "hurt": "pump_1x1_hurt.glb",
+    "broken": "pump_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p6",
+   "kind": "car",
+   "x": 8,
+   "y": 12,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [8, 12],
+    [9, 12],
+    [10, 12]
+   ],
+   "position": [-22.75, 0, -8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "car_3x1_b5433a_whole.glb",
+    "hurt": "car_3x1_b5433a_hurt.glb",
+    "broken": "car_3x1_b5433a_broken.glb"
+   }
+  },
+  {
+   "id": "p7",
+   "kind": "car",
+   "x": 2,
+   "y": 8,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [2, 8],
+    [2, 9],
+    [2, 10]
+   ],
+   "position": [-29.583, 0, -10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#d9d4c8",
+   "mesh": {
+    "whole": "car_3x1_d9d4c8_whole.glb",
+    "hurt": "car_3x1_d9d4c8_hurt.glb",
+    "broken": "car_3x1_d9d4c8_broken.glb"
+   }
+  },
+  {
+   "id": "p8",
+   "kind": "car",
+   "x": 5,
+   "y": 7,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [5, 7],
+    [5, 8],
+    [5, 9]
+   ],
+   "position": [-26.417, 0, -11.691],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#3f7d88",
+   "mesh": {
+    "whole": "car_3x1_3f7d88_whole.glb",
+    "hurt": "car_3x1_3f7d88_hurt.glb",
+    "broken": "car_3x1_3f7d88_broken.glb"
+   }
+  },
+  {
+   "id": "p9",
+   "kind": "sign",
+   "x": 17,
+   "y": 16,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [17, 16]
+   ],
+   "position": [-14.75, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "color": "#4f8ea8",
+   "label": "GAS",
+   "mesh": {
+    "whole": "sign_1x1_4f8ea8_gas_whole.glb",
+    "broken": "sign_1x1_4f8ea8_gas_broken.glb"
+   }
+  },
+  {
+   "id": "p10",
+   "kind": "hedge",
+   "x": 1,
+   "y": 16,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [1, 16],
+    [2, 16],
+    [3, 16]
+   ],
+   "position": [-29.75, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_3x1_whole.glb",
+    "broken": "hedge_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p11",
+   "kind": "hedge",
+   "x": 9,
+   "y": 16,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [9, 16],
+    [10, 16],
+    [11, 16],
+    [12, 16]
+   ],
+   "position": [-21.25, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_4x1_whole.glb",
+    "broken": "hedge_4x1_broken.glb"
+   }
+  },
+  {
+   "id": "p12",
+   "kind": "crate",
+   "x": 15,
+   "y": 9,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [15, 9],
+    [16, 9]
+   ],
+   "position": [-15.75, 0, -10.825],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_2x1_whole.glb",
+    "hurt": "crate_2x1_hurt.glb",
+    "broken": "crate_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p13",
+   "kind": "barrier",
+   "x": 4,
+   "y": 13,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [4, 13]
+   ],
+   "position": [-27.25, 0, -7.361],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p14",
+   "kind": "trash",
+   "x": 11,
+   "y": 7,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [11, 7]
+   ],
+   "position": [-20.25, 0, -12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p15",
+   "kind": "post",
+   "x": 1,
+   "y": 13,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [1, 13]
+   ],
+   "position": [-30.25, 0, -7.361],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "post_1x1_whole.glb",
+    "broken": "post_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p16",
+   "kind": "hedge",
+   "x": 19,
+   "y": 1,
+   "w": 1,
+   "d": 4,
+   "hexes": [
+    [19, 1],
+    [19, 2],
+    [19, 3],
+    [19, 4]
+   ],
+   "position": [-12.5, 0, -16.454],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x4_oddrow_whole.glb",
+    "broken": "hedge_1x4_oddrow_broken.glb"
+   }
+  },
+  {
+   "id": "p17",
+   "kind": "hedge",
+   "x": 19,
+   "y": 7,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [19, 7],
+    [19, 8],
+    [19, 9]
+   ],
+   "position": [-12.417, 0, -11.691],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x3_oddrow_whole.glb",
+    "broken": "hedge_1x3_oddrow_broken.glb"
+   }
+  },
+  {
+   "id": "p18",
+   "kind": "hedge",
+   "x": 19,
+   "y": 13,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [19, 13],
+    [19, 14],
+    [19, 15]
+   ],
+   "position": [-12.417, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x3_oddrow_whole.glb",
+    "broken": "hedge_1x3_oddrow_broken.glb"
+   }
+  },
+  {
+   "id": "p19",
+   "kind": "bandstand",
+   "x": 29,
+   "y": 6,
+   "w": 4,
+   "d": 3,
+   "hexes": [
+    [29, 6],
+    [30, 6],
+    [31, 6],
+    [32, 6],
+    [29, 7],
+    [30, 7],
+    [31, 7],
+    [32, 7],
+    [29, 8],
+    [30, 8],
+    [31, 8],
+    [32, 8]
+   ],
+   "position": [-1.083, 0, -12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "bandstand_4x3_whole.glb"
+   }
+  },
+  {
+   "id": "p20",
+   "kind": "tree",
+   "x": 28,
+   "y": 15,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [28, 15]
+   ],
+   "position": [-3.25, 0, -5.629],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p21",
+   "kind": "tree",
+   "x": 33,
+   "y": 15,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [33, 15]
+   ],
+   "position": [1.75, 0, -5.629],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p22",
+   "kind": "tree",
+   "x": 28,
+   "y": 12,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [28, 12]
+   ],
+   "position": [-3.75, 0, -8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p23",
+   "kind": "tree",
+   "x": 33,
+   "y": 12,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [33, 12]
+   ],
+   "position": [1.25, 0, -8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p24",
+   "kind": "bench",
+   "x": 26,
+   "y": 10,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [26, 10],
+    [27, 10]
+   ],
+   "position": [-5.25, 0, -9.959],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "bench_2x1_whole.glb",
+    "broken": "bench_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p25",
+   "kind": "bench",
+   "x": 35,
+   "y": 10,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [35, 10],
+    [36, 10]
+   ],
+   "position": [3.75, 0, -9.959],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "bench_2x1_whole.glb",
+    "broken": "bench_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p26",
+   "kind": "bench",
+   "x": 29,
+   "y": 3,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [29, 3],
+    [30, 3]
+   ],
+   "position": [-1.75, 0, -16.021],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "bench_2x1_whole.glb",
+    "broken": "bench_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p27",
+   "kind": "water",
+   "x": 36,
+   "y": 2,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [36, 2],
+    [37, 2],
+    [38, 2],
+    [39, 2]
+   ],
+   "position": [5.75, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "water_4x1_whole.glb"
+   }
+  },
+  {
+   "id": "p28",
+   "kind": "water",
+   "x": 35,
+   "y": 3,
+   "w": 6,
+   "d": 1,
+   "hexes": [
+    [35, 3],
+    [36, 3],
+    [37, 3],
+    [38, 3],
+    [39, 3],
+    [40, 3]
+   ],
+   "position": [6.25, 0, -16.021],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "water_6x1_whole.glb"
+   }
+  },
+  {
+   "id": "p29",
+   "kind": "water",
+   "x": 35,
+   "y": 4,
+   "w": 6,
+   "d": 1,
+   "hexes": [
+    [35, 4],
+    [36, 4],
+    [37, 4],
+    [38, 4],
+    [39, 4],
+    [40, 4]
+   ],
+   "position": [5.75, 0, -15.155],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "water_6x1_whole.glb"
+   }
+  },
+  {
+   "id": "p30",
+   "kind": "water",
+   "x": 35,
+   "y": 5,
+   "w": 6,
+   "d": 1,
+   "hexes": [
+    [35, 5],
+    [36, 5],
+    [37, 5],
+    [38, 5],
+    [39, 5],
+    [40, 5]
+   ],
+   "position": [6.25, 0, -14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "water_6x1_whole.glb"
+   }
+  },
+  {
+   "id": "p31",
+   "kind": "water",
+   "x": 36,
+   "y": 6,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [36, 6],
+    [37, 6],
+    [38, 6],
+    [39, 6]
+   ],
+   "position": [5.75, 0, -13.423],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "water_4x1_whole.glb"
+   }
+  },
+  {
+   "id": "p32",
+   "kind": "rock",
+   "x": 34,
+   "y": 2,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [34, 2]
+   ],
+   "position": [2.25, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "rock_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p33",
+   "kind": "rock",
+   "x": 41,
+   "y": 6,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [41, 6]
+   ],
+   "position": [9.25, 0, -13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "rock_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p34",
+   "kind": "tree",
+   "x": 34,
+   "y": 7,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [34, 7]
+   ],
+   "position": [2.75, 0, -12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p35",
+   "kind": "swing",
+   "x": 21,
+   "y": 12,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [21, 12],
+    [22, 12],
+    [23, 12]
+   ],
+   "position": [-9.75, 0, -8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "swing_3x1_whole.glb",
+    "broken": "swing_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p36",
+   "kind": "climb",
+   "x": 25,
+   "y": 14,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [25, 14],
+    [26, 14]
+   ],
+   "position": [-6.25, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "climb_2x1_whole.glb",
+    "broken": "climb_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p37",
+   "kind": "slide",
+   "x": 22,
+   "y": 14,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [22, 14],
+    [23, 14]
+   ],
+   "position": [-9.25, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "slide_2x1_whole.glb",
+    "broken": "slide_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p38",
+   "kind": "picnic",
+   "x": 22,
+   "y": 2,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [22, 2],
+    [23, 2]
+   ],
+   "position": [-9.25, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "picnic_2x1_whole.glb",
+    "broken": "picnic_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p39",
+   "kind": "picnic",
+   "x": 25,
+   "y": 5,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [25, 5],
+    [26, 5]
+   ],
+   "position": [-5.75, 0, -14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "picnic_2x1_whole.glb",
+    "broken": "picnic_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p40",
+   "kind": "tree",
+   "x": 21,
+   "y": 5,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [21, 5]
+   ],
+   "position": [-10.25, 0, -14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p41",
+   "kind": "tree",
+   "x": 24,
+   "y": 0,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [24, 0]
+   ],
+   "position": [-7.75, 0, -18.619],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p42",
+   "kind": "tree",
+   "x": 27,
+   "y": 2,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [27, 2]
+   ],
+   "position": [-4.75, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p43",
+   "kind": "tree",
+   "x": 41,
+   "y": 0,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [41, 0]
+   ],
+   "position": [9.25, 0, -18.619],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p44",
+   "kind": "tree",
+   "x": 40,
+   "y": 9,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [40, 9]
+   ],
+   "position": [8.75, 0, -10.825],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p45",
+   "kind": "tree",
+   "x": 37,
+   "y": 13,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [37, 13]
+   ],
+   "position": [5.75, 0, -7.361],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p46",
+   "kind": "tree",
+   "x": 41,
+   "y": 14,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [41, 14]
+   ],
+   "position": [9.25, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p47",
+   "kind": "trash",
+   "x": 27,
+   "y": 9,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [27, 9]
+   ],
+   "position": [-4.25, 0, -10.825],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p48",
+   "kind": "trash",
+   "x": 34,
+   "y": 14,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [34, 14]
+   ],
+   "position": [2.25, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p49",
+   "kind": "hedge",
+   "x": 20,
+   "y": 17,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [20, 17],
+    [21, 17],
+    [22, 17]
+   ],
+   "position": [-10.25, 0, -3.897],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_3x1_whole.glb",
+    "broken": "hedge_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p50",
+   "kind": "hedge",
+   "x": 25,
+   "y": 17,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [25, 17],
+    [26, 17],
+    [27, 17]
+   ],
+   "position": [-5.25, 0, -3.897],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_3x1_whole.glb",
+    "broken": "hedge_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p51",
+   "kind": "hedge",
+   "x": 35,
+   "y": 17,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [35, 17],
+    [36, 17],
+    [37, 17]
+   ],
+   "position": [4.75, 0, -3.897],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_3x1_whole.glb",
+    "broken": "hedge_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p52",
+   "kind": "hedge",
+   "x": 40,
+   "y": 17,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [40, 17],
+    [41, 17]
+   ],
+   "position": [9.25, 0, -3.897],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p53",
+   "kind": "store",
+   "x": 44,
+   "y": 12,
+   "w": 10,
+   "d": 4,
+   "hexes": [
+    [44, 12],
+    [45, 12],
+    [46, 12],
+    [47, 12],
+    [48, 12],
+    [49, 12],
+    [50, 12],
+    [51, 12],
+    [52, 12],
+    [53, 12],
+    [44, 13],
+    [45, 13],
+    [46, 13],
+    [47, 13],
+    [48, 13],
+    [49, 13],
+    [50, 13],
+    [51, 13],
+    [52, 13],
+    [53, 13],
+    [44, 14],
+    [45, 14],
+    [46, 14],
+    [47, 14],
+    [48, 14],
+    [49, 14],
+    [50, 14],
+    [51, 14],
+    [52, 14],
+    [53, 14],
+    [44, 15],
+    [45, 15],
+    [46, 15],
+    [47, 15],
+    [48, 15],
+    [49, 15],
+    [50, 15],
+    [51, 15],
+    [52, 15],
+    [53, 15]
+   ],
+   "position": [17, 0, -6.928],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#b8664f",
+   "label": "HARDWARE",
+   "mesh": {
+    "whole": "store_10x4_b8664f_hardware_whole.glb"
+   }
+  },
+  {
+   "id": "p54",
+   "kind": "crate",
+   "x": 45,
+   "y": 16,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [45, 16],
+    [46, 16]
+   ],
+   "position": [13.75, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_2x1_whole.glb",
+    "hurt": "crate_2x1_hurt.glb",
+    "broken": "crate_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p55",
+   "kind": "crate",
+   "x": 50,
+   "y": 16,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [50, 16],
+    [51, 16]
+   ],
+   "position": [18.75, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_2x1_whole.glb",
+    "hurt": "crate_2x1_hurt.glb",
+    "broken": "crate_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p56",
+   "kind": "board",
+   "x": 43,
+   "y": 0,
+   "w": 1,
+   "d": 5,
+   "hexes": [
+    [43, 0],
+    [43, 1],
+    [43, 2],
+    [43, 3],
+    [43, 4]
+   ],
+   "position": [11.45, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_1x5_whole.glb",
+    "hurt": "board_1x5_hurt.glb",
+    "broken": "board_1x5_broken.glb",
+    "debris": "board_1x5_debris.glb"
+   }
+  },
+  {
+   "id": "p57",
+   "kind": "board",
+   "x": 43,
+   "y": 8,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [43, 8],
+    [43, 9],
+    [43, 10]
+   ],
+   "position": [11.417, 0, -10.825],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_1x3_whole.glb",
+    "hurt": "board_1x3_hurt.glb",
+    "broken": "board_1x3_broken.glb",
+    "debris": "board_1x3_debris.glb"
+   }
+  },
+  {
+   "id": "p58",
+   "kind": "board",
+   "x": 44,
+   "y": 11,
+   "w": 6,
+   "d": 1,
+   "hexes": [
+    [44, 11],
+    [45, 11],
+    [46, 11],
+    [47, 11],
+    [48, 11],
+    [49, 11]
+   ],
+   "position": [15.25, 0, -9.093],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_6x1_whole.glb",
+    "hurt": "board_6x1_hurt.glb",
+    "broken": "board_6x1_broken.glb",
+    "debris": "board_6x1_debris.glb"
+   }
+  },
+  {
+   "id": "p59",
+   "kind": "board",
+   "x": 59,
+   "y": 16,
+   "w": 5,
+   "d": 1,
+   "hexes": [
+    [59, 16],
+    [60, 16],
+    [61, 16],
+    [62, 16],
+    [63, 16]
+   ],
+   "position": [29.25, 0, -4.763],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_5x1_whole.glb",
+    "hurt": "board_5x1_hurt.glb",
+    "broken": "board_5x1_broken.glb",
+    "debris": "board_5x1_debris.glb"
+   }
+  },
+  {
+   "id": "p60",
+   "kind": "container",
+   "x": 45,
+   "y": 0,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [45, 0],
+    [46, 0],
+    [47, 0],
+    [48, 0]
+   ],
+   "position": [14.75, 0, -18.619],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#3f7d88",
+   "mesh": {
+    "whole": "container_4x1_3f7d88_whole.glb"
+   }
+  },
+  {
+   "id": "p61",
+   "kind": "container",
+   "x": 50,
+   "y": 0,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [50, 0],
+    [51, 0],
+    [52, 0],
+    [53, 0]
+   ],
+   "position": [19.75, 0, -18.619],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "container_4x1_b5433a_whole.glb"
+   }
+  },
+  {
+   "id": "p62",
+   "kind": "lumber",
+   "x": 46,
+   "y": 3,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [46, 3],
+    [47, 3],
+    [48, 3],
+    [46, 4],
+    [47, 4],
+    [48, 4]
+   ],
+   "position": [15.5, 0, -15.588],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "lumber_3x2_whole.glb",
+    "hurt": "lumber_3x2_hurt.glb",
+    "broken": "lumber_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p63",
+   "kind": "lumber",
+   "x": 51,
+   "y": 3,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [51, 3],
+    [52, 3],
+    [53, 3],
+    [51, 4],
+    [52, 4],
+    [53, 4]
+   ],
+   "position": [20.5, 0, -15.588],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "lumber_3x2_whole.glb",
+    "hurt": "lumber_3x2_hurt.glb",
+    "broken": "lumber_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p64",
+   "kind": "lumber",
+   "x": 46,
+   "y": 7,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [46, 7],
+    [47, 7],
+    [48, 7],
+    [46, 8],
+    [47, 8],
+    [48, 8]
+   ],
+   "position": [15.5, 0, -12.124],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "lumber_3x2_whole.glb",
+    "hurt": "lumber_3x2_hurt.glb",
+    "broken": "lumber_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p65",
+   "kind": "lumber",
+   "x": 51,
+   "y": 7,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [51, 7],
+    [52, 7],
+    [53, 7],
+    [51, 8],
+    [52, 8],
+    [53, 8]
+   ],
+   "position": [20.5, 0, -12.124],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "lumber_3x2_whole.glb",
+    "hurt": "lumber_3x2_hurt.glb",
+    "broken": "lumber_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p66",
+   "kind": "truck",
+   "x": 56,
+   "y": 6,
+   "w": 1,
+   "d": 4,
+   "hexes": [
+    [56, 6],
+    [56, 7],
+    [56, 8],
+    [56, 9]
+   ],
+   "position": [24.5, 0, -12.124],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "truck_1x4_c79a4e_whole.glb",
+    "hurt": "truck_1x4_c79a4e_hurt.glb",
+    "broken": "truck_1x4_c79a4e_broken.glb",
+    "debris": "truck_1x4_c79a4e_debris.glb"
+   }
+  },
+  {
+   "id": "p67",
+   "kind": "container",
+   "x": 60,
+   "y": 9,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [60, 9],
+    [61, 9],
+    [62, 9],
+    [63, 9]
+   ],
+   "position": [30.25, 0, -10.825],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#54779f",
+   "mesh": {
+    "whole": "container_4x1_54779f_whole.glb"
+   }
+  },
+  {
+   "id": "p68",
+   "kind": "lumber",
+   "x": 60,
+   "y": 12,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [60, 12],
+    [61, 12],
+    [62, 12],
+    [60, 13],
+    [61, 13],
+    [62, 13]
+   ],
+   "position": [29.5, 0, -7.794],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "lumber_3x2_whole.glb",
+    "hurt": "lumber_3x2_hurt.glb",
+    "broken": "lumber_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p69",
+   "kind": "crate",
+   "x": 58,
+   "y": 2,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [58, 2]
+   ],
+   "position": [26.25, 0, -16.887],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_1x1_whole.glb",
+    "hurt": "crate_1x1_hurt.glb",
+    "broken": "crate_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p70",
+   "kind": "crate",
+   "x": 62,
+   "y": 5,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [62, 5],
+    [63, 5]
+   ],
+   "position": [31.25, 0, -14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_2x1_whole.glb",
+    "hurt": "crate_2x1_hurt.glb",
+    "broken": "crate_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p71",
+   "kind": "crate",
+   "x": 55,
+   "y": 1,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [55, 1]
+   ],
+   "position": [23.75, 0, -17.753],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_1x1_whole.glb",
+    "hurt": "crate_1x1_hurt.glb",
+    "broken": "crate_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p72",
+   "kind": "post",
+   "x": 54,
+   "y": 10,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [54, 10]
+   ],
+   "position": [22.25, 0, -9.959],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "post_1x1_whole.glb",
+    "broken": "post_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p73",
+   "kind": "trash",
+   "x": 57,
+   "y": 14,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [57, 14]
+   ],
+   "position": [25.25, 0, -6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p74",
+   "kind": "bus",
+   "x": 27,
+   "y": 21,
+   "w": 7,
+   "d": 1,
+   "hexes": [
+    [27, 21],
+    [28, 21],
+    [29, 21],
+    [30, 21],
+    [31, 21],
+    [32, 21],
+    [33, 21]
+   ],
+   "position": [-1.25, 0, -0.433],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#e8b02e",
+   "mesh": {
+    "whole": "bus_7x1_e8b02e_whole.glb"
+   }
+  },
+  {
+   "id": "p75",
+   "kind": "car",
+   "x": 34,
+   "y": 22,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [34, 22],
+    [35, 22],
+    [36, 22]
+   ],
+   "position": [3.25, 0, 0.433],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#77a0b0",
+   "mesh": {
+    "whole": "car_3x1_77a0b0_whole.glb",
+    "hurt": "car_3x1_77a0b0_hurt.glb",
+    "broken": "car_3x1_77a0b0_broken.glb"
+   }
+  },
+  {
+   "id": "p76",
+   "kind": "barrier",
+   "x": 38,
+   "y": 20,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [38, 20]
+   ],
+   "position": [6.25, 0, -1.299],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p77",
+   "kind": "barrier",
+   "x": 38,
+   "y": 22,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [38, 22]
+   ],
+   "position": [6.25, 0, 0.433],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p78",
+   "kind": "barrier",
+   "x": 25,
+   "y": 23,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [25, 23]
+   ],
+   "position": [-6.25, 0, 1.299],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p79",
+   "kind": "car",
+   "x": 39,
+   "y": 21,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [39, 21],
+    [40, 21],
+    [41, 21]
+   ],
+   "position": [8.75, 0, -0.433],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#f1ede4",
+   "mesh": {
+    "whole": "car_3x1_f1ede4_whole.glb",
+    "hurt": "car_3x1_f1ede4_hurt.glb",
+    "broken": "car_3x1_f1ede4_broken.glb"
+   }
+  },
+  {
+   "id": "p80",
+   "kind": "van",
+   "x": 14,
+   "y": 22,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [14, 22],
+    [15, 22],
+    [16, 22]
+   ],
+   "position": [-16.75, 0, 0.433],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#4f8a6b",
+   "mesh": {
+    "whole": "van_3x1_4f8a6b_whole.glb",
+    "hurt": "van_3x1_4f8a6b_hurt.glb",
+    "broken": "van_3x1_4f8a6b_broken.glb",
+    "debris": "van_3x1_4f8a6b_debris.glb"
+   }
+  },
+  {
+   "id": "p81",
+   "kind": "car",
+   "x": 1,
+   "y": 19,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [1, 19],
+    [2, 19],
+    [3, 19]
+   ],
+   "position": [-29.25, 0, -2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "car_3x1_c79a4e_whole.glb",
+    "hurt": "car_3x1_c79a4e_hurt.glb",
+    "broken": "car_3x1_c79a4e_broken.glb"
+   }
+  },
+  {
+   "id": "p82",
+   "kind": "car",
+   "x": 21,
+   "y": 19,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [21, 19],
+    [22, 19],
+    [23, 19]
+   ],
+   "position": [-9.25, 0, -2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "car_3x1_c79a4e_whole.glb",
+    "hurt": "car_3x1_c79a4e_hurt.glb",
+    "broken": "car_3x1_c79a4e_broken.glb"
+   }
+  },
+  {
+   "id": "p83",
+   "kind": "car",
+   "x": 45,
+   "y": 19,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [45, 19],
+    [46, 19],
+    [47, 19]
+   ],
+   "position": [14.75, 0, -2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#54779f",
+   "mesh": {
+    "whole": "car_3x1_54779f_whole.glb",
+    "hurt": "car_3x1_54779f_hurt.glb",
+    "broken": "car_3x1_54779f_broken.glb"
+   }
+  },
+  {
+   "id": "p84",
+   "kind": "car",
+   "x": 50,
+   "y": 19,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [50, 19],
+    [51, 19],
+    [52, 19]
+   ],
+   "position": [19.75, 0, -2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "car_3x1_b5433a_whole.glb",
+    "hurt": "car_3x1_b5433a_hurt.glb",
+    "broken": "car_3x1_b5433a_broken.glb"
+   }
+  },
+  {
+   "id": "p85",
+   "kind": "car",
+   "x": 4,
+   "y": 24,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [4, 24],
+    [5, 24],
+    [6, 24]
+   ],
+   "position": [-26.75, 0, 2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#77a0b0",
+   "mesh": {
+    "whole": "car_3x1_77a0b0_whole.glb",
+    "hurt": "car_3x1_77a0b0_hurt.glb",
+    "broken": "car_3x1_77a0b0_broken.glb"
+   }
+  },
+  {
+   "id": "p86",
+   "kind": "car",
+   "x": 19,
+   "y": 24,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [19, 24],
+    [20, 24],
+    [21, 24]
+   ],
+   "position": [-11.75, 0, 2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#d9d4c8",
+   "mesh": {
+    "whole": "car_3x1_d9d4c8_whole.glb",
+    "hurt": "car_3x1_d9d4c8_hurt.glb",
+    "broken": "car_3x1_d9d4c8_broken.glb"
+   }
+  },
+  {
+   "id": "p87",
+   "kind": "car",
+   "x": 43,
+   "y": 24,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [43, 24],
+    [44, 24],
+    [45, 24]
+   ],
+   "position": [12.25, 0, 2.165],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#3f7d88",
+   "mesh": {
+    "whole": "car_3x1_3f7d88_whole.glb",
+    "hurt": "car_3x1_3f7d88_hurt.glb",
+    "broken": "car_3x1_3f7d88_broken.glb"
+   }
+  },
+  {
+   "id": "p88",
+   "kind": "car",
+   "x": 56,
+   "y": 22,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [56, 22],
+    [57, 22],
+    [58, 22]
+   ],
+   "position": [25.25, 0, 0.433],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#d9d4c8",
+   "mesh": {
+    "whole": "car_3x1_d9d4c8_whole.glb",
+    "hurt": "car_3x1_d9d4c8_hurt.glb",
+    "broken": "car_3x1_d9d4c8_broken.glb"
+   }
+  },
+  {
+   "id": "p89",
+   "kind": "car",
+   "x": 9,
+   "y": 20,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [9, 20],
+    [10, 20],
+    [11, 20]
+   ],
+   "position": [-21.75, 0, -1.299],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#8a6f9a",
+   "mesh": {
+    "whole": "car_3x1_8a6f9a_whole.glb",
+    "hurt": "car_3x1_8a6f9a_hurt.glb",
+    "broken": "car_3x1_8a6f9a_broken.glb"
+   }
+  },
+  {
+   "id": "p90",
+   "kind": "lamp",
+   "x": 6,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [6, 18]
+   ],
+   "position": [-25.75, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p91",
+   "kind": "lamp",
+   "x": 20,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [20, 18]
+   ],
+   "position": [-11.75, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p92",
+   "kind": "lamp",
+   "x": 42,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [42, 18]
+   ],
+   "position": [10.25, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p93",
+   "kind": "lamp",
+   "x": 56,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [56, 18]
+   ],
+   "position": [24.25, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p94",
+   "kind": "lamp",
+   "x": 10,
+   "y": 25,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [10, 25]
+   ],
+   "position": [-21.25, 0, 3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p95",
+   "kind": "lamp",
+   "x": 27,
+   "y": 25,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [27, 25]
+   ],
+   "position": [-4.25, 0, 3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p96",
+   "kind": "lamp",
+   "x": 36,
+   "y": 25,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [36, 25]
+   ],
+   "position": [4.75, 0, 3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p97",
+   "kind": "lamp",
+   "x": 50,
+   "y": 25,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [50, 25]
+   ],
+   "position": [18.75, 0, 3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p98",
+   "kind": "hydrant",
+   "x": 24,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [24, 18]
+   ],
+   "position": [-7.75, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hydrant_1x1_whole.glb",
+    "broken": "hydrant_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p99",
+   "kind": "trash",
+   "x": 37,
+   "y": 18,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [37, 18]
+   ],
+   "position": [5.25, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p100",
+   "kind": "bench",
+   "x": 30,
+   "y": 18,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [30, 18],
+    [31, 18]
+   ],
+   "position": [-1.25, 0, -3.031],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "bench_2x1_whole.glb",
+    "broken": "bench_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p101",
+   "kind": "mailbox",
+   "x": 40,
+   "y": 25,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [40, 25]
+   ],
+   "position": [8.75, 0, 3.031],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "mailbox_1x1_whole.glb",
+    "broken": "mailbox_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p102",
+   "kind": "board",
+   "x": 0,
+   "y": 26,
+   "w": 5,
+   "d": 1,
+   "hexes": [
+    [0, 26],
+    [1, 26],
+    [2, 26],
+    [3, 26],
+    [4, 26]
+   ],
+   "position": [-29.75, 0, 3.897],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_5x1_whole.glb",
+    "hurt": "board_5x1_hurt.glb",
+    "broken": "board_5x1_broken.glb",
+    "debris": "board_5x1_debris.glb"
+   }
+  },
+  {
+   "id": "p103",
+   "kind": "board",
+   "x": 8,
+   "y": 26,
+   "w": 9,
+   "d": 1,
+   "hexes": [
+    [8, 26],
+    [9, 26],
+    [10, 26],
+    [11, 26],
+    [12, 26],
+    [13, 26],
+    [14, 26],
+    [15, 26],
+    [16, 26]
+   ],
+   "position": [-19.75, 0, 3.897],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_9x1_whole.glb",
+    "hurt": "board_9x1_hurt.glb",
+    "broken": "board_9x1_broken.glb",
+    "debris": "board_9x1_debris.glb"
+   }
+  },
+  {
+   "id": "p104",
+   "kind": "board",
+   "x": 20,
+   "y": 26,
+   "w": 7,
+   "d": 1,
+   "hexes": [
+    [20, 26],
+    [21, 26],
+    [22, 26],
+    [23, 26],
+    [24, 26],
+    [25, 26],
+    [26, 26]
+   ],
+   "position": [-8.75, 0, 3.897],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_7x1_whole.glb",
+    "hurt": "board_7x1_hurt.glb",
+    "broken": "board_7x1_broken.glb",
+    "debris": "board_7x1_debris.glb"
+   }
+  },
+  {
+   "id": "p105",
+   "kind": "board",
+   "x": 13,
+   "y": 27,
+   "w": 1,
+   "d": 2,
+   "hexes": [
+    [13, 27],
+    [13, 28]
+   ],
+   "position": [-18.5, 0, 5.196],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_1x2_whole.glb",
+    "hurt": "board_1x2_hurt.glb",
+    "broken": "board_1x2_broken.glb",
+    "debris": "board_1x2_debris.glb"
+   }
+  },
+  {
+   "id": "p106",
+   "kind": "home",
+   "x": 2,
+   "y": 31,
+   "w": 8,
+   "d": 5,
+   "hexes": [
+    [2, 31],
+    [3, 31],
+    [4, 31],
+    [5, 31],
+    [6, 31],
+    [7, 31],
+    [8, 31],
+    [9, 31],
+    [2, 32],
+    [3, 32],
+    [4, 32],
+    [5, 32],
+    [6, 32],
+    [7, 32],
+    [8, 32],
+    [9, 32],
+    [2, 33],
+    [3, 33],
+    [4, 33],
+    [5, 33],
+    [6, 33],
+    [7, 33],
+    [8, 33],
+    [9, 33],
+    [2, 34],
+    [3, 34],
+    [4, 34],
+    [5, 34],
+    [6, 34],
+    [7, 34],
+    [8, 34],
+    [9, 34],
+    [2, 35],
+    [3, 35],
+    [4, 35],
+    [5, 35],
+    [6, 35],
+    [7, 35],
+    [8, 35],
+    [9, 35]
+   ],
+   "position": [-25.95, 0, 9.959],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#8fa9bd",
+   "label": "#6d4f5b",
+   "mesh": {
+    "whole": "home_8x5_8fa9bd_6d4f5b_whole.glb"
+   }
+  },
+  {
+   "id": "p107",
+   "kind": "home",
+   "x": 16,
+   "y": 31,
+   "w": 8,
+   "d": 5,
+   "hexes": [
+    [16, 31],
+    [17, 31],
+    [18, 31],
+    [19, 31],
+    [20, 31],
+    [21, 31],
+    [22, 31],
+    [23, 31],
+    [16, 32],
+    [17, 32],
+    [18, 32],
+    [19, 32],
+    [20, 32],
+    [21, 32],
+    [22, 32],
+    [23, 32],
+    [16, 33],
+    [17, 33],
+    [18, 33],
+    [19, 33],
+    [20, 33],
+    [21, 33],
+    [22, 33],
+    [23, 33],
+    [16, 34],
+    [17, 34],
+    [18, 34],
+    [19, 34],
+    [20, 34],
+    [21, 34],
+    [22, 34],
+    [23, 34],
+    [16, 35],
+    [17, 35],
+    [18, 35],
+    [19, 35],
+    [20, 35],
+    [21, 35],
+    [22, 35],
+    [23, 35]
+   ],
+   "position": [-11.95, 0, 9.959],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#d8b98a",
+   "label": "#5f6b62",
+   "mesh": {
+    "whole": "home_8x5_d8b98a_5f6b62_whole.glb"
+   }
+  },
+  {
+   "id": "p108",
+   "kind": "car",
+   "x": 11,
+   "y": 32,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [11, 32],
+    [11, 33],
+    [11, 34]
+   ],
+   "position": [-20.583, 0, 9.959],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "car_3x1_b5433a_whole.glb",
+    "hurt": "car_3x1_b5433a_hurt.glb",
+    "broken": "car_3x1_b5433a_broken.glb"
+   }
+  },
+  {
+   "id": "p109",
+   "kind": "car",
+   "x": 25,
+   "y": 33,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [25, 33],
+    [25, 34],
+    [25, 35]
+   ],
+   "position": [-6.417, 0, 10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#77a0b0",
+   "mesh": {
+    "whole": "car_3x1_77a0b0_whole.glb",
+    "hurt": "car_3x1_77a0b0_hurt.glb",
+    "broken": "car_3x1_77a0b0_broken.glb"
+   }
+  },
+  {
+   "id": "p110",
+   "kind": "shed",
+   "x": 1,
+   "y": 27,
+   "w": 2,
+   "d": 2,
+   "hexes": [
+    [1, 27],
+    [2, 27],
+    [1, 28],
+    [2, 28]
+   ],
+   "position": [-30, 0, 5.196],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#9a6f55",
+   "mesh": {
+    "whole": "shed_2x2_9a6f55_whole.glb",
+    "hurt": "shed_2x2_9a6f55_hurt.glb",
+    "broken": "shed_2x2_9a6f55_broken.glb",
+    "debris": "shed_2x2_9a6f55_debris.glb"
+   }
+  },
+  {
+   "id": "p111",
+   "kind": "laundry",
+   "x": 8,
+   "y": 28,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [8, 28],
+    [9, 28],
+    [10, 28]
+   ],
+   "position": [-22.75, 0, 5.629],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "laundry_3x1_whole.glb",
+    "broken": "laundry_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p112",
+   "kind": "beds",
+   "x": 4,
+   "y": 29,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [4, 29],
+    [5, 29]
+   ],
+   "position": [-26.75, 0, 6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "beds_2x1_whole.glb",
+    "broken": "beds_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p113",
+   "kind": "tramp",
+   "x": 21,
+   "y": 28,
+   "w": 2,
+   "d": 2,
+   "hexes": [
+    [21, 28],
+    [22, 28],
+    [21, 29],
+    [22, 29]
+   ],
+   "position": [-10, 0, 6.062],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "tramp_2x2_whole.glb",
+    "broken": "tramp_2x2_broken.glb"
+   }
+  },
+  {
+   "id": "p114",
+   "kind": "pool",
+   "x": 16,
+   "y": 28,
+   "w": 3,
+   "d": 2,
+   "hexes": [
+    [16, 28],
+    [17, 28],
+    [18, 28],
+    [16, 29],
+    [17, 29],
+    [18, 29]
+   ],
+   "position": [-14.5, 0, 6.062],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "pool_3x2_whole.glb",
+    "hurt": "pool_3x2_hurt.glb",
+    "broken": "pool_3x2_broken.glb"
+   }
+  },
+  {
+   "id": "p115",
+   "kind": "grill",
+   "x": 14,
+   "y": 30,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [14, 30]
+   ],
+   "position": [-17.75, 0, 7.361],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "grill_1x1_whole.glb",
+    "broken": "grill_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p116",
+   "kind": "picnic",
+   "x": 24,
+   "y": 30,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [24, 30],
+    [25, 30]
+   ],
+   "position": [-7.25, 0, 7.361],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "picnic_2x1_whole.glb",
+    "broken": "picnic_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p117",
+   "kind": "tree",
+   "x": 12,
+   "y": 29,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [12, 29]
+   ],
+   "position": [-19.25, 0, 6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p118",
+   "kind": "tree",
+   "x": 6,
+   "y": 28,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [6, 28]
+   ],
+   "position": [-25.75, 0, 5.629],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p119",
+   "kind": "tree",
+   "x": 26,
+   "y": 27,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [26, 27]
+   ],
+   "position": [-5.25, 0, 4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p120",
+   "kind": "hedge",
+   "x": 2,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [2, 36],
+    [3, 36]
+   ],
+   "position": [-29.25, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p121",
+   "kind": "hedge",
+   "x": 8,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [8, 36],
+    [9, 36]
+   ],
+   "position": [-23.25, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p122",
+   "kind": "hedge",
+   "x": 16,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [16, 36],
+    [17, 36]
+   ],
+   "position": [-15.25, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p123",
+   "kind": "hedge",
+   "x": 22,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [22, 36],
+    [23, 36]
+   ],
+   "position": [-9.25, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p124",
+   "kind": "fence",
+   "x": 0,
+   "y": 37,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [0, 37],
+    [1, 37],
+    [2, 37],
+    [3, 37]
+   ],
+   "position": [-29.75, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "fence_4x1_whole.glb",
+    "broken": "fence_4x1_broken.glb"
+   }
+  },
+  {
+   "id": "p125",
+   "kind": "fence",
+   "x": 7,
+   "y": 37,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [7, 37],
+    [8, 37],
+    [9, 37]
+   ],
+   "position": [-23.25, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "fence_3x1_whole.glb",
+    "broken": "fence_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p126",
+   "kind": "tree",
+   "x": 13,
+   "y": 36,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [13, 36]
+   ],
+   "position": [-18.75, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p127",
+   "kind": "hedge",
+   "x": 14,
+   "y": 32,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [14, 32],
+    [14, 33],
+    [14, 34]
+   ],
+   "position": [-17.583, 0, 9.959],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x3_evenrow_whole.glb",
+    "broken": "hedge_1x3_evenrow_broken.glb"
+   }
+  },
+  {
+   "id": "p128",
+   "kind": "mailbox",
+   "x": 10,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [10, 38]
+   ],
+   "position": [-21.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "mailbox_1x1_whole.glb",
+    "broken": "mailbox_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p129",
+   "kind": "mailbox",
+   "x": 24,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [24, 38]
+   ],
+   "position": [-7.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "mailbox_1x1_whole.glb",
+    "broken": "mailbox_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p130",
+   "kind": "trash",
+   "x": 27,
+   "y": 37,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [27, 37]
+   ],
+   "position": [-4.25, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p131",
+   "kind": "store",
+   "x": 38,
+   "y": 27,
+   "w": 9,
+   "d": 4,
+   "hexes": [
+    [38, 27],
+    [39, 27],
+    [40, 27],
+    [41, 27],
+    [42, 27],
+    [43, 27],
+    [44, 27],
+    [45, 27],
+    [46, 27],
+    [38, 28],
+    [39, 28],
+    [40, 28],
+    [41, 28],
+    [42, 28],
+    [43, 28],
+    [44, 28],
+    [45, 28],
+    [46, 28],
+    [38, 29],
+    [39, 29],
+    [40, 29],
+    [41, 29],
+    [42, 29],
+    [43, 29],
+    [44, 29],
+    [45, 29],
+    [46, 29],
+    [38, 30],
+    [39, 30],
+    [40, 30],
+    [41, 30],
+    [42, 30],
+    [43, 30],
+    [44, 30],
+    [45, 30],
+    [46, 30]
+   ],
+   "position": [10.5, 0, 6.062],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#c8453a",
+   "label": "DINER",
+   "mesh": {
+    "whole": "store_9x4_c8453a_diner_whole.glb"
+   }
+  },
+  {
+   "id": "p132",
+   "kind": "sign",
+   "x": 36,
+   "y": 27,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [36, 27]
+   ],
+   "position": [4.75, 0, 4.763],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "color": "#c8453a",
+   "label": "EAT",
+   "mesh": {
+    "whole": "sign_1x1_c8453a_eat_whole.glb",
+    "broken": "sign_1x1_c8453a_eat_broken.glb"
+   }
+  },
+  {
+   "id": "p133",
+   "kind": "dumpster",
+   "x": 47,
+   "y": 29,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [47, 29],
+    [48, 29]
+   ],
+   "position": [16.25, 0, 6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "dumpster_2x1_whole.glb",
+    "hurt": "dumpster_2x1_hurt.glb",
+    "broken": "dumpster_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p134",
+   "kind": "car",
+   "x": 38,
+   "y": 33,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [38, 33],
+    [38, 34],
+    [38, 35]
+   ],
+   "position": [6.583, 0, 10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#54779f",
+   "mesh": {
+    "whole": "car_3x1_54779f_whole.glb",
+    "hurt": "car_3x1_54779f_hurt.glb",
+    "broken": "car_3x1_54779f_broken.glb"
+   }
+  },
+  {
+   "id": "p135",
+   "kind": "car",
+   "x": 41,
+   "y": 33,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [41, 33],
+    [41, 34],
+    [41, 35]
+   ],
+   "position": [9.583, 0, 10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#d9d4c8",
+   "mesh": {
+    "whole": "car_3x1_d9d4c8_whole.glb",
+    "hurt": "car_3x1_d9d4c8_hurt.glb",
+    "broken": "car_3x1_d9d4c8_broken.glb"
+   }
+  },
+  {
+   "id": "p136",
+   "kind": "car",
+   "x": 46,
+   "y": 33,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [46, 33],
+    [46, 34],
+    [46, 35]
+   ],
+   "position": [14.583, 0, 10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "car_3x1_c79a4e_whole.glb",
+    "hurt": "car_3x1_c79a4e_hurt.glb",
+    "broken": "car_3x1_c79a4e_broken.glb"
+   }
+  },
+  {
+   "id": "p137",
+   "kind": "picnic",
+   "x": 42,
+   "y": 31,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [42, 31],
+    [43, 31]
+   ],
+   "position": [11.25, 0, 8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "picnic_2x1_whole.glb",
+    "broken": "picnic_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p138",
+   "kind": "hedge",
+   "x": 37,
+   "y": 37,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [37, 37],
+    [38, 37],
+    [39, 37]
+   ],
+   "position": [6.75, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_3x1_whole.glb",
+    "broken": "hedge_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p139",
+   "kind": "hedge",
+   "x": 44,
+   "y": 37,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [44, 37],
+    [45, 37],
+    [46, 37],
+    [47, 37]
+   ],
+   "position": [14.25, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_4x1_whole.glb",
+    "broken": "hedge_4x1_broken.glb"
+   }
+  },
+  {
+   "id": "p140",
+   "kind": "trash",
+   "x": 48,
+   "y": 31,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [48, 31]
+   ],
+   "position": [16.75, 0, 8.227],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "trash_1x1_whole.glb",
+    "broken": "trash_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p141",
+   "kind": "hedge",
+   "x": 50,
+   "y": 29,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [50, 29],
+    [50, 30],
+    [50, 31]
+   ],
+   "position": [18.583, 0, 7.361],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x3_oddrow_whole.glb",
+    "broken": "hedge_1x3_oddrow_broken.glb"
+   }
+  },
+  {
+   "id": "p142",
+   "kind": "hedge",
+   "x": 50,
+   "y": 34,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [50, 34],
+    [50, 35],
+    [50, 36]
+   ],
+   "position": [18.417, 0, 11.691],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_1x3_evenrow_whole.glb",
+    "broken": "hedge_1x3_evenrow_broken.glb"
+   }
+  },
+  {
+   "id": "p143",
+   "kind": "board",
+   "x": 50,
+   "y": 26,
+   "w": 5,
+   "d": 1,
+   "hexes": [
+    [50, 26],
+    [51, 26],
+    [52, 26],
+    [53, 26],
+    [54, 26]
+   ],
+   "position": [20.25, 0, 3.897],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_5x1_whole.glb",
+    "hurt": "board_5x1_hurt.glb",
+    "broken": "board_5x1_broken.glb",
+    "debris": "board_5x1_debris.glb"
+   }
+  },
+  {
+   "id": "p144",
+   "kind": "board",
+   "x": 58,
+   "y": 26,
+   "w": 6,
+   "d": 1,
+   "hexes": [
+    [58, 26],
+    [59, 26],
+    [60, 26],
+    [61, 26],
+    [62, 26],
+    [63, 26]
+   ],
+   "position": [28.75, 0, 3.897],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "board_6x1_whole.glb",
+    "hurt": "board_6x1_hurt.glb",
+    "broken": "board_6x1_broken.glb",
+    "debris": "board_6x1_debris.glb"
+   }
+  },
+  {
+   "id": "p145",
+   "kind": "home",
+   "x": 54,
+   "y": 31,
+   "w": 8,
+   "d": 5,
+   "hexes": [
+    [54, 31],
+    [55, 31],
+    [56, 31],
+    [57, 31],
+    [58, 31],
+    [59, 31],
+    [60, 31],
+    [61, 31],
+    [54, 32],
+    [55, 32],
+    [56, 32],
+    [57, 32],
+    [58, 32],
+    [59, 32],
+    [60, 32],
+    [61, 32],
+    [54, 33],
+    [55, 33],
+    [56, 33],
+    [57, 33],
+    [58, 33],
+    [59, 33],
+    [60, 33],
+    [61, 33],
+    [54, 34],
+    [55, 34],
+    [56, 34],
+    [57, 34],
+    [58, 34],
+    [59, 34],
+    [60, 34],
+    [61, 34],
+    [54, 35],
+    [55, 35],
+    [56, 35],
+    [57, 35],
+    [58, 35],
+    [59, 35],
+    [60, 35],
+    [61, 35]
+   ],
+   "position": [26.05, 0, 9.959],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#9db08c",
+   "label": "#7a4f4a",
+   "mesh": {
+    "whole": "home_8x5_9db08c_7a4f4a_whole.glb"
+   }
+  },
+  {
+   "id": "p146",
+   "kind": "car",
+   "x": 52,
+   "y": 33,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [52, 33],
+    [52, 34],
+    [52, 35]
+   ],
+   "position": [20.583, 0, 10.825],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#8a6f9a",
+   "mesh": {
+    "whole": "car_3x1_8a6f9a_whole.glb",
+    "hurt": "car_3x1_8a6f9a_hurt.glb",
+    "broken": "car_3x1_8a6f9a_broken.glb"
+   }
+  },
+  {
+   "id": "p147",
+   "kind": "shed",
+   "x": 61,
+   "y": 27,
+   "w": 2,
+   "d": 2,
+   "hexes": [
+    [61, 27],
+    [62, 27],
+    [61, 28],
+    [62, 28]
+   ],
+   "position": [30, 0, 5.196],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#7d8a90",
+   "mesh": {
+    "whole": "shed_2x2_7d8a90_whole.glb",
+    "hurt": "shed_2x2_7d8a90_hurt.glb",
+    "broken": "shed_2x2_7d8a90_broken.glb",
+    "debris": "shed_2x2_7d8a90_debris.glb"
+   }
+  },
+  {
+   "id": "p148",
+   "kind": "swing",
+   "x": 53,
+   "y": 28,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [53, 28],
+    [54, 28],
+    [55, 28]
+   ],
+   "position": [22.25, 0, 5.629],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "swing_3x1_whole.glb",
+    "broken": "swing_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p149",
+   "kind": "beds",
+   "x": 57,
+   "y": 29,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [57, 29],
+    [58, 29]
+   ],
+   "position": [26.25, 0, 6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "beds_2x1_whole.glb",
+    "broken": "beds_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p150",
+   "kind": "tree",
+   "x": 51,
+   "y": 27,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [51, 27]
+   ],
+   "position": [19.75, 0, 4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p151",
+   "kind": "tree",
+   "x": 60,
+   "y": 29,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [60, 29]
+   ],
+   "position": [28.75, 0, 6.495],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "solid",
+   "explodes": false,
+   "mesh": {
+    "whole": "tree_1x1_whole.glb"
+   }
+  },
+  {
+   "id": "p152",
+   "kind": "hedge",
+   "x": 54,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [54, 36],
+    [55, 36]
+   ],
+   "position": [22.75, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p153",
+   "kind": "hedge",
+   "x": 60,
+   "y": 36,
+   "w": 2,
+   "d": 1,
+   "hexes": [
+    [60, 36],
+    [61, 36]
+   ],
+   "position": [28.75, 0, 12.557],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "hedge_2x1_whole.glb",
+    "broken": "hedge_2x1_broken.glb"
+   }
+  },
+  {
+   "id": "p154",
+   "kind": "fence",
+   "x": 56,
+   "y": 37,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [56, 37],
+    [57, 37],
+    [58, 37]
+   ],
+   "position": [25.75, 0, 13.423],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "fence_3x1_whole.glb",
+    "broken": "fence_3x1_broken.glb"
+   }
+  },
+  {
+   "id": "p155",
+   "kind": "mailbox",
+   "x": 53,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [53, 38]
+   ],
+   "position": [21.25, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "mailbox_1x1_whole.glb",
+    "broken": "mailbox_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p156",
+   "kind": "van",
+   "x": 24,
+   "y": 41,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [24, 41],
+    [25, 41],
+    [26, 41]
+   ],
+   "position": [-6.25, 0, 16.887],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#4f6f9a",
+   "mesh": {
+    "whole": "van_3x1_4f6f9a_whole.glb",
+    "hurt": "van_3x1_4f6f9a_hurt.glb",
+    "broken": "van_3x1_4f6f9a_broken.glb",
+    "debris": "van_3x1_4f6f9a_debris.glb"
+   }
+  },
+  {
+   "id": "p157",
+   "kind": "barrier",
+   "x": 29,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [29, 38]
+   ],
+   "position": [-2.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p158",
+   "kind": "barrier",
+   "x": 33,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [33, 38]
+   ],
+   "position": [1.25, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p159",
+   "kind": "barrier",
+   "x": 31,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [31, 38]
+   ],
+   "position": [-0.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p160",
+   "kind": "container",
+   "x": 29,
+   "y": 33,
+   "w": 4,
+   "d": 1,
+   "hexes": [
+    [29, 33],
+    [30, 33],
+    [31, 33],
+    [32, 33]
+   ],
+   "position": [-0.75, 0, 9.959],
+   "rotationDeg": 0,
+   "cover": "tall",
+   "strength": "solid",
+   "explodes": false,
+   "color": "#f1ede4",
+   "mesh": {
+    "whole": "container_4x1_f1ede4_whole.glb"
+   }
+  },
+  {
+   "id": "p161",
+   "kind": "car",
+   "x": 29,
+   "y": 28,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [29, 28],
+    [29, 29],
+    [29, 30]
+   ],
+   "position": [-2.583, 0, 6.495],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "car_3x1_c79a4e_whole.glb",
+    "hurt": "car_3x1_c79a4e_hurt.glb",
+    "broken": "car_3x1_c79a4e_broken.glb"
+   }
+  },
+  {
+   "id": "p162",
+   "kind": "car",
+   "x": 34,
+   "y": 34,
+   "w": 1,
+   "d": 3,
+   "hexes": [
+    [34, 34],
+    [34, 35],
+    [34, 36]
+   ],
+   "position": [2.417, 0, 11.691],
+   "rotationDeg": 90,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "car_3x1_b5433a_whole.glb",
+    "hurt": "car_3x1_b5433a_hurt.glb",
+    "broken": "car_3x1_b5433a_broken.glb"
+   }
+  },
+  {
+   "id": "p163",
+   "kind": "crate",
+   "x": 33,
+   "y": 32,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [33, 32]
+   ],
+   "position": [1.25, 0, 9.093],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_1x1_whole.glb",
+    "hurt": "crate_1x1_hurt.glb",
+    "broken": "crate_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p164",
+   "kind": "crate",
+   "x": 28,
+   "y": 34,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [28, 34]
+   ],
+   "position": [-3.75, 0, 10.825],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "mesh": {
+    "whole": "crate_1x1_whole.glb",
+    "hurt": "crate_1x1_hurt.glb",
+    "broken": "crate_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p165",
+   "kind": "barrier",
+   "x": 32,
+   "y": 27,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [32, 27]
+   ],
+   "position": [0.75, 0, 4.763],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p166",
+   "kind": "lamp",
+   "x": 28,
+   "y": 30,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [28, 30]
+   ],
+   "position": [-3.75, 0, 7.361],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p167",
+   "kind": "lamp",
+   "x": 35,
+   "y": 32,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [35, 32]
+   ],
+   "position": [3.25, 0, 9.093],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p168",
+   "kind": "car",
+   "x": 2,
+   "y": 39,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [2, 39],
+    [3, 39],
+    [4, 39]
+   ],
+   "position": [-28.25, 0, 15.155],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#3f7d88",
+   "mesh": {
+    "whole": "car_3x1_3f7d88_whole.glb",
+    "hurt": "car_3x1_3f7d88_hurt.glb",
+    "broken": "car_3x1_3f7d88_broken.glb"
+   }
+  },
+  {
+   "id": "p169",
+   "kind": "car",
+   "x": 17,
+   "y": 39,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [17, 39],
+    [18, 39],
+    [19, 39]
+   ],
+   "position": [-13.25, 0, 15.155],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#b5433a",
+   "mesh": {
+    "whole": "car_3x1_b5433a_whole.glb",
+    "hurt": "car_3x1_b5433a_hurt.glb",
+    "broken": "car_3x1_b5433a_broken.glb"
+   }
+  },
+  {
+   "id": "p170",
+   "kind": "car",
+   "x": 42,
+   "y": 39,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [42, 39],
+    [43, 39],
+    [44, 39]
+   ],
+   "position": [11.75, 0, 15.155],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#77a0b0",
+   "mesh": {
+    "whole": "car_3x1_77a0b0_whole.glb",
+    "hurt": "car_3x1_77a0b0_hurt.glb",
+    "broken": "car_3x1_77a0b0_broken.glb"
+   }
+  },
+  {
+   "id": "p171",
+   "kind": "car",
+   "x": 56,
+   "y": 39,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [56, 39],
+    [57, 39],
+    [58, 39]
+   ],
+   "position": [25.75, 0, 15.155],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#4f8a6b",
+   "mesh": {
+    "whole": "car_3x1_4f8a6b_whole.glb",
+    "hurt": "car_3x1_4f8a6b_hurt.glb",
+    "broken": "car_3x1_4f8a6b_broken.glb"
+   }
+  },
+  {
+   "id": "p172",
+   "kind": "car",
+   "x": 9,
+   "y": 43,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [9, 43],
+    [10, 43],
+    [11, 43]
+   ],
+   "position": [-21.25, 0, 18.619],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#d9d4c8",
+   "mesh": {
+    "whole": "car_3x1_d9d4c8_whole.glb",
+    "hurt": "car_3x1_d9d4c8_hurt.glb",
+    "broken": "car_3x1_d9d4c8_broken.glb"
+   }
+  },
+  {
+   "id": "p173",
+   "kind": "car",
+   "x": 48,
+   "y": 43,
+   "w": 3,
+   "d": 1,
+   "hexes": [
+    [48, 43],
+    [49, 43],
+    [50, 43]
+   ],
+   "position": [17.75, 0, 18.619],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "tough",
+   "explodes": false,
+   "color": "#c79a4e",
+   "mesh": {
+    "whole": "car_3x1_c79a4e_whole.glb",
+    "hurt": "car_3x1_c79a4e_hurt.glb",
+    "broken": "car_3x1_c79a4e_broken.glb"
+   }
+  },
+  {
+   "id": "p174",
+   "kind": "barrier",
+   "x": 21,
+   "y": 42,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [21, 42]
+   ],
+   "position": [-10.75, 0, 17.753],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p175",
+   "kind": "barrier",
+   "x": 40,
+   "y": 42,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [40, 42]
+   ],
+   "position": [8.25, 0, 17.753],
+   "rotationDeg": 0,
+   "cover": "low",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "barrier_1x1_whole.glb",
+    "broken": "barrier_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p176",
+   "kind": "lamp",
+   "x": 6,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [6, 38]
+   ],
+   "position": [-25.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p177",
+   "kind": "lamp",
+   "x": 20,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [20, 38]
+   ],
+   "position": [-11.75, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p178",
+   "kind": "lamp",
+   "x": 42,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [42, 38]
+   ],
+   "position": [10.25, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  },
+  {
+   "id": "p179",
+   "kind": "lamp",
+   "x": 59,
+   "y": 38,
+   "w": 1,
+   "d": 1,
+   "hexes": [
+    [59, 38]
+   ],
+   "position": [27.25, 0, 14.289],
+   "rotationDeg": 0,
+   "cover": "none",
+   "strength": "light",
+   "explodes": false,
+   "mesh": {
+    "whole": "lamp_1x1_whole.glb",
+    "broken": "lamp_1x1_broken.glb"
+   }
+  }
+ ],
+ "decor": [
+  {
+   "id": "d1",
+   "kind": "canopy",
+   "position": [-21.55, 0, -9.093],
+   "rotationDeg": 0,
+   "note": "roof on two posts over the pumps, 9 wide, 2.4 high. Blocks nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "bike",
+   "position": [-5.75, 0, 12.557],
+   "rotationDeg": 0,
+   "note": "lying on the grass"
+  },
+  {
+   "id": "d3",
+   "kind": "bike",
+   "position": [-24.75, 0, 7.361],
+   "rotationDeg": 0,
+   "note": "lying on the grass"
+  },
+  {
+   "id": "d4",
+   "kind": "cone",
+   "position": [-5.75, 0, 0.433],
+   "rotationDeg": 0,
+   "note": "traffic cone"
+  },
+  {
+   "id": "d5",
+   "kind": "cone",
+   "position": [5.75, 0, -0.433],
+   "rotationDeg": 0,
+   "note": "traffic cone"
+  },
+  {
+   "id": "d6",
+   "kind": "cone",
+   "position": [3.75, 0, -2.165],
+   "rotationDeg": 0,
+   "note": "traffic cone"
+  },
+  {
+   "id": "d7",
+   "kind": "cone",
+   "position": [-1.75, 0, 14.289],
+   "rotationDeg": 0,
+   "note": "traffic cone"
+  },
+  {
+   "id": "d8",
+   "kind": "cone",
+   "position": [0.25, 0, 14.289],
+   "rotationDeg": 0,
+   "note": "traffic cone"
+  }
+ ],
+ "heroStart": {
+  "aaron": {
+   "x": 29,
+   "y": 41
+  },
+  "marc": {
+   "x": 30,
+   "y": 40
+  },
+  "dave": {
+   "x": 32,
+   "y": 40
+  },
+  "chris": {
+   "x": 34,
+   "y": 41
+  }
+ },
+ "guardGroups": [
+  {
+   "id": "maple",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "sentinel",
+     "x": 31,
+     "y": 30
+    },
+    {
+     "type": "sentinel",
+     "x": 32,
+     "y": 30
+    },
+    {
+     "type": "relay",
+     "x": 30,
+     "y": 29
+    }
+   ]
+  },
+  {
+   "id": "yardsWest",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "sentinel",
+     "x": 18,
+     "y": 30
+    },
+    {
+     "type": "ranger",
+     "x": 10,
+     "y": 29
+    }
+   ]
+  },
+  {
+   "id": "diner",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "sentinel",
+     "x": 43,
+     "y": 34
+    },
+    {
+     "type": "sentinel",
+     "x": 44,
+     "y": 33
+    },
+    {
+     "type": "patrol",
+     "x": 48,
+     "y": 33
+    }
+   ]
+  },
+  {
+   "id": "yardEast",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "ranger",
+     "x": 56,
+     "y": 28
+    },
+    {
+     "type": "sentinel",
+     "x": 59,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "barricade",
+     "x": 31,
+     "y": 20
+    },
+    {
+     "type": "patrol",
+     "x": 36,
+     "y": 20
+    },
+    {
+     "type": "sentinel",
+     "x": 26,
+     "y": 20
+    },
+    {
+     "type": "relay",
+     "x": 29,
+     "y": 19
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "ranger",
+     "x": 13,
+     "y": 8
+    },
+    {
+     "type": "breaker",
+     "x": 9,
+     "y": 9
+    },
+    {
+     "type": "sentinel",
+     "x": 6,
+     "y": 14
+    },
+    {
+     "type": "sentinel",
+     "x": 14,
+     "y": 13
+    }
+   ]
+  },
+  {
+   "id": "play",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "sentinel",
+     "x": 23,
+     "y": 13
+    },
+    {
+     "type": "sentinel",
+     "x": 24,
+     "y": 11
+    }
+   ]
+  },
+  {
+   "id": "park",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "ranger",
+     "x": 27,
+     "y": 5
+    },
+    {
+     "type": "patrol",
+     "x": 33,
+     "y": 4
+    },
+    {
+     "type": "relay",
+     "x": 34,
+     "y": 12
+    },
+    {
+     "type": "sentinel",
+     "x": 30,
+     "y": 13
+    }
+   ]
+  },
+  {
+   "id": "yard",
+   "alsoWakes": [],
+   "robots": [
+    {
+     "type": "bulwark",
+     "x": 58,
+     "y": 6
+    },
+    {
+     "type": "barricade",
+     "x": 56,
+     "y": 11
+    },
+    {
+     "type": "breaker",
+     "x": 49,
+     "y": 9
+    },
+    {
+     "type": "ranger",
+     "x": 61,
+     "y": 2
+    }
+   ]
+  }
+ ],
+ "towers": [
+  {
+   "id": "t1",
+   "name": "Gas station tower",
+   "x": 15,
+   "y": 7,
+   "health": 30
+  },
+  {
+   "id": "t2",
+   "name": "Park tower",
+   "x": 31,
+   "y": 11,
+   "health": 30
+  },
+  {
+   "id": "t3",
+   "name": "Lumber yard tower",
+   "x": 54,
+   "y": 8,
+   "health": 30
+  }
+ ],
+ "supplies": [
+  {
+   "id": "s1",
+   "kind": "aid",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "id": "s2",
+   "kind": "aid",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "id": "s3",
+   "kind": "aid",
+   "x": 38,
+   "y": 9
+  },
+  {
+   "id": "s4",
+   "kind": "aid",
+   "x": 60,
+   "y": 30
+  },
+  {
+   "id": "s5",
+   "kind": "aid",
+   "x": 45,
+   "y": 5
+  },
+  {
+   "id": "s6",
+   "kind": "cell",
+   "x": 23,
+   "y": 28
+  },
+  {
+   "id": "s7",
+   "kind": "cell",
+   "x": 49,
+   "y": 28
+  },
+  {
+   "id": "s8",
+   "kind": "cell",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "id": "s9",
+   "kind": "cell",
+   "x": 62,
+   "y": 14
+  }
+ ],
+ "reinforcements": [
+  {
+   "tower": "t1",
+   "hexes": [
+    [17, 4],
+    [16, 4],
+    [15, 4]
+   ]
+  },
+  {
+   "tower": "t2",
+   "hexes": [
+    [33, 8],
+    [33, 9],
+    [29, 9]
+   ]
+  },
+  {
+   "tower": "t3",
+   "hexes": [
+    [55, 5],
+    [54, 5],
+    [53, 5]
+   ]
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Gas station",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "name": "Town park",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "name": "Lumber yard",
+   "x": 53,
+   "y": 7
+  },
+  {
+   "name": "Homes",
+   "x": 12,
+   "y": 33
+  },
+  {
+   "name": "Diner",
+   "x": 43,
+   "y": 30
+  },
+  {
+   "name": "Maple Ave",
+   "x": 32,
+   "y": 36
+  }
+ ]
+}
