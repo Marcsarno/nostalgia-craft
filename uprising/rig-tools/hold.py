@@ -1,8 +1,9 @@
 # Puts Marc's hero weapons in the rigged heroes' hands: reaches with both arms, closes the fingers, keeps elbows out of the body.
 # python3 hold.py <fit folder from dump.py> <weapon glb folder> <out folder> <folder with the plain rigs> [hero ...]
 # -> NAME[-form].glb (posed, standing still, for the game) and hold.json (weapon places for the game, and per-bone for the viewer)
-import sys,json,struct,math,io,numpy as np
+import os,sys,json,struct,math,io,numpy as np
 from rigio import rig
+from PIL import Image
 import bpy
 from mathutils.bvhtree import BVHTree
 FIT,GEAR,OUT,BASE=sys.argv[1:5]; BASE+='/'; ONLY=sys.argv[5:] # BASE: the heroes as rig.py made them, before any weapon
@@ -13,6 +14,7 @@ SCALE={'Aaron':.9855,'Chris':.9864,'Marc-Fist':1.004} # his fitted bodies agains
 def place(f,n,mv=(0,0,0)): m=C@np.array(json.load(open(f'{FIT}/{f}.json'))[n])@np.linalg.inv(C); m=m.copy(); m[:3,3]/=SCALE.get(f,1); m[:3,3]+=mv; return m
 # loadout: weapon, its place (from Marc's fitted scene), and what each hand holds: point and thumb direction in the weapon's own space, grip thickness, knuckle direction or None to let it turn freely
 GUN=dict(at=(0,-.005,0),up=(0,1,-.12),out=(0,0,1),r=.021,trig=1)
+SIZE={'Arc-Pistol':1.35,'Precision-Pulse':1.3} # Marc, January 2: the pistol a little bigger, the rifle bigger
 JOB={
 'dave':      [('dave',[('Hammer','Dave-Hammer','Hammer',(0,0,.035))],{'Right':dict(at=(0,0,0),up=(0,1,0),r=.027),'Left':dict(at=(0,.31,0),up=(0,1,0),r=.027)})
              ,('dave-shotgun',[('Energy-Shotgun','Dave-Energy-Shotgun','Energy-Shotgun',(0,0,.05))],{'Right':dict(GUN,r=.026),'Left':dict(at=(0,.02,.36),up=(0,0,1),r=.040,palm=(0,1,0))})],
@@ -45,7 +47,19 @@ def rigged(h,r): # the same changed body with its skeleton, for the viewer
 def shape(h): # the hero, with what his new gear replaces taken away
     r=rig(h,BASE); P,N,UV,IX,W=r['P'],r['N'],r['UV'],r['IX'],r['W']
     if h=='marc': # the old metal arm goes; the new one starts at the elbow
-        c=P[IX].mean(1); IX=IX[~(c[:,0]>.497)]
+        def split(x): # a straight cut across the sleeve, so its edge is clean
+            nonlocal P,N,UV,IX,W
+            sd=P[:,0]-x; cr=(sd[IX].min(1)<-1e-6)&(sd[IX].max(1)>1e-6); nt=[];ad=[];base=len(P)
+            for t in IX[cr]:
+                f={1:[],-1:[]}
+                for k in range(3):
+                    i,j=t[k],t[(k+1)%3]; f[1 if sd[i]>=0 else -1].append(i)
+                    if sd[i]*sd[j]<0: ad.append((i,j,sd[i]/(sd[i]-sd[j]))); v=base+len(ad)-1; f[1].append(v); f[-1].append(v)
+                for q in f.values(): nt+=[[q[0],q[k],q[k+1]] for k in range(1,len(q)-1)]
+            i,j,u=np.array([a[0] for a in ad]),np.array([a[1] for a in ad]),np.array([a[2] for a in ad])[:,None]; P,N,UV,W=[np.vstack([a,a[i]+u*(a[j]-a[i])]) for a in(P,N,UV,W)]; IX=np.vstack([IX[~cr],nt])
+        split(.457); split(.500); c=P[IX].mean(1)[:,0]; IX=IX[c<.500]; c=c[c<.500]; ring=c>.457 # blue sleeve, then a dark ring that the metal elbow sits in
+        im=np.asarray(Image.open(io.BytesIO(r['jpg'])).convert('RGB')).astype(int); th,tw=im.shape[:2]; cu=UV[IX].mean(1); px=im[np.clip((cu[:,1]*th).astype(int),0,th-1),np.clip((cu[:,0]*tw).astype(int),0,tw-1)]; gray=np.where((np.ptp(px,axis=1)<22)&(abs(px.mean(1)-70)<14))[0]; assert len(gray),'no dark gray'
+        o=IX[ring].ravel(); b_=len(P); P,N,W=[np.vstack([a,a[o]]) for a in(P,N,W)]; UV=np.vstack([UV,np.tile(cu[gray[0]],(len(o),1))]); IX=np.vstack([IX[~ring],np.arange(b_,b_+len(o)).reshape(-1,3)])
     if h=='aaron': # the painted goggles become hair, exactly as in Marc's fitted scene
         m=np.load(f'{FIT}/aaron-match.npz'); z=np.load(f'{FIT}/Aaron.npz'); Q=z['P'][:,[0,2,1]]*[1,1,-1]; ok,k,ro=m['ok'],m['k'],m['rot']; hd=W[:,r['BN'].index('Head')]; arm=W[:,[i for i,b in enumerate(r['BN']) if 'Arm' in b or 'Hand' in b]].sum(1); T=z['T']
         src={}
@@ -62,7 +76,7 @@ def shape(h): # the hero, with what his new gear replaces taken away
         for p in json.load(open(f'{FIT}/Aaron-extra.json')): flat(back(np.array(p)[:,[0,2,1]]*[1,1,-1]),hair[rng.integers(len(hair))])
         n0=len(P); P=np.vstack([P]+nP); N=np.vstack([N]+nN); UV=np.vstack([UV]+nU); w=np.zeros((len(P)-n0,W.shape[1])); w[:,r['BN'].index('Head')]=1; W=np.vstack([W,w]); IX=np.vstack([IX[~drop],nI]); print('  recolored',drop.sum(),'hair colors',len(hair),'brow',len(brow))
     u=np.zeros(len(P),bool); u[IX]=1; re=np.cumsum(u)-1; r.update(P=P[u],N=N[u],UV=UV[u],W=W[u],IX=re[IX]); return r
-res=json.load(open(OUT+'/hold.json')) if ONLY else {}
+res=json.load(open(OUT+'/hold.json')) if ONLY and os.path.exists(OUT+'/hold.json') else {}
 for h,jobs in JOB.items():
     if ONLY and h not in ONLY: continue
     r=shape(h); rigged(h,r); P,W,BN,PAR=r['P'],r['W'],r['BN'],r['PAR']; I={b:i for i,b in enumerate(BN)}; J={b:r['BIND'][b][:3,3] for b in BN}; RB={b:r['BIND'][b][:3,:3] for b in BN}
@@ -140,7 +154,8 @@ for h,jobs in JOB.items():
         print(' settled',name,round(best[0]),'moved',best[1][:3].round(3),'turned',np.degrees(best[1][3:]).round()); return put(best[1])
     for form,gear,hands in jobs:
         D={b:REST[b] for b in BN}; Ms={}
-        for w,f,n,mv in gear: Ms[w]=place(f,n,mv)
+        for w,f,n,mv in gear: Ms[w]=place(f,n,mv); Ms[w][:3,:3]*=SIZE.get(w,1)
+        hands={S:dict(g,r=g['r']*SIZE.get(gear[0][0],1)**.6) for S,g in hands.items()}
         if h=='dave': Ms[gear[0][0]]=settle(gear[0][0],Ms[gear[0][0]],hands,form)
         main=Ms[gear[0][0]]
         for S,g in hands.items():
@@ -150,11 +165,11 @@ for h,jobs in JOB.items():
         if h=='marc': # the arm reaches the way he posed it; the new forearm hangs on the elbow
             E=main[:3,3]; u=unit(E-J['LeftArm']); DA=swing(J['LeftForeArm']-J['LeftArm'],u); D={b:v for b,v in D.items() if not b.startswith('Left') or 'Leg' in b or 'Foot' in b or 'Toe' in b}; D['LeftShoulder']=np.eye(3); D['LeftArm']=DA; f=main[:3,:3]@[0,0,1]; D['LeftForeArm']=swing(DA@(J['LeftHand']-J['LeftForeArm']),f)@DA; main=main.copy(); main[:3,3]=world(D)['LeftForeArm'][1]; Ms[gear[0][0]]=main
         if h=='aaron': Ms['Lift-Goggles']=place('Aaron','Lift-Goggles')
-        M=world(D); Q=skin(M); N=skin(M,nor=True); N/=np.maximum(1e-9,np.linalg.norm(N,axis=1,keepdims=True)); glb(f'{OUT}/{form}.glb',Q,N,r['UV'],r['IX'])
+        M=world(D); Q=skin(M); lift=-Q[:,1].min(); Q[:,1]+=lift; N=skin(M,nor=True); N/=np.maximum(1e-9,np.linalg.norm(N,axis=1,keepdims=True)); glb(f'{OUT}/{form}.glb',Q,N,r['UV'],r['IX'])
         at={'Hammer':'RightHand','Energy-Shotgun':'RightHand','Arc-Pistol':'RightHand','Precision-Pulse':'RightHand','Drone-Backpack':'Spine2','Tracker':'Hips','Lift-Goggles':'Head','Fist':'LeftForeArm'}
         o={'gear':{},'bone':{},'fingers':{}}
         for w,m in Ms.items():
-            b=at[w]; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]; o['gear'][w]=[round(float(v),4) for v in m.T.ravel()]; o['bone'][w]=[b]+[round(float(v),5) for v in (np.linalg.inv(X)@m).T.ravel()]
+            b=at[w]; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]; mg=m.copy(); mg[1,3]+=lift; o['gear'][w]=[round(float(v),4) for v in mg.T.ravel()]; o['bone'][w]=[b]+[round(float(v),5) for v in (np.linalg.inv(X)@m).T.ravel()]
         for S,g in hands.items():
             o['fingers'][S]={b:[round(float(x),5) for x in((M[PAR[b]][0]@RB[PAR[b]]).T@M[b][0]@RB[b]).T.ravel()] for b in BN if b.startswith(S+'Hand') and b!=S+'Hand' and not b.endswith('4')}
             b=S+'Hand'; X=np.eye(4); X[:3,:3]=M[b][0]@RB[b]; X[:3,3]=M[b][1]; o.setdefault('hand',{})[S]=[round(float(v),5) for v in (np.linalg.inv(main)@X).T.ravel()] # the hand, seen from the weapon

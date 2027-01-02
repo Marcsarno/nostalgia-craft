@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i), V3=THREE.Vector3, Q4=THREE.Quaternion;
 const HERO={dave:'Dave',aaron:'Aaron',chris:'Chris',marc:'Marc'};
 // how far each hero holds his arms off the body, in degrees (Mixamo's "character arm space")
-const SPACE={dave:26,aaron:8,chris:10,marc:3,mixamo:0};
+const SPACE={dave:22,aaron:5,chris:3,marc:3,mixamo:0};
 const QUICK=[['Walk','Mixamo|Walk'],['Run','Mixamo|Run'],['Stand','stand'],['T pose','tpose'],['Arms up','up'],['Squat','squat']];
 const CAM={Front:[0,1],'Three-quarter':[35,1],Side:[90,1],Back:[180,1],Face:[15,0],Hands:[20,2],Shoulders:[25,3],Feet:[40,4]};
 const S={hero:'dave',move:'ready',show:'Skin',mate:false,play:true,speed:1,spot:true,joint:'',t:0,from:null,fade:0,blend:.3,with:'',amount:.5};
@@ -85,7 +85,7 @@ const POSE={ // test poses, in degrees round the hero's own axes: x = nod forwar
 function pose(f,t){
   f.o.position.y=0;
   if(S.move==='tpose'||POSE[S.move]){ f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].q); b.position.copy(f.rest[i].p); }); const P=POSE[S.move]; if(P){ f.o.updateMatrixWorld(true); const W={}, e=new THREE.Euler(), D=Math.PI/180; f.B.forEach((b,i)=>{ const n=f.name[i], par=f.name[f.B.indexOf(b.parent)], r=new Q4(); if(P[n]) r.setFromEuler(e.set(P[n][0]*D,P[n][1]*D,P[n][2]*D)); else if(par) r.copy(W[par].d); W[n]={d:r,w:r.clone().multiply(b.getWorldQuaternion(new Q4()))}; }); f.B.forEach((b,i)=>{ const par=f.name[f.B.indexOf(b.parent)]; b.quaternion.copy(par?W[par].w.clone().invert().multiply(W[f.name[i]].w):W[f.name[i]].w); }); f.o.updateMatrixWorld(true); f.o.position.y=-lowest(f,f.sole); } }
-  else if((S.move==='stand'||S.move==='ready')&&f.rest[1].s) f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].s); b.position.copy(f.rest[i].p); });
+  else if((S.move==='stand'||S.move==='ready')&&f.rest[1].s) { f.B.forEach((b,i)=>{ b.quaternion.copy(f.rest[i].s); b.position.copy(f.rest[i].p); }); f.o.updateMatrixWorld(true); f.o.position.y=-lowest(f,f.sole); }
   else { const list=parts().map(([n,w])=>[fitClip(f,n==='stand'||n==='ready'?'Mixamo|Stand':n),w]).filter(x=>x[0]&&x[1]>0); if(!list.length) return; const key=list.map(x=>x[0].name+x[0].uuid).join();
     if(f.on!==key){ f.mix.stopAllAction(); for(const[c]of list) f.mix.clipAction(c).reset().play(); f.on=key; } let l=0, sum=0; for(const[c,w]of list) sum+=w;
     for(const[c,w]of list){ const a=f.mix.clipAction(c); a.setEffectiveWeight(w/sum); a.time=Math.min(c===list[list.length-1][0]||!S.from?t:S.from.t,.99999)*c.duration; l+=c.lift*w/sum; } f.mix.update(0); arms(f); belly(f); f.o.updateMatrixWorld(true); const s=lowest(f,f.sole), y=Math.min(s,lowest(f,f.some)), m=S.move, air=loco(m)?(/run|sprint|jog/i.test(m)?.06:.004):9; f.o.position.y=Math.max(Math.min(l,-s+air),-y); }

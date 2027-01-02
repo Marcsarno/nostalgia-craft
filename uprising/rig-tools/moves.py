@@ -39,7 +39,7 @@ def turned(a,b): a,b=unit(a),unit(b); v=np.cross(a,b); s=np.linalg.norm(v); retu
 R=json.loads((lambda b:b[20:20+struct.unpack('<I',b[12:16])[0]])(open('rig/v2/marc-rig.glb','rb').read())); BN=[x['name'].split(':')[1] for x in R['nodes'][1:]]; RT={x['name'].split(':')[1]:Ro.from_quat(x['extras']['t']) for x in R['nodes'][1:]}; PAR={R['nodes'][c]['name'].split(':')[1]:x['name'].split(':')[1] for x in R['nodes'][1:] for c in x.get('children',[])}
 # Yola was bound with her head hanging and her legs a little turned: measured against the same four clips on a Mixamo figure (cmp.py)
 FIX={'Neck':(-23.6,0,.5),'Head':(-24,0,.2)}
-for S,m in(('Left',1),('Right',-1)): FIX.update({S+'Shoulder':(2.4,6*m,8*m),S+'Hand':(3.9,-4.7*m,1*m),S+'UpLeg':(-5.8,.2*m,-4.2*m),S+'Leg':(1.7,.8*m,-5*m),S+'Foot':(4.6,-1.7*m,-1.8*m),S+'ToeBase':(.5,-2.8*m,-.3*m)})
+for S,m in(('Left',1),('Right',-1)): FIX.update({S+'Shoulder':(2.4,6*m,8*m),S+'Hand':(3.9,-4.7*m,1*m),S+'UpLeg':(-2,0,0),S+'Leg':(.3,.2*m,0),S+'Foot':(4.6,-1.7*m,-1.8*m),S+'ToeBase':(.5,-2.8*m,-.3*m)})
 def fit(g,an,fps=30,fix=None):
     c={k:g.bind[i][:3,3] for k,i in g.name.items()}; up=unit(c['Neck']-c['Hips']); lf=c['LeftUpLeg']-c['RightUpLeg']; lf=unit(lf-up*(lf@up)); C=Ro.from_matrix(np.stack([lf,up,np.cross(lf,up)])) # bind pose turned to face us, upright
     up_=np.array([0,1,0.]); rest={}
@@ -50,6 +50,7 @@ def fit(g,an,fps=30,fix=None):
         elif k.endswith('Hand'): nxt=k+'Middle1'
         elif 'Hand' in k and 'Thumb' not in k and k[-1] in '12': nxt=k[:-1]+str(int(k[-1])+1)
         elif 'Hand' in k and 'Thumb' not in k and k[-1]=='3': rest[k]=al*rest[k]; continue
+        elif k.endswith('UpLeg') or k.endswith('Leg'): nxt=k.replace('UpLeg','Leg') if 'UpLeg' in k else k.replace('Leg','Foot'); al=turned(C.apply(c[nxt]-c[k]),[0,-1,0]); rest[k]=al*rest[k]; continue # legs: straight down is straight down, for everybody
         if nxt and nxt in c: al=turned(C.apply(c[nxt]-c[k]),[s,0,0]); rest[k]=al*rest[k]
         elif 'Thumb' in k: rest[k]=turned(C.apply(c[k.split('Hand')[0]+'HandMiddle1']-c[k.split('Hand')[0]+'Hand']),[s,0,0])*rest[k]
     T,W=g.play(an,fps); n=len(T); l=(W[g.name['LeftUpLeg']][0]-W[g.name['RightUpLeg']][0]).mean(0); face=unit(l*[1,0,1]); out={}; w={}

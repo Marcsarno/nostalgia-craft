@@ -6,16 +6,18 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 import bpy
+# leg: hip, knee, ankle. hz: how deep the hip joint sits. inw: degrees the legs hang inward when a move says "straight down" (Dave's hang outward, his thighs are thick)
+# stand: half the distance between the ankles at rest. fold, bw: where the seat ends below the hip joint at the back, and how wide hip and thigh blend, front and back
 name=sys.argv[1]; OUT='rig/v2/'
 from orig import load,slice_
 P,Nn,UV,IX,jpg=load(name); WAS=np.ptp(P[:,0]); im_=Image.open(io.BytesIO(jpg)).convert('RGB'); pic=np.asarray(im_).astype(float); o_=io.BytesIO(); im_.resize((1024,1024),Image.LANCZOS).save(o_,'JPEG',quality=86,optimize=True); jpg=o_.getvalue()
 unit=lambda v:np.asarray(v,float)/np.linalg.norm(v); MX=np.array([-1.,1,1]); H=P[:,1].max()
 # ---------- where things are: joints seen from the front (x right of centre, y up), measured from the shapes
 K=dict(
- dave =dict(sh=(.415,1.345),el=.625,wr=.880,pit=(.440,1.185),top=(.375,1.485),leg=[(.215,.775),(.31,.50),(.305,.175)],crotch=.63,hipw=.50,neck=1.475,head=1.56,hand=(.262,.172,.078,.45),band=.085,down=9),
- aaron=dict(sh=(.222,1.318),el=.455,wr=.697,pit=(.205,1.222),top=(.218,1.405),leg=[(.115,.83),(.145,.49),(.16,.155)],crotch=.73,hipw=.21,neck=1.415,head=1.50,hand=(.215,.128,.060,.47),band=.06,down=10),
- chris=dict(sh=(.305,1.440),el=.545,wr=.803,pit=(.285,1.310),top=(.292,1.55),leg=[(.125,.955),(.172,.575),(.20,.15)],crotch=.87,hipw=.25,neck=1.56,head=1.645,hand=(.258,.180,.082,.50),band=.08,down=10),
- marc =dict(sh=(.255,1.468),el=.515,wr=.783,pit=(.232,1.375),top=(.250,1.565),leg=[(.115,.935),(.15,.585),(.19,.155)],crotch=.84,hipw=.215,neck=1.54,head=1.625,hand=(.235,.155,.066,.44),band=.065,down=8))[name]
+ dave =dict(sh=(.415,1.345),el=.625,wr=.880,pit=(.440,1.185),top=(.375,1.485),leg=[(.19,.78),(.25,.50),(.275,.175)],hz=-.04,inw=-2.5,stand=.225,fold=-.10,bw=(.075,.11),crotch=.63,hipw=.47,neck=1.475,head=1.56,hand=(.262,.172,.078,.45),band=.085,down=9),
+ aaron=dict(sh=(.222,1.318),el=.455,wr=.697,pit=(.205,1.222),top=(.218,1.405),leg=[(.105,.83),(.14,.49),(.155,.155)],hz=.02,inw=-.3,stand=.105,fold=-.03,bw=(.06,.07),crotch=.73,hipw=.20,neck=1.415,head=1.50,hand=(.215,.128,.060,.47),band=.06,down=10),
+ chris=dict(sh=(.305,1.440),el=.545,wr=.803,pit=(.285,1.310),top=(.292,1.55),leg=[(.12,.955),(.165,.575),(.20,.15)],hz=-.02,inw=-.3,stand=.125,fold=-.03,bw=(.065,.075),crotch=.87,hipw=.24,neck=1.56,head=1.645,hand=(.258,.180,.082,.50),band=.08,down=10),
+ marc =dict(sh=(.255,1.468),el=.515,wr=.783,pit=(.232,1.375),top=(.250,1.565),leg=[(.105,.935),(.145,.585),(.18,.155)],hz=.01,inw=-.3,stand=.115,fold=-.03,bw=(.065,.075),crotch=.84,hipw=.205,neck=1.54,head=1.625,hand=(.235,.155,.066,.44),band=.065,down=8))[name]
 def weld(P,T):
     key=np.round(P/2e-4).astype(int); _,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); inv=inv.ravel(); F=inv[T]; return P[first],F,inv
 def pieces(W,F): g=coo_matrix((np.ones(len(F)*3),(F.ravel(),np.roll(F,1,1).ravel())),shape=(len(W),)*2); return connected_components(g,directed=False)[1]
@@ -115,7 +117,7 @@ keep=np.ones(len(IX),bool); [keep.__setitem__(t,False) for t in gone]; old=IX[ke
 used=np.zeros(len(P),bool); used[IX]=True; re=np.cumsum(used)-1; isnew=np.arange(len(P))>=nOld; handw=[h for h in handw]; P,Nn,UV,isnew=P[used],Nn[used],UV[used],isnew[used]; IX=re[IX]; print('removed',[len(t) for t in gone],'triangles, added',len(NT),'; now',len(IX),'triangles',len(P),'points')
 no=int((~isnew).sum()); W,F,inv=weld(P[:no],IX[(IX<no).all(1)]); pc=pieces(W,F)
 # ---------- skeleton
-leg=[np.array([x,y,mid(x,y,.05)]) for x,y in K['leg']]; foot=W[(W[:,1]<.1)&(W[:,0]>0)]; f0,f1=foot[:,2].min(),foot[:,2].max(); fx=(foot[:,0].min()+foot[:,0].max())/2
+leg=[np.array([x,y,mid(x,y,.05) if i else K['hz']]) for i,(x,y) in enumerate(K['leg'])]; foot=W[(W[:,1]<.1)&(W[:,0]>0)]; f0,f1=foot[:,2].min(),foot[:,2].max(); fx=(foot[:,0].min()+foot[:,0].max())/2
 leg[2][2]=f0+(f1-f0)*.28; ball=np.array([fx,.03,f0+(f1-f0)*.68]); toe=np.array([fx,.03,f1]); hipz=leg[0][2]
 nz=W[(abs(W[:,1]-K['neck']-.03)<.04)&(abs(W[:,0])<.12)][:,2]; nz=(nz.min()+nz.max())/2; hy=leg[0][1]+.055*H/1.8
 spine=lambda t:np.array([0,hy+(K['neck']-hy)*t,hipz+(nz-hipz)*t**1.5])
@@ -139,7 +141,10 @@ dA,dF,dH=turned(X,el-sh),turned(X,wr-el),turned(X,hd); put('Arm',armT,dA@armT); 
 for nm in('Thumb','Index','Middle','Ring','Pinky'):
     d=JT[nm][1]-JT[nm][0]; b=fr(d,hf*-1) if nm!='Thumb' else fr(d,-(tu*.85-tv*.25)) # the thumb's hinge is turned inward
     for k in range(4): put(f'Hand{nm}{k+1}',dH.T@b,b)
-put('UpLeg',legT,legT); put('Leg',legT,legT); put('Foot',footT,footT); put('ToeBase',toeT,toeT); put('Toe_End',toeT,toeT)
+# the legs were modelled apart: a leg that hangs straight down in a move must hang straight down here too, whatever way it was modelled
+down=np.array([-math.sin(math.radians(K['inw'])),-math.cos(math.radians(K['inw'])),0.]); dT,dL=turned(down,leg[1]-leg[0]),turned(down,leg[2]-leg[1]); put('UpLeg',legT,dT@legT); put('Leg',legT,dL@legT)
+so=W[(W[:,1]<.05)&(W[:,0]>0)][:,[0,2]]; ev=np.linalg.eigh(np.cov(so.T))[1][:,1]; ev*=np.sign(ev[1]); yaw=math.atan2(ev[0],ev[1]); out_=max(0,yaw-math.radians(4)); cy,sy_=math.cos(out_),math.sin(out_); dY=np.array([[cy,0,sy_],[0,1,0],[-sy_,0,cy]]); print('joints of the leg',[v.round(3).tolist() for v in leg],'toes out %.1f'%math.degrees(yaw))
+put('Foot',footT,dY@footT); put('ToeBase',toeT,dY@toeT); put('Toe_End',toeT,dY@toeT)
 # ---------- weights
 sm=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1))
 def wtrunk(p): # body, belt, legs, feet: by height, with a slanted line at the groin
@@ -151,8 +156,8 @@ def wtrunk(p): # body, belt, legs, feet: by height, with a slanted line at the g
     c=np.ones(len(p)); tot=np.zeros(len(p))
     for i in range(5,-1,-1): w=up[i]*c; o[:,BI[ks[i]]]=w; c=c-w
     # legs
-    yl=K['crotch']+(leg[0][1]+.05-K['crotch'])*np.clip(ax/K['hipw'],0,1); bw=.055 if name!='dave' else .06; lg=sm((yl-y)/(2*bw)+.5); o*=(1-lg)[:,None]
-    r=sm(x/.03+.5); kn=sm((leg[1][1]-y)/.11+.5); an=sm((leg[2][1]-y)/.07+.5); to=sm((z-ball[2])/.05+.5)*sm((.13-y)/.04)
+    bk=sm((leg[0][2]+.04-z)/.12+.0); hi=leg[0][1]+.015+(K['fold']-.015)*bk; yl=K['crotch']-.01+(hi-K['crotch']+.01)*np.clip(ax/K['hipw'],0,1)**.8; bw=K['bw'][0]+(K['bw'][1]-K['bw'][0])*bk; lg=sm((yl-y)/(2*bw)+.5); o*=(1-lg)[:,None]
+    r=sm(x/.05+.5); kn=sm((leg[1][1]-(.065 if name=='dave' else 0)-y)/(.11 if name=='dave' else .20)+.5); an=sm((leg[2][1]-y)/.07+.5); to=sm((z-ball[2])/.05+.5)*sm((.13-y)/.04)
     for s,q in(('Left',r),('Right',1-r)):
         o[:,BI[s+'UpLeg']]=lg*q*(1-kn); o[:,BI[s+'Leg']]=lg*q*kn*(1-an); o[:,BI[s+'Foot']]=lg*q*kn*an*(1-to); o[:,BI[s+'ToeBase']]=lg*q*kn*an*to
     return o
@@ -184,10 +189,13 @@ print('arm skin (side, piece, on the arm)',info)
 # let neighbours share a little so no edge tears
 deg=np.maximum(np.asarray(adj.sum(1)).ravel(),1); big=np.isin(pc,[c for c in np.unique(pc) if (pc==c).sum()>200])
 for _ in range(3): nb=(adj@wt)/deg[:,None]; wt=np.where(big[:,None],.6*wt+.4*nb,wt)
+hipz_=big&(W[:,1]>K['crotch']-.14)&(W[:,1]<leg[0][1]+.14)&(flag<.02) # the seat and groin bend softest
+for _ in range(8): nb=(adj@wt)/deg[:,None]; wt=np.where(hipz_[:,None],.5*wt+.5*nb,wt)
 # small hard parts (buckles, pouches, knee plates, brace discs) move as one
 tr=cKDTree(W[big]); 
 for c in np.unique(pc):
     i=np.where(pc==c)[0]; e=np.ptp(W[i],axis=0).max()
+    if name!='dave' and leg[1][1]-.10<W[i][:,1].mean()<K['crotch']+.06 and not big[i[0]]: wt[i]=wt[big][tr.query(W[i],4)[1]].mean(1); continue # knee pads and thigh straps bend exactly like the trousers under them
     if not big[i[0]] and e<.24: w=wt[i].mean(0); w=w*(w>.12); 
     else: continue
     wt[i]=w/w.sum()
@@ -207,6 +215,7 @@ if name=='dave': # the leg braces are metal: cuff and disc at the knee stay on t
     shirt=(c_[:,0]>100)&(W[:,1]>.80)&big; lab_=connected_components(adj[metal_][:,metal_],directed=False)[1]; mi_=np.where(metal_)[0]
     for c in np.unique(lab_):
         i=mi_[lab_==c]; m_=W[i].mean(0); S_='Left' if m_[0]>0 else 'Right'; print('  brace part',len(i),'middle',m_.round(2),'size',np.ptp(W[i],axis=0).round(2))
+        if .28<m_[1]<.46 and np.ptp(W[i][:,1])>.15: continue # the shin bar slides out of the knee disc when the leg bends, so no gap opens
         wt[i]=0
         if W[i][:,1].min()>.70 and m_[1]>.80: wt[i,BI['Hips']]=.55; wt[i,BI[S_+'UpLeg']]=.45 # the paddle hangs between belt and thigh
         else: wt[i,BI[S_+('UpLeg' if m_[1]>.43 else 'Leg')]]=1
@@ -236,6 +245,7 @@ def stand(U,Fo,Ha,cl=5,fwd=(-2,9,12)):
     D={}
     for s,S_ in((1,'Left'),(-1,'Right')):
         z=lambda d:rot([0,0,1],-s*d); x=lambda d:rot([1,0,0],-d); D[S_+'Shoulder']=z(cl); D[S_+'Arm']=x(fwd[0])@z(lean(sh,el)-U); D[S_+'ForeArm']=x(fwd[1])@z(lean(el,wr)-Fo); D[S_+'Hand']=x(fwd[2])@z(K['lean']-Ha)
+        t=math.degrees(math.atan2(leg[2][0]-leg[0][0],leg[0][1]-leg[2][1])-math.atan2(K['stand']-leg[0][0],leg[0][1]-leg[2][1])); D[S_+'UpLeg']=D[S_+'Leg']=z(t); D[S_+'Foot']=np.eye(3) # feet under the hips
         for nm,c in CURL.items():
             t=0
             for k in range(3): b=f'{S_}Hand{nm}{k+1}'; t+=c[k]; D[b]=D[S_+'Hand']@rot(RB[b][:,0],s*t if False else t*(1 if s>0 else 1))
@@ -267,7 +277,7 @@ for c,U,Fo,Ha in sorted(todo): # the closest the arm can hang without touching; 
     hot=np.unique(np.r_[hot,np.argsort(d)[:6]])
 print('pose search',n_,'of',len(todo),best)
 U,Fo,Ha=best; d=hits(best); cl_=(d[~hp].min(),d[hp].min())
-D=stand(U,Fo,Ha); M=world(D); Y=skin(M,P,wv); print('arm angle from straight down: was',[round(q) for q in(lean(sh,el),lean(el,wr),K['lean'])],'now',(U,Fo,Ha),'closest to the body: arm %.0f mm, hand %.0f mm; touching: %d; poses tried %d'%(cl_[0]*1e3,cl_[1]*1e3,(d<0).sum(),n_)); print('width %.2f -> %.2f m'%(WAS,np.ptp(Y[:,0])))
+D=stand(U,Fo,Ha); M=world(D); Y=skin(M,P,wv); Y[:,1]-=Y[:,1].min(); print('arm angle from straight down: was',[round(q) for q in(lean(sh,el),lean(el,wr),K['lean'])],'now',(U,Fo,Ha),'closest to the body: arm %.0f mm, hand %.0f mm; touching: %d; poses tried %d'%(cl_[0]*1e3,cl_[1]*1e3,(d<0).sum(),n_)); print('width %.2f -> %.2f m'%(WAS,np.ptp(Y[:,0])))
 def normals(M):
     o=np.zeros_like(Nn)
     for b in BN: k=wv[:,BI[b]]; o+=k[:,None]*(Nn@M[b][0].T)

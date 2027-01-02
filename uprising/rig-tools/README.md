@@ -24,3 +24,13 @@ Marc's hero weapons (two packs, PC and mobile, January 2). The files are his own
 - `python3 hold.py <that folder> <weapon GLB folder> <out folder> <plain rigs> [heroes]`: puts each weapon where Marc fitted it, closes the fingers round the grip and bends the arms to it. Where an arm can't reach (Dave, past his belly) it looks for the nearest place it can. Writes the posed hero for the street game, the changed rig (Aaron without his painted goggles and old pack, Marc without his old left forearm) and `hold.json`.
 - `hold.json`: which joint each weapon follows, finger turns, the ready pose, and where the left hand belongs. `rig-viewer/gear.js` uses it. The weapon places in the street game are in the `GEAR` table of `street-test/board.js`.
 - Dave: Hammer, which turns into the Energy Shotgun (Charge Morph). Aaron: Arc Pistol, Drone Backpack, Lift Goggles, Sensor Drone. Chris: Precision Pulse, Tracker on the belt. Marc: Fist, Energy Blade or Pulse Cannon in place of the left forearm.
+
+## January 2 fix: legs, hips, knees
+
+Marc saw wide-legged walking, Dave's seat swinging and his own pelvis folding. Causes, so nobody brings them back:
+
+- The heroes were modelled with their legs apart and the rig took that as "straight down". Now `rig.py` measures the spread and takes it out (`inw`), and `moves.py` lines up every source figure's legs the same way.
+- The hip joints were 25 cm too far forward on Dave and 12 cm too far back on Marc. Their depth is now set by hand from slices through the body (`hz`).
+- Hips blend into thighs like on the Mixamo figure, lower at the back (`fold`) and softer (`bw`). Knee pads and straps copy the weights of the trousers under them.
+- Standing pose: feet under the hips (`stand`). Walking or running with a two-handed weapon keeps both hands on it (`carry` in `rig-viewer/gear.js`).
+- `SIZE` in `hold.py`: pistol 1.35 times, rifle 1.3 times Marc's original size, as he asked.
