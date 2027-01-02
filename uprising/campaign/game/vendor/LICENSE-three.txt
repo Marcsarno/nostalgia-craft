@@ -1,0 +1,1 @@
+three.js r128 and its GLTFLoader, MIT License, Copyright 2010-2021 Three.js Authors. https://github.com/mrdoob/three.js/blob/r128/LICENSE

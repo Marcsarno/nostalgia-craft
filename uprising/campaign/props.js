@@ -29,5 +29,14 @@ add('low', [
   ['Bicycle', 'Bike', 1.6, .5, 4], ['Pool-Lounger', 'Lounger', 1.6, .8, 4], ['Robot-Arm', 'Robot arm', 1.1, .9, 0], ['Live-Oak', 'Oak', 1, 1, 30], ['Gumbo-Limbo', 'Tree', 1, 1, 30], ['Coconut-Palm', 'Palm', .6, .6, 20], ['Royal-Palm', 'Palm', .6, .6, 20], ['Palm-Tree', 'Palm', .6, .6, 20],
   ['barrier', 'Light Wall', 1.4, .4, 10], ['lowwall', 'Low wall', 0, 0, 0]]);
 add('none', [['Mailbox'], ['Stop-Sign'], ['Streetlight'], ['Traffic-Light'], ['Basketball-Hoop'], ['Croton'], ['Bougainvillea'], ['Sea-Grape'], ['Lawn-Robot'], ['Ball-and-Pins'], ['Lane-Module'], ['Screened-Pool'], ['Water-Slide']].map(a => [a[0], a[0].replace(/-/g, ' '), 0, 0, 0]));
+// Built in code (game/build.js), to fill what the kits don't have: rooms, furniture and things that blow up.
+add('tall', [
+  ['Wall', 'Wall', 1.5, .2, 14, { cell: 1, panel: 1 }], ['Bookcase', 'Bookcase', 1.4, .5, 10, { falls: 1 }], ['Wardrobe', 'Wardrobe', 1.4, .7, 14, { falls: 1 }], ['Fridge', 'Fridge', .9, .9, 16, { falls: 1 }], ['Vending', 'Vending machine', 1.1, .9, 16, { falls: 1, zap: 1 }],
+  ['Pillar', 'Pillar', .9, .9, 50], ['Container', 'Container', 2.5, 5.6, 60], ['Hedge-Wall', 'Tall hedge', 2.8, .8, 14], ['Coolant-Tank', 'Coolant tank', 1.3, 1.3, 20, { spray: 1, falls: 1 }], ['Rack-Row', 'Server row', 1.1, 2.5, 24, { falls: 1, zap: 1 }], ['Laser-Wall', 'Laser tag wall', 2.8, .3, 12]]);
+add('low', [
+  ['Window', 'Window', 1.5, .2, 5, { cell: 1, panel: 1 }], ['Studs', 'Stud wall', 1.5, .2, 5, { cell: 1, panel: 1 }], ['Rail', 'Railing', 1.5, .2, 6, { cell: 1, panel: 1 }], ['Sofa', 'Sofa', 2.6, .9, 10], ['Armchair', 'Armchair', .95, .9, 8], ['Coffee-Table', 'Coffee table', 1.2, .7, 4], ['Dining-Table', 'Table', 2.5, 1, 8], ['Bed', 'Bed', 1.6, 2.2, 12],
+  ['Counter', 'Counter', 1.5, .7, 12], ['Stove', 'Gas stove', .95, .75, 12, { boom: 9 }], ['TV', 'TV', 1.5, .5, 6, { zap: 1 }], ['Grill', 'Gas grill', 1.1, .7, 8, { boom: 9 }], ['Jersey', 'Concrete block', 1.5, .5, 30], ['Drums', 'Fuel drums', 1.1, 1, 8, { boom: 12 }], ['Generator', 'Generator', 1.4, .9, 14, { boom: 10, zap: 1 }],
+  ['Pool-Table', 'Pool table', 2.5, 1.3, 14, { balls: 1 }], ['Air-Hockey', 'Air hockey', 2.4, 1.2, 12, { zap: 1 }], ['Bar', 'Bar', 1.5, .8, 14], ['Diner-Table', 'Table', 1.1, 1.1, 6], ['Crates', 'Crates', 1.3, 1.1, 10], ['Planter-Bed', 'Flower bed', 2.6, .9, 14], ['Cable-Tray', 'Cable box', 2.5, .7, 12, { zap: 1 }], ['Pipes', 'Pipes', 2.6, .7, 18], ['Stage-Light', 'Spotlight', .8, .8, 6, { zap: 1 }]]);
+add('none', [['Doorway'], ['Rug'], ['Plant-Pot'], ['Stool'], ['Cone']].map(a => [a[0], a[0].replace(/-/g, ' '), 0, 0, 0]));
 G.PROPS = P; if (typeof module !== 'undefined') module.exports = P;
 })(typeof window !== 'undefined' ? window : globalThis);
