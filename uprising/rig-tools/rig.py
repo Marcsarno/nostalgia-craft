@@ -7,6 +7,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 import bpy
 # leg: hip, knee, ankle. hz: how deep the hip joint sits. inw: degrees the legs hang inward when a move says "straight down" (Dave's hang outward, his thighs are thick)
+# jaw, coll: (depth, height) under the chin and at the nape, and where the collar sits in front and behind. All above the jaw line is head and moves as one; only the throat between the two lines bends
 # stand: half the distance between the ankles at rest. fold, bw: where the seat ends below the hip joint at the back, and how wide hip and thigh blend, front and back
 name=sys.argv[1]; OUT='rig/v2/'
 from orig import load,slice_
@@ -14,13 +15,21 @@ P,Nn,UV,IX,jpg=load(name); WAS=np.ptp(P[:,0]); im_=Image.open(io.BytesIO(jpg)).c
 unit=lambda v:np.asarray(v,float)/np.linalg.norm(v); MX=np.array([-1.,1,1]); H=P[:,1].max()
 # ---------- where things are: joints seen from the front (x right of centre, y up), measured from the shapes
 K=dict(
- dave =dict(sh=(.415,1.345),el=.625,wr=.880,pit=(.440,1.185),top=(.375,1.485),leg=[(.19,.78),(.25,.50),(.275,.175)],hz=-.04,inw=-2.5,stand=.225,fold=-.10,bw=(.075,.11),crotch=.63,hipw=.47,neck=1.475,head=1.56,hand=(.262,.172,.078,.45),band=.085,down=9),
- aaron=dict(sh=(.222,1.318),el=.455,wr=.697,pit=(.205,1.222),top=(.218,1.405),leg=[(.105,.83),(.14,.49),(.155,.155)],hz=.02,inw=-.3,stand=.105,fold=-.03,bw=(.06,.07),crotch=.73,hipw=.20,neck=1.415,head=1.50,hand=(.215,.128,.060,.47),band=.06,down=10),
- chris=dict(sh=(.305,1.440),el=.545,wr=.803,pit=(.285,1.310),top=(.292,1.55),leg=[(.12,.955),(.165,.575),(.20,.15)],hz=-.02,inw=-.3,stand=.125,fold=-.03,bw=(.065,.075),crotch=.87,hipw=.24,neck=1.56,head=1.645,hand=(.258,.180,.082,.50),band=.08,down=10),
- marc =dict(sh=(.255,1.468),el=.515,wr=.783,pit=(.232,1.375),top=(.250,1.565),leg=[(.105,.935),(.145,.585),(.18,.155)],hz=.01,inw=-.3,stand=.115,fold=-.03,bw=(.065,.075),crotch=.84,hipw=.205,neck=1.54,head=1.625,hand=(.235,.155,.066,.44),band=.065,down=8))[name]
+ dave =dict(sh=(.415,1.345),el=.625,wr=.880,pit=(.440,1.185),top=(.375,1.485),leg=[(.19,.78),(.25,.50),(.275,.175)],hz=-.04,inw=-2.5,stand=.225,fold=-.10,bw=(.075,.11),crotch=.63,hipw=.47,neck=1.475,head=1.56,jaw=[(.055,1.492),(-.22,1.565)],coll=[(.033,1.428),(-.267,1.505)],hand=(.262,.172,.078,.45),band=.085,down=9),
+ aaron=dict(sh=(.222,1.318),el=.455,wr=.697,pit=(.205,1.222),top=(.218,1.405),leg=[(.105,.83),(.14,.49),(.155,.155)],hz=.02,inw=-.3,stand=.105,fold=-.03,bw=(.06,.07),crotch=.73,hipw=.20,neck=1.415,head=1.50,jaw=[(.133,1.424),(-.055,1.49)],coll=[(.10,1.385),(-.067,1.45)],hand=(.215,.128,.060,.47),band=.06,down=10),
+ chris=dict(sh=(.305,1.440),el=.545,wr=.803,pit=(.285,1.310),top=(.292,1.55),leg=[(.12,.955),(.165,.575),(.20,.15)],hz=-.02,inw=-.3,stand=.125,fold=-.03,bw=(.065,.075),crotch=.87,hipw=.24,neck=1.56,head=1.645,jaw=[(.11,1.573),(-.117,1.64)],coll=[(.06,1.525),(-.133,1.605)],hand=(.258,.180,.082,.50),band=.08,down=10),
+ marc =dict(sh=(.255,1.468),el=.515,wr=.783,pit=(.232,1.375),top=(.250,1.565),leg=[(.105,.935),(.145,.585),(.18,.155)],hz=.01,inw=-.3,stand=.115,fold=-.03,bw=(.065,.075),crotch=.84,hipw=.205,neck=1.54,head=1.625,jaw=[(.128,1.595),(-.10,1.672)],coll=[(.11,1.555),(-.10,1.632)],hand=(.235,.155,.066,.44),band=.065,down=8))[name]
 def weld(P,T):
     key=np.round(P/2e-4).astype(int); _,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); inv=inv.ravel(); F=inv[T]; return P[first],F,inv
 def pieces(W,F): g=coo_matrix((np.ones(len(F)*3),(F.ravel(),np.roll(F,1,1).ravel())),shape=(len(W),)*2); return connected_components(g,directed=False)[1]
+if name=='dave': # his straps were never joined to his shirt at the shoulders: sew the six slots shut with strap-coloured cloth, or the inside of his neck shows when he bends
+    W,F,inv=weld(P,IX); e=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1); e=e[e[:,0]!=e[:,1]]; u,c=np.unique(e,axis=0,return_counts=True); b=u[c==1]; lab=connected_components(coo_matrix((np.ones(len(b)),(b[:,0],b[:,1])),shape=(len(W),)*2),directed=False)[1]; add=[]
+    for l in np.unique(lab[b[:,0]]):
+        i=np.where(lab==l)[0]; q=W[i]
+        if len(i)>12 or q[:,1].min()<1.2 or q[:,1].max()>1.53 or abs(q[:,0]).max()>.25 or q[:,2].max()>-.03: continue
+        v0=i[np.argmax(q[:,1])]; add+=[(v0,a_,b_) for a_,b_ in b[lab[b[:,0]]==l] if v0 not in(a_,b_)]
+    S_=pic.shape[0]; near=np.where(np.linalg.norm(P-[.16,1.43,-.30],axis=1)<.09)[0]; pt=lambda k:pic[max(0,int(UV[k,1]%1*S_)-4):int(UV[k,1]%1*S_)+5,max(0,int(UV[k,0]%1*S_)-4):int(UV[k,0]%1*S_)+5].reshape(-1,3); best=min(near,key=lambda k:abs(pt(k).mean(0)-[98,80,70]).sum()+pt(k).std(0).sum())
+    add=np.array(add); n_=len(P); q=W[add.ravel()]; P=np.r_[P,q].astype(P.dtype); Nn=np.r_[Nn,np.tile([0,0,-1.],(len(q),1))].astype(Nn.dtype); UV=np.r_[UV,np.tile(UV[best],(len(q),1))].astype(UV.dtype); IX=np.r_[np.asarray(IX).reshape(-1,3),np.arange(n_,n_+len(q)).reshape(-1,3)].astype(np.asarray(IX).dtype); print('sewn shut: %d small triangles, colour'%len(add),pt(best).mean(0).round())
 W,F,inv=weld(P,IX)
 def mid(x,y,r=.07): # depth of the middle of a limb there, both sides averaged
     z=[]
@@ -151,6 +160,8 @@ def wtrunk(p): # body, belt, legs, feet: by height, with a slanted line at the g
     o=np.zeros((len(p),len(BN))); x,y,z=p.T; ax=abs(x); ks=['Hips','Spine','Spine1','Spine2','Neck','Head']; ys=[JP[k][1] for k in ks]
     bd=[.5*(ys[1]-ys[0]),.45*(ys[2]-ys[1]),.45*(ys[3]-ys[2]),.05,.04]; up=[np.ones(len(p))]+[sm((y-ys[i+1])/(2*b)+.5) for i,b in enumerate(bd)]
     nk=up[4]*(1-sm((ax-.10*H/1.8)/(.07))) ; up[4]=nk; up[5]=up[5]*(nk>0)
+    ln=lambda q:q[0][1]+(np.minimum(z,q[0][0])-q[0][0])*(q[1][1]-q[0][1])/(q[1][0]-q[0][0]); yc=ln(K['coll']); g=np.maximum(ln(K['jaw'])-yc,.035); side=1-sm((ax-.17*H/1.8)/.03)
+    nk=sm((y-yc)/(.7*g))*side; hd_=sm((y-yc-.2*g)/(.8*g))*side; cl_=cloth if len(cloth)==len(p) else np.zeros(len(p),bool); up[4]=np.where(cl_,.6*up[4],nk); up[5]=np.where(cl_,0,hd_)
     for i,k in enumerate(ks): o[:,BI[k]]=up[i]*(1-(up[i+1] if i<5 else 0)) if i<5 else up[5]
     for i in range(1,6): pass
     c=np.ones(len(p)); tot=np.zeros(len(p))
@@ -166,6 +177,8 @@ def past(p,s): q=p*(1 if s>0 else MX); return (q-pit)@cutn # how far out past th
 def warm_(p,s): # along the arm
     o=np.zeros((len(p),len(BN))); S_='Left' if s>0 else 'Right'; q=p*(1 if s>0 else MX); u,f=unit(el-sh),unit(wr-el); be=.055*H/1.8*(1.25 if name=='dave' else 1); e=sm(((q-el)@unit(u+f))/(2*be)+.5); w=sm(((q-wr)@unit(f+hd))/.05+.5)
     o[:,BI[S_+'Arm']]=1-e; o[:,BI[S_+'ForeArm']]=e*(1-w); o[:,BI[S_+'Hand']]=e*w; return o
+uo=UV[:no]; px=pic[np.clip((uo[:,1]%1*pic.shape[0]).astype(int),0,pic.shape[0]-1),np.clip((uo[:,0]%1*pic.shape[1]).astype(int),0,pic.shape[1]-1)]; c_=np.zeros((len(W),3)); n_=np.zeros(len(W)); np.add.at(c_,inv,px); np.add.at(n_,inv,1); c_/=n_[:,None]
+cloth=(c_[:,2]>c_[:,0]*1.25)&(c_[:,2]>70)&(name=='marc')&(W[:,1]<1.74) # his hood stands higher than his jaw but is no part of his head
 wt=wtrunk(W); flag=np.zeros(len(W)); adj=coo_matrix((np.ones(len(F)*6),(np.r_[F.ravel(),np.roll(F,1,1).ravel()],np.r_[np.roll(F,1,1).ravel(),F.ravel()])),shape=(len(W),)*2).tocsr(); adj.data[:]=1
 segd=lambda p,a,b:(lambda t:np.linalg.norm(p-(a+t[:,None]*(b-a)),axis=1))(np.clip(((p-a)@(b-a))/((b-a)@(b-a)),0,1))
 armk=[BI[s+k] for s in('Left','Right') for k in('Arm','ForeArm','Hand')]; band=K['band']; info=[]

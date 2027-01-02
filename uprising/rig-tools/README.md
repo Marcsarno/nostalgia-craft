@@ -34,3 +34,5 @@ Marc saw wide-legged walking, Dave's seat swinging and his own pelvis folding. C
 - Hips blend into thighs like on the Mixamo figure, lower at the back (`fold`) and softer (`bw`). Knee pads and straps copy the weights of the trousers under them.
 - Standing pose: feet under the hips (`stand`). Walking or running with a two-handed weapon keeps both hands on it (`carry` in `rig-viewer/gear.js`).
 - `SIZE` in `hold.py`: pistol 1.35 times, rifle 1.3 times Marc's original size, as he asked.
+- Heads (`jaw`, `coll` in `rig.py`): everything above a slanted line from under the chin to the nape is head, and only the throat bends. Splitting by height alone left every chin on the neck and stretched the mouths.
+- Dave's straps were never joined to his shirt at the shoulders; `rig.py` sews the six slots shut.

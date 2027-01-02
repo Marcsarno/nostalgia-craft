@@ -31,7 +31,7 @@ function reach(f,side,goal){ // bends one arm so that the hand lands on its grip
 const set=(f,list,k=1)=>{ for(const[b,x]of Object.entries(list)){ q.setFromRotationMatrix(m.fromArray([x[0],x[1],x[2],0,x[3],x[4],x[5],0,x[6],x[7],x[8],0,0,0,0,1])); const o=f.bones[b]; if(k<1) o.quaternion.slerp(q,k); else o.quaternion.copy(q); } };
 G.hide=()=>{ for(const k in parts) parts[k].visible=false; };
 G.wear=(f,S,dt)=>{ if(!G.ready||!KIT[f.key]) return; const K=KIT[f.key],[,w,pose]=G.form(f.key),see=S.show==='Skin'; let blend=-1; if(G.swap&&f.key==='dave'){ G.swap.t+=dt; if(G.swap.t>=morph.len) G.swap=null; else blend=THREE.MathUtils.smoothstep(G.swap.t,.45,1.75); }
-  const carry=w&&H[pose].hand&&H[pose].hand.Left&&/^Mixamo\|(m_)?(walk|run)/i.test(S.move); // walking and running: both hands stay on a big weapon, only the legs and body move
+  const carry=w&&H[pose].hand&&H[pose].hand.Left&&/^(Mixamo\|(m_)?(walk|run)|Quaternius\|q_(walk|jog|sprint))/i.test(S.move); // walking and running: both hands stay on a big weapon, only the legs and body move
   if((S.move==='ready'||carry)&&w){ if(blend>=0){ const two=G.swap.back?['dave-shotgun','dave']:['dave','dave-shotgun']; set(f,H[two[0]].pose); set(f,H[two[1]].pose,blend); } else set(f,H[pose].pose); } else if(w&&f.key!=='marc') for(const x of Object.values(H[pose].fingers)) set(f,x);
   if(w==='Pulse-Cannon'&&/pistol/.test(S.move)) set(f,Object.fromEntries(Object.entries(H.marc.pose).filter(x=>/^Right/.test(x[0])))); // his free hand stays down, away from the muzzle
   f.o.updateMatrixWorld(true); const on=(n,src)=>{ const[b,...x]=src.bone[n]; return f.bones[b].matrixWorld.clone().multiply(mat(x)); };
