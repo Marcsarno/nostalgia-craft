@@ -73,3 +73,4 @@ main h1{font-size:54px}main h2{font-size:36px}main p,.tips{font-size:17px;margin
 @media(prefers-reduced-motion:reduce){#ready.beat,.dots span,.mate.hit .face{animation:none}}
 @media(max-width:700px),(max-height:520px){#bot.mini{width:210px;padding:8px 11px 9px}#bot.mini h3{font-size:19px}#bot.mini p:last-child{display:none}}
 @media(max-width:700px){#bot.mini{top:auto;bottom:calc(232px + var(--b));right:calc(7px + var(--r))}}
+.from{font-size:18px;font-weight:600}.from select{font:inherit;color:#fff3df;background:#34263f;border:0;border-radius:10px;min-height:44px;padding:0 12px;margin-left:8px;max-width:100%}
