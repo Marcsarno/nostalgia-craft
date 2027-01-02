@@ -53,6 +53,6 @@ function aim(dt) { if (eye.to) { const k = 1 - Math.exp(-dt * (eye.quick || 5));
 const go = (p, dist, quick) => { eye.to = { at: new V3(p.x, 0, p.z), dist: dist || eye.dist }; eye.quick = quick || 5; };
 const see = (x, y, z) => { tmp.set(x, y, z).project(cam); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H, tmp.z]; };
 function floorAt(px, py) { ray.setFromCamera({ x: px / W * 2 - 1, y: 1 - py / H * 2 }, cam); const p = new V3(); return ray.ray.intersectPlane(plane, p) ? p : null; }
-let slow = 0, n = 0; function draw(dt) { aim(dt); R.render(scene, cam); n++; if (dt > .034) slow++; if (n > 90) { const d = R.getPixelRatio(); if (slow > 45 && d > 1) { R.setPixelRatio(Math.max(1, d - .5)); size(W, H); } n = slow = 0; } }
+let slow = 0, n = 0; function draw(dt) { aim(dt); if (phone) { R.shadowMap.autoUpdate = false; if (n & 1) R.shadowMap.needsUpdate = true; } R.render(scene, cam); n++; if (dt > .034) slow++; if (n > 90) { const d = R.getPixelRatio(); if (slow > 45 && d > 1) { R.setPixelRatio(Math.max(1, d - .5)); size(W, H); } n = slow = 0; } }
 G.Stage = { init, build, clear, hide, pieces, machine, raise, area, trail, ring, line, flat, drop, size, go, see, floorAt, draw, aim, eye, mid, loadKit, phone, C3, MOOD, get scene() { return scene; }, get loose() { return loose; }, get marks() { return marks; }, get units() { return units; }, get fx() { return fx; }, get props() { return props; }, get R() { return R; }, get cam() { return cam; }, get mat() { return mat; }, get glass() { return glass; } };
 })(window);

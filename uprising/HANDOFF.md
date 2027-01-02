@@ -30,7 +30,16 @@ Written Jan 1, 2027 for the Claude Code chat that builds the game. The design do
 - He likes visible flat squares. No gray-box characters. No animation until the fights are fun.
 - New Tripo builds and paid pictures need his yes. He makes pictures with the generator in his After Wedding Quest chat.
 
-## Maple Street (street-test, January 1)
+## The campaign (campaign/, January 2): the current game
+- Private page: https://claude.ai/artifact/8ioAjZKX7x8rK54cdUG9Zh . Five levels: neighborhood, bowling alley, warehouse, robot factory, server room with the Warden. Health carries over; between levels each hero patches up or improves a card.
+- rules.js, cards.js, ai.js, maps.js, levels.js, run.js (TUNE holds the difficulty), bot.js are the game without pictures; game/ is the screen. Both the page and the tests use the same files.
+- Boards are drawn fresh from a seed, graded for cover, sightlines and routes, then improved (maps.js). tools/maps.js prints the grades.
+- Tests: tools/check.js (rules), tools/smart.js (robots in staged situations), tools/balance.js 16 average (whole runs), tools/trial.sh (one level at a time).
+- Computer-played runs: average won 11 of 16 with 38% health left; sloppy 1 of 12, level one 62% left; sharp 12 of 12 with 60%. People have not played it yet.
+- Animations are with another AI. New clips go in the MOVES table of tools/bake.js. The baked .moves files and source clips are not in this public repo.
+- Not built: playing from four devices. The screen is ready for it (every plan is a shared list of actions); it needs a small relay.
+
+## Maple Street (street-test, January 1): the older test
 - Goal: five levels in about an hour, won with about 25% health left. This is level one: 64 by 44 hexes, fog, sleeping guards, three towers, wreck any two. Each hero has his own move. Knocked down once: a friend helps him up for 1 point; twice: 2 points, back at 25%; third time he is out.
 - Bots on the current numbers: regular won 20 of 22, usually 9 to 20 rounds, about half health left; sharp won 6 of 6, about 55% left. So it is still easier than the 25% goal. Knobs in engine.js: hitX (1.35 in town), fitHigh, fitLow.
 - Robots are Marc's seven. They carry his modular weapons (see rig-tools/README.md), the simpler set on phones. In the rig viewer they have skeletons and moves (rig-tools/robots.py); in the street game they still stand still.

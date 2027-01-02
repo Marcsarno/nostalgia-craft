@@ -31,3 +31,8 @@ File: `street-test/town.js`. Picture: `maps/town.jpg`. Check: `node town-check.j
 - With no robot within 10, a walk is 10 hexes, not 5. Robots too.
 
 Claude played three rounds by hand (`street-test/play.js`), all four heroes together: gas station tower down in three rounds, 4 health lost. Too easy so far. The woken guards spent their first round reloading, so nobody shot back until round 3. No bot fights, as Marc asked.
+
+## The campaign boards (January 2)
+- Boards are laid out for play, with the concept pictures used only for style. Each level has fixed big pieces (houses, lanes, racks, belts, server halls) and the rest is drawn from a seed. Several are drawn, graded and improved, and the best one is kept.
+- Grades over 20 seeds, out of 100: street 82, bowling alley 96, warehouse 81, factory 79, server room 95.
+- The idea of fixed plots with swapped pieces follows XCOM 2: https://media.gdcvault.com/gdc2018/presentations/Hess_Brian_PlotAndParcel.pdf
