@@ -1,7 +1,7 @@
 // The campaign around the levels: what carries over and what happens in between.
 (function (G) {
 const node = typeof module !== 'undefined', K = node ? require('./rules.js') : G.Rules, L = node ? require('./levels.js') : G.Levels;
-const TUNE = { rest: .2, patch: .25, floor: .3, hard: [1, 1, 1, 1, 1], hit: [1, 1, 1, 1, 1], wit: [.7, .8, .9, .95, 1], cap: [2, 2, 2, 3, 3], retry: .25 }; // rest: share of missing health back after a level. patch: of full health, when a hero chooses Patch Up. floor: nobody starts a level below this.
+const TUNE = { rest: .1, patch: .2, floor: .3, hard: [1, 1, 1, 1, 1.3], hit: [1.55, 1.35, 1.3, 1.05, 1.8], wit: [.7, .8, .9, .95, 1], cap: [2, 2, 2, 3, 3], retry: .25 }; // rest: share of missing health back after a level. patch: of full health, when a hero chooses Patch Up. floor: nobody starts a level below this.
 if (node && process.env.TUNE) Object.assign(TUNE, JSON.parse(process.env.TUNE));
 const fresh = seed => ({ seed: seed | 0, at: 0, hp: Object.fromEntries(K.ORDER.map(h => [h, K.HEROES[h].hp])), ups: Object.fromEntries(K.ORDER.map(h => [h, []])), tries: 0, log: [] });
 const begin = run => K.start(L[run.at], { seed: run.seed + run.at * 7919 + run.tries * 104729, hp: run.hp, ups: run.ups, hard: TUNE.hard[run.at], hit: TUNE.hit[run.at], wit: TUNE.wit[run.at], cap: TUNE.cap[run.at] });
